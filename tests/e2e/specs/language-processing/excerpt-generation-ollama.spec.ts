@@ -100,7 +100,7 @@ test.describe( '[Language processing] Excerpt Generation Tests', () => {
 		await classifaiUtils.editor.openDocumentSettingsSidebar();
 
 		// Find and open the excerpt panel.
-		await page.locator( '.editor-post-excerpt__dropdown button' ).click();
+		await classifaiUtils.openExcerptPanel();
 
 		// Click on button and verify data loads in.
 		await page.locator( '.classifai-excerpt-generation button' ).click();
