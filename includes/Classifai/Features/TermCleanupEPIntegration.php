@@ -50,7 +50,8 @@ class TermCleanupEPIntegration {
 	 */
 	public function init() {
 		// Vector support was added in Elasticsearch 7.0.
-		if ( version_compare( $this->es_version, '7.0', '<=' ) ) {
+		// The version is unknown when Elasticsearch can't be reached.
+		if ( ! $this->es_version || version_compare( $this->es_version, '7.0', '<=' ) ) {
 			return;
 		}
 
