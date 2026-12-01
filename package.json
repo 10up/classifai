@@ -27,7 +27,7 @@
   },
   "lint-staged": {
     "*.php": [
-      "./vendor/bin/phpcs --extensions=php --warning-severity=8 -s --runtime-set testVersion 7.4"
+      "./vendor/bin/phpcs --extensions=php --warning-severity=8 -s --runtime-set testVersion 8.2-"
     ]
   },
   "author": {

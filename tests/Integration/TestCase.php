@@ -133,7 +133,6 @@ abstract class TestCase extends WP_UnitTestCase {
 
 		// Feature::get_default_settings() is protected; reach it via reflection.
 		$method = new \ReflectionMethod( $feature, 'get_default_settings' );
-		$method->setAccessible( true );
 		$defaults = $method->invoke( $feature );
 
 		$settings = array_replace_recursive( $defaults, $overrides );

@@ -11,7 +11,7 @@
   "license": "GPLv2",
   "require": {
     "aws/aws-sdk-php": "3.337.3",
-    "php": ">=7.4",
+    "php": ">=8.2",
     "woocommerce/action-scheduler": "3.9.3",
     "yahnis-elsts/plugin-update-checker": "5.7"
   },
@@ -42,7 +42,7 @@
     "yoast/phpunit-polyfills": "^4.0"
   },
   "scripts": {
-    "lint": "phpcs -s . --runtime-set testVersion 7.4-",
+    "lint": "phpcs -s . --runtime-set testVersion 8.2-",
     "lint-fix": "phpcbf .",
     "phpstan": "phpstan analyse --memory-limit=2048M -v",
     "pre-autoload-dump": "Aws\\Script\\Composer\\Composer::removeUnusedServices",

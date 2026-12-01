@@ -6,7 +6,7 @@
  * Description:       Enhance your WordPress content with Artificial Intelligence and Machine Learning services.
  * Version:           4.0.0-dev
  * Requires at least: 6.9
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Author:            10up
  * Author URI:        https://10up.com
  * License:           GPLv2
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string Minimum version required.
  */
 function classifai_minimum_php_requirement() {
-	return '7.4';
+	return '8.2';
 }
 
 /**

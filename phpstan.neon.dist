@@ -15,8 +15,8 @@ parameters:
 	# Configuration
 	level: 5
 	phpVersion:
-		min: 70400
-		max: 80400
+		min: 80200
+		max: 80500
 	bootstrapFiles:
 		- classifai.php
 	paths:

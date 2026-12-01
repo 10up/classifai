@@ -215,11 +215,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: [ '8.4', '8.3', '8.2', '8.1', '8.0', '7.4' ]
+        php: [ '8.5', '8.4', '8.3', '8.2' ]
         wp: [ latest, trunk ]
         coverage: [ false ]
         include:
-          - php: '8.4'
+          - php: '8.5'
             wp: latest
             coverage: true
     env:
