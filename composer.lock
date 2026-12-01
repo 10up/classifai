@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "85e76cc7501982d4eb6d320177dd1003",
+    "content-hash": "f1ec6587a25bd1c0fb08552a4f34d5a6",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -2183,16 +2183,16 @@
         },
         {
             "name": "phpstan/php-8-stubs",
-            "version": "0.4.44",
+            "version": "0.4.45",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/php-8-stubs.git",
-                "reference": "5283c0d4934990a21857511eea10019fe7b03c7a"
+                "reference": "9d74723c231e1c530f202bd377dd2be407429585"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/php-8-stubs/zipball/5283c0d4934990a21857511eea10019fe7b03c7a",
-                "reference": "5283c0d4934990a21857511eea10019fe7b03c7a",
+                "url": "https://api.github.com/repos/phpstan/php-8-stubs/zipball/9d74723c231e1c530f202bd377dd2be407429585",
+                "reference": "9d74723c231e1c530f202bd377dd2be407429585",
                 "shasum": ""
             },
             "type": "library",
@@ -2209,17 +2209,17 @@
             "description": "PHP stubs extracted from php-src",
             "support": {
                 "issues": "https://github.com/phpstan/php-8-stubs/issues",
-                "source": "https://github.com/phpstan/php-8-stubs/tree/0.4.44"
+                "source": "https://github.com/phpstan/php-8-stubs/tree/0.4.45"
             },
-            "time": "2026-10-28T00:25:02+00:00"
+            "time": "2026-11-13T09:05:42+00:00"
         },
         {
             "name": "phpstan/phpstan",
             "version": "2.3.x-dev",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/6e7a3ff0d44fbf415ff693be2cc65f3619a4d56b",
-                "reference": "6e7a3ff0d44fbf415ff693be2cc65f3619a4d56b",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/a87bca26e89bbae7c5b50a28fb50e8d3443587ac",
+                "reference": "a87bca26e89bbae7c5b50a28fb50e8d3443587ac",
                 "shasum": ""
             },
             "require": {
@@ -2276,7 +2276,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T08:37:23+00:00"
+            "time": "2026-11-30T21:46:19+00:00"
         },
         {
             "name": "phpstan/phpstan-deprecation-rules",
@@ -2332,16 +2332,16 @@
         },
         {
             "name": "phpstan/phpstan-phpunit",
-            "version": "2.1.1",
+            "version": "2.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpstan-phpunit.git",
-                "reference": "8d16b8478e523a47f8c02e83bce8981b5b5a3b03"
+                "reference": "3912977f00552c85adcf7ca0960e49bdce95b36f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan-phpunit/zipball/8d16b8478e523a47f8c02e83bce8981b5b5a3b03",
-                "reference": "8d16b8478e523a47f8c02e83bce8981b5b5a3b03",
+                "url": "https://api.github.com/repos/phpstan/phpstan-phpunit/zipball/3912977f00552c85adcf7ca0960e49bdce95b36f",
+                "reference": "3912977f00552c85adcf7ca0960e49bdce95b36f",
                 "shasum": ""
             },
             "require": {
@@ -2384,9 +2384,9 @@
             ],
             "support": {
                 "issues": "https://github.com/phpstan/phpstan-phpunit/issues",
-                "source": "https://github.com/phpstan/phpstan-phpunit/tree/2.1.1"
+                "source": "https://github.com/phpstan/phpstan-phpunit/tree/2.1.3"
             },
-            "time": "2026-10-06T18:12:32+00:00"
+            "time": "2026-11-24T08:18:33+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -4380,7 +4380,9 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {},
+    "stability-flags": {
+        "phpcompatibility/phpcompatibility-wp": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
