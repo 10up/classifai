@@ -1,7 +1,7 @@
 === ClassifAI ===
 Contributors:      10up, jeffpaul, dkotter
 Tags:              AI, Artificial Intelligence, ML, Machine Learning, Microsoft Azure, IBM Watson, OpenAI, ChatGPT, Content Tagging, Classification, Smart Cropping, Alt Text
-Requires at least: 6.9
+Requires at least: 7.0
 Tested up to:      7.2
 Requires PHP:      7.4
 Stable tag:        3.9.0
@@ -41,7 +41,7 @@ Tap into leading cloud-based services like [OpenAI](https://openai.com/), [Micro
 == Requirements ==
 
 * PHP 7.4+
-* [WordPress](http://wordpress.org) 6.9+
+* [WordPress](http://wordpress.org) 7.0+
 * Each individual Feature may have its own requirements, please refer to the [ClassifAI documentation site](https://10up.github.io/classifai/get-started/#requirements) for detailed requirements.
 
 == Frequently Asked Questions ==
