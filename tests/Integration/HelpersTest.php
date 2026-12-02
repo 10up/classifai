@@ -10,6 +10,7 @@ use function Classifai\Providers\Watson\get_feature_threshold;
 use function Classifai\get_classification_feature_taxonomy;
 use function Classifai\get_url_slugs;
 use function Classifai\get_last_url_slug;
+use function Classifai\get_acf_fields;
 
 /**
  * @group helpers
@@ -563,5 +564,12 @@ class HelpersTest extends \WP_UnitTestCase {
 		file_put_contents( $tmp, 'local-body' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		$this->assertSame( 'local-body', safe_file_get_contents( $tmp ) );
 		unlink( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+	}
+
+	/**
+	 * @covers ::get_acf_fields
+	 */
+	public function test_get_acf_fields_returns_empty_array_without_acf() {
+		$this->assertSame( [], get_acf_fields() );
 	}
 }

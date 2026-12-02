@@ -118,6 +118,13 @@ class FeatureTest extends TestCase {
 	}
 
 	/**
+	 * @covers ::get_default_settings
+	 */
+	public function test_get_settings_returns_empty_acf_fields_by_default() {
+		$this->assertSame( [], ( new TitleGeneration() )->get_settings( 'acf_fields' ) );
+	}
+
+	/**
 	 * @covers ::sanitize_settings
 	 */
 	public function test_sanitize_settings_falls_back_to_current_values() {
@@ -153,6 +160,34 @@ class FeatureTest extends TestCase {
 		$this->assertSame( 'no', $feature->sanitize_settings( [ 'user_based_opt_out' => 0 ] )['user_based_opt_out'] );
 		$this->assertSame( 'no', $feature->sanitize_settings( [] )['user_based_opt_out'] );
 	}
+
+	/**
+	 * @covers ::sanitize_acf_fields
+	 */
+	public function test_sanitize_settings_sanitizes_acf_fields() {
+		$feature = new TitleGeneration();
+
+		$sanitized = $feature->sanitize_settings(
+			[
+				'acf_fields' => [ 'subtitle', ' location ', 'subtitle', '' ],
+			]
+		);
+
+		$this->assertSame( [ 'subtitle', 'location' ], $sanitized['acf_fields'] );
+	}
+
+	/**
+	 * @covers ::sanitize_acf_fields
+	 */
+	public function test_sanitize_settings_preserves_acf_fields_when_missing() {
+		update_option( self::OPTION, [ 'acf_fields' => [ 'subtitle' ] ] );
+
+		$feature = new TitleGeneration();
+
+		$this->assertSame( [ 'subtitle' ], $feature->sanitize_settings( [] )['acf_fields'] );
+		$this->assertSame( [], $feature->sanitize_settings( [ 'acf_fields' => 'not-an-array' ] )['acf_fields'] );
+	}
+
 
 	/**
 	 * The obfuscated-credential merge must run for every provider, not just the active one.
