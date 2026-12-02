@@ -2,7 +2,7 @@
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
   "landingPage": "/wp-admin/tools.php?welcome_guide=1&page=classifai#/language_processing",
   "preferredVersions": {
-    "php": "7.4",
+    "php": "8.2",
     "wp": "latest"
   },
   "features": {

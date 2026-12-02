@@ -12,7 +12,7 @@ Tap into leading cloud-based services like [OpenAI](https://openai.com/), [Micro
 
 ## Requirements
 
-* PHP 7.4+
+* PHP 8.2+
 * [WordPress](http://wordpress.org) 6.9+
 * To utilize the NLU Language Processing functionality, you will need an active [IBM Watson](https://cloud.ibm.com/registration) account.
 * To utilize the ChatGPT, Embeddings, Text to Speech or Speech to Text Language Processing functionality or Image Generation functionality, you will need an active [OpenAI](https://platform.openai.com/signup) account.
