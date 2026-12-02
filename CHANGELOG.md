@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file, per [the Ke
 
 ## [Unreleased] - TBD
 
+### Developer
+
+- Bump `woocommerce/action-scheduler` from 3.9.3 to 4.2.0 and add integration tests for the async image processing jobs (props [@faisalahammad](https://github.com/faisalahammad) via [#1304](https://github.com/10up/classifai/pull/1304)).
+
 ## [3.9.0] - 2026-07-15
 **Note that this release bumps the WordPress minimum from 6.8 to 6.9.**
 
