@@ -31,7 +31,6 @@ class OpenAITest extends TestCase {
 	 */
 	private function prep_api_url( OpenAI $provider, TitleGeneration $feature ): string {
 		$method = new \ReflectionMethod( $provider, 'prep_api_url' );
-		$method->setAccessible( true );
 		return $method->invoke( $provider, $feature );
 	}
 

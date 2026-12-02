@@ -42,7 +42,7 @@ class TermCleanupEPIntegration {
 	 */
 	public function __construct( $feature ) {
 		$this->term_cleanup = $feature;
-		$this->es_version   = Elasticsearch::factory()->get_elasticsearch_version();
+		$this->es_version   = (string) Elasticsearch::factory()->get_elasticsearch_version();
 	}
 
 	/**

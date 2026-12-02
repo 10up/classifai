@@ -15,5 +15,5 @@
 	<exclude-pattern>*/vendor-prefixed/*</exclude-pattern>
 
 	<config name="minimum_supported_wp_version" value="6.9"/>
-	<config name="testVersion" value="7.4-"/>
+	<config name="testVersion" value="8.2-"/>
 </ruleset>

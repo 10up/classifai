@@ -30,7 +30,6 @@ class FeatureTest extends TestCase {
 	 */
 	private function defaults( TitleGeneration $feature ): array {
 		$method = new \ReflectionMethod( $feature, 'get_default_settings' );
-		$method->setAccessible( true );
 		return $method->invoke( $feature );
 	}
 
