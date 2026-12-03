@@ -73,13 +73,26 @@ class SimilarTermsListTable extends WP_List_Table {
 
 		$this->_column_headers = array( $columns, $hidden, $sortable );
 
+		$matches = array();
+		$include = array();
+
+		if ( '' !== $search ) {
+			$matches = $this->get_matching_term_ids( $search );
+			$include = $this->get_term_ids_to_show( $matches );
+
+			// An empty include list would return all terms, so use an ID that never exists.
+			if ( empty( $include ) ) {
+				$include = array( 0 );
+			}
+		}
+
 		$total = wp_count_terms(
 			array(
 				'taxonomy'     => $this->taxonomy,
 				'hide_empty'   => false,
 				'meta_key'     => 'classifai_similar_terms', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_compare' => 'EXISTS',
-				'search'       => $search,
+				'include'      => $include,
 			)
 		);
 
@@ -107,7 +120,7 @@ class SimilarTermsListTable extends WP_List_Table {
 				'meta_compare' => 'EXISTS',
 				'number'       => $per_page,
 				'offset'       => $offset,
-				'search'       => $search,
+				'include'      => $include,
 			)
 		);
 
@@ -120,9 +133,16 @@ class SimilarTermsListTable extends WP_List_Table {
 				continue;
 			}
 
+			// If only a similar term matches the search, show just the matching pairs.
+			$show_all = '' === $search || in_array( $term_id, $matches, true );
+
 			foreach ( $similar_terms as $k => $v ) {
 				$similar_term = get_term( $k );
 				if ( $similar_term ) {
+					if ( ! $show_all && ! in_array( (int) $k, $matches, true ) ) {
+						continue;
+					}
+
 					$items[] = array(
 						'term'         => get_term( $term_id ),
 						'similar_term' => $similar_term,
@@ -140,6 +160,67 @@ class SimilarTermsListTable extends WP_List_Table {
 		}
 
 		$this->items = $items;
+	}
+
+	/**
+	 * Get the IDs of all terms matching the search.
+	 *
+	 * @param string $search Search string.
+	 * @return int[]
+	 */
+	private function get_matching_term_ids( string $search ): array {
+		$term_ids = get_terms(
+			array(
+				'taxonomy'   => $this->taxonomy,
+				'hide_empty' => false,
+				'fields'     => 'ids',
+				'search'     => $search,
+			)
+		);
+
+		return is_wp_error( $term_ids ) ? array() : array_map( 'intval', $term_ids );
+	}
+
+	/**
+	 * Get the IDs of terms where the term itself or one of its similar terms matched.
+	 *
+	 * @param int[] $matches IDs of terms matching the search.
+	 * @return int[]
+	 */
+	private function get_term_ids_to_show( array $matches ): array {
+		if ( empty( $matches ) ) {
+			return array();
+		}
+
+		global $wpdb;
+
+		// Read only this meta key. Priming the meta cache would also load all the embeddings.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT tm.term_id, tm.meta_value
+				FROM {$wpdb->termmeta} AS tm
+				INNER JOIN {$wpdb->term_taxonomy} AS tt ON tm.term_id = tt.term_id
+				WHERE tt.taxonomy = %s
+				AND tm.meta_key = %s",
+				$this->taxonomy,
+				'classifai_similar_terms'
+			)
+		);
+
+		$matched_keys = array_flip( $matches );
+		$term_ids     = array();
+
+		foreach ( $rows as $row ) {
+			$term_id       = (int) $row->term_id;
+			$similar_terms = maybe_unserialize( $row->meta_value );
+
+			if ( isset( $matched_keys[ $term_id ] ) || ( is_array( $similar_terms ) && array_intersect_key( $similar_terms, $matched_keys ) ) ) {
+				$term_ids[] = $term_id;
+			}
+		}
+
+		return $term_ids;
 	}
 
 	/**
