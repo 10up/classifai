@@ -254,7 +254,13 @@ class NLU extends Provider {
 			wp_send_json_error( esc_html__( 'You do not have permission to preview this post.', 'classifai' ) );
 		}
 		$classifier = new Classifier();
-		$normalizer = new \Classifai\Normalizer();
+
+		// Preview requests use a provider instance created without a feature.
+		if ( ! $this->feature_instance ) {
+			$this->feature_instance = new Classification();
+		}
+
+		$normalizer = new \Classifai\Normalizer( $this->feature_instance );
 
 		$text_to_classify        = $normalizer->normalize( (int) $post_id );
 		$body                    = $classifier->get_body( $text_to_classify );
@@ -486,7 +492,7 @@ class NLU extends Provider {
 			return new WP_Error( 'invalid', esc_html__( 'Classification is disabled for this item.', 'classifai' ) );
 		}
 
-		$classifier = new PostClassifier();
+		$classifier = new PostClassifier( $this->feature_instance );
 
 		$output = $classifier->classify( $post_id );
 
@@ -506,7 +512,7 @@ class NLU extends Provider {
 			return new WP_Error( 'invalid', esc_html__( 'No terms to link.', 'classifai' ) );
 		}
 
-		$classifier = new PostClassifier();
+		$classifier = new PostClassifier( $this->feature_instance );
 
 		$output = $classifier->link( $post_id, $terms, array(), $link );
 
