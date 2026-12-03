@@ -80,7 +80,7 @@ trait GoogleAI {
 
 		$models = array();
 
-		// The response has no models when the request did not succeed.
+		// The models list can be missing, e.g. when no models are available.
 		$response_models = isset( $response['models'] ) && is_array( $response['models'] ) ? $response['models'] : array();
 
 		foreach ( $response_models as $model ) {

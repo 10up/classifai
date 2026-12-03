@@ -1743,7 +1743,6 @@ class Embeddings extends Provider {
 	 * @return bool
 	 */
 	public function is_embeddings_generation_in_progress(): bool {
-		// The scheduler is only set up when the feature using it is enabled.
 		if ( ! self::$scheduler_instance ) {
 			return false;
 		}

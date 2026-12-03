@@ -16,8 +16,6 @@ import PostExcerptForm from './components/PostExcerptForm';
 import MaybeExcerptPrePublishPanel from './components/MaybeExcerptPrePublishPanel';
 import { useExcerptGeneration } from './components/useExcerptGeneration';
 
-// On WordPress 7.2+, the `classifai/excerpt-field` script module renders this
-// control for the excerpt field of the post summary.
 window.classifai = window.classifai || {};
 window.classifai.excerptGeneration = { ExcerptField };
 
@@ -55,9 +53,6 @@ const ExcerptGenerationPlugin = () => {
 		return null;
 	}
 
-	// On WordPress 7.2+, the excerpt panel and its PluginPostExcerpt slot are
-	// no longer rendered: the fill below renders nothing there, and the
-	// button is rendered by the ExcerptField control instead.
 	return (
 		<>
 			<ExcerptGenerationCommand />

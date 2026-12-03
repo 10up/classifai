@@ -83,9 +83,7 @@ class ExcerptGeneration extends Feature {
 		add_action( 'enqueue_block_assets', array( $this, 'enqueue_editor_assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 
-		// WordPress 7.2+ renders the excerpt as a field of the post summary
-		// and no longer renders the PluginPostExcerpt slot, so we provide the
-		// edit control of the excerpt field instead.
+		// Ensure things work properly on WordPress 7.2+.
 		if ( function_exists( 'wp_update_entity_fields' ) ) {
 			$this->register_excerpt_field_module();
 			add_action( 'wp_entity_fields_api_init', array( $this, 'update_excerpt_entity_field' ) );
@@ -93,8 +91,7 @@ class ExcerptGeneration extends Feature {
 	}
 
 	/**
-	 * Registers the script module that provides the edit control of the
-	 * excerpt field on WordPress 7.2+.
+	 * Registers the script module that provides the edit control.
 	 */
 	public function register_excerpt_field_module() {
 		wp_register_script_module(
@@ -106,8 +103,7 @@ class ExcerptGeneration extends Feature {
 	}
 
 	/**
-	 * Uses our edit control, which adds the generate excerpt button, for the
-	 * excerpt field of the post types supporting excerpts on WordPress 7.2+.
+	 * Uses our edit control, which adds the generate excerpt button.
 	 */
 	public function update_excerpt_entity_field() {
 		$post_types = get_post_types( array( 'show_in_rest' => true ) );
