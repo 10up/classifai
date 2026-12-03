@@ -6,6 +6,7 @@
 
 namespace Classifai\Tests\Features;
 
+use ActionScheduler_Store;
 use Classifai\Tests\TestCase;
 use Classifai\Features\DescriptiveTextGenerator;
 use Classifai\Services\ImageProcessing;
@@ -21,9 +22,21 @@ class AsyncImageProcessingTest extends TestCase {
 
 	const ALT_TEXT = 'Generated descriptive text.';
 
+	/**
+	 * Whether Action Scheduler has been loaded for the scheduler tests.
+	 *
+	 * @var bool
+	 */
+	private static $action_scheduler_loaded = false;
+
 	public function tear_down() {
 		delete_option( self::OPTION );
 		remove_all_filters( 'classifai_pre_fetch_feature_response' );
+
+		if ( self::$action_scheduler_loaded && function_exists( 'as_unschedule_all_actions' ) ) {
+			as_unschedule_all_actions( ImageProcessing::ASYNC_JOB_HOOK, null, 'classifai' );
+		}
+
 		parent::tear_down();
 	}
 
@@ -61,6 +74,45 @@ class AsyncImageProcessingTest extends TestCase {
 			static function () use ( $response ) {
 				return $response;
 			}
+		);
+	}
+
+	/**
+	 * Load Action Scheduler for the scheduler tests.
+	 *
+	 * The test bootstrap never fires `init`, which Action Scheduler uses to
+	 * initialize its data store and procedural API. The static flag is needed
+	 * because WordPress restores the hook registry between tests.
+	 */
+	private function load_action_scheduler() {
+		if ( self::$action_scheduler_loaded ) {
+			return;
+		}
+
+		if ( ! function_exists( 'as_enqueue_async_action' ) ) {
+			require_once CLASSIFAI_PLUGIN_DIR . '/vendor/woocommerce/action-scheduler/action-scheduler.php';
+		}
+
+		if ( ! did_action( 'action_scheduler_init' ) ) {
+			do_action( 'init' );
+		}
+
+		self::$action_scheduler_loaded = true;
+	}
+
+	/**
+	 * Get the pending async image jobs.
+	 *
+	 * @return array Pending actions for the shared image processing hook.
+	 */
+	private function get_pending_image_jobs(): array {
+		return as_get_scheduled_actions(
+			[
+				'hook'     => ImageProcessing::ASYNC_JOB_HOOK,
+				'group'    => 'classifai',
+				'status'   => ActionScheduler_Store::STATUS_PENDING,
+				'per_page' => -1,
+			]
 		);
 	}
 
@@ -231,5 +283,42 @@ class AsyncImageProcessingTest extends TestCase {
 		( new DescriptiveTextGenerator() )->generate_image_alt_tags( [], $attachment_id );
 
 		$this->assertSame( self::ALT_TEXT, get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) );
+	}
+
+	/**
+	 * Enqueuing the same job twice only schedules one action.
+	 *
+	 * @covers ::enqueue_async_image_job
+	 * @covers ::get_async_job_args
+	 */
+	public function test_enqueue_deduplicates_identical_jobs() {
+		$this->as_user_with_role( 'administrator' );
+		$this->load_action_scheduler();
+
+		$attachment_id = $this->create_image();
+		$feature       = new DescriptiveTextGenerator();
+
+		$this->assertTrue( $feature->enqueue_async_image_job( $attachment_id, 'descriptive_text' ) );
+		$this->assertTrue( $feature->enqueue_async_image_job( $attachment_id, 'descriptive_text' ) );
+
+		$this->assertCount( 1, $this->get_pending_image_jobs() );
+	}
+
+	/**
+	 * Jobs for different attachments are scheduled separately.
+	 *
+	 * @covers ::enqueue_async_image_job
+	 * @covers ::get_async_job_args
+	 */
+	public function test_enqueue_keeps_jobs_for_each_attachment() {
+		$this->as_user_with_role( 'administrator' );
+		$this->load_action_scheduler();
+
+		$feature = new DescriptiveTextGenerator();
+
+		$this->assertTrue( $feature->enqueue_async_image_job( $this->create_image(), 'descriptive_text' ) );
+		$this->assertTrue( $feature->enqueue_async_image_job( $this->create_image(), 'descriptive_text' ) );
+
+		$this->assertCount( 2, $this->get_pending_image_jobs() );
 	}
 }
