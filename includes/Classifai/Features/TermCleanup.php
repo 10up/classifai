@@ -982,9 +982,10 @@ class TermCleanup extends Feature {
 		$to_term   = get_term( $to, $taxonomy );
 		$from_term = get_term( $from, $taxonomy );
 		$args      = array(
-			'tax'   => $taxonomy,
-			's'     => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : false,
-			'paged' => isset( $_GET['paged'] ) ? absint( wp_unslash( $_GET['paged'] ) ) : false,
+			'tax'     => $taxonomy,
+			's'       => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : false,
+			'paged'   => isset( $_GET['paged'] ) ? absint( wp_unslash( $_GET['paged'] ) ) : false,
+			'orderby' => SimilarTermsListTable::get_requested_orderby(),
 		);
 		$redirect  = add_query_arg( $args, $this->setting_page_url );
 
@@ -1079,9 +1080,10 @@ class TermCleanup extends Feature {
 		$term         = isset( $_GET['term'] ) ? absint( wp_unslash( $_GET['term'] ) ) : 0;
 		$similar_term = isset( $_GET['similar_term'] ) ? absint( wp_unslash( $_GET['similar_term'] ) ) : 0;
 		$args         = array(
-			'tax'   => $taxonomy,
-			's'     => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : false,
-			'paged' => isset( $_GET['paged'] ) ? absint( wp_unslash( $_GET['paged'] ) ) : false,
+			'tax'     => $taxonomy,
+			's'       => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : false,
+			'paged'   => isset( $_GET['paged'] ) ? absint( wp_unslash( $_GET['paged'] ) ) : false,
+			'orderby' => SimilarTermsListTable::get_requested_orderby(),
 		);
 		$redirect     = add_query_arg( $args, $this->setting_page_url );
 
