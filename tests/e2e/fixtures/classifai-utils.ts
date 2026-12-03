@@ -458,13 +458,16 @@ export class ClassifAIUtils {
 		// Title-only navigation: URL-param `content` makes WP wrap the content
 		// in a Classic (`core/freeform`) block, which breaks ClassifAI features
 		// that only target paragraph blocks (resize, etc.). We type the
-		// content into the default block appender instead.
+		// content into the default block appender instead. WP 7.2+ starts a
+		// new post with an empty paragraph block in place of the appender.
 		await this.admin.createNewPost( { title } );
 		await this.closeWelcomeGuide();
 
 		if ( content ) {
 			const appender = this.editor.canvas
-				.locator( '.block-editor-default-block-appender__content' )
+				.locator(
+					'.block-editor-default-block-appender__content, [data-type="core/paragraph"][data-empty="true"]'
+				)
 				.first();
 			await appender.waitFor( { state: 'visible', timeout: 10000 } );
 			await appender.click();
@@ -626,6 +629,19 @@ export class ClassifAIUtils {
 		await this.closeWelcomeGuide();
 	}
 
+	/**
+	 * Open the excerpt control of the post sidebar: the excerpt dropdown up to
+	 * WP 7.1, the "Edit Excerpt" button of the post summary on WP 7.2+.
+	 */
+	async openExcerptPanel(): Promise< void > {
+		await this.page
+			.locator(
+				'.editor-post-excerpt__dropdown button, button[aria-label="Edit Excerpt"]'
+			)
+			.first()
+			.click();
+	}
+
 	async verifyExcerptGenerationEnabled( enabled = true ): Promise< void > {
 		await this.openFirstPostInList();
 
@@ -634,9 +650,7 @@ export class ClassifAIUtils {
 		await this.activatePostTab();
 
 		// Find and open the excerpt panel.
-		await this.page
-			.locator( '.editor-post-excerpt__dropdown button' )
-			.click();
+		await this.openExcerptPanel();
 
 		const btn = this.page.locator( '.classifai-excerpt-generation button' );
 		if ( enabled ) {
@@ -826,9 +840,10 @@ export class ClassifAIUtils {
 
 		// Click whichever featured image button exists. Newer WP renders a single
 		// "Set featured image" button; the legacy panel exposes
-		// `.editor-post-featured-image__toggle` once the panel is opened.
+		// `.editor-post-featured-image__toggle` once the panel is opened. WP 7.2+
+		// renders the featured image as a field of the post summary.
 		const toggle = this.page.locator(
-			'.editor-post-featured-image__toggle, .editor-post-featured-image__container button, button:has-text("Set featured image")'
+			'.editor-post-featured-image__toggle, .editor-post-featured-image__container button, button:has-text("Set featured image"), [data-field-id="featured_media"] [role="button"]'
 		);
 		await toggle.first().click();
 	}
@@ -920,8 +935,10 @@ export class ClassifAIUtils {
 			await buttonLocator.click();
 		}
 
+		// Up to WP 7.1 the terms are FormTokenField tokens. WP 7.2+ renders
+		// them as chips, in a toolbar labelled by the name of each term.
 		const tokenSelector =
-			'span.components-form-token-field__token-text span[aria-hidden="true"]';
+			'span.components-form-token-field__token-text span[aria-hidden="true"], [role="toolbar"] [aria-labelledby] > span[id]';
 		const tokens = panel.locator( tokenSelector );
 		await expect( tokens.first() ).toBeVisible();
 

@@ -82,6 +82,51 @@ class ExcerptGeneration extends Feature {
 	public function feature_setup() {
 		add_action( 'enqueue_block_assets', array( $this, 'enqueue_editor_assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
+
+		// Ensure things work properly on WordPress 7.2+.
+		if ( function_exists( 'wp_update_entity_fields' ) ) {
+			$this->register_excerpt_field_module();
+			add_action( 'wp_entity_fields_api_init', array( $this, 'update_excerpt_entity_field' ) );
+		}
+	}
+
+	/**
+	 * Registers the script module that provides the edit control.
+	 */
+	public function register_excerpt_field_module() {
+		wp_register_script_module(
+			'classifai/excerpt-field',
+			CLASSIFAI_PLUGIN_URL . 'assets/js/excerpt-field.js',
+			array(),
+			CLASSIFAI_PLUGIN_VERSION
+		);
+	}
+
+	/**
+	 * Uses our edit control, which adds the generate excerpt button.
+	 */
+	public function update_excerpt_entity_field() {
+		$post_types = get_post_types( array( 'show_in_rest' => true ) );
+
+		foreach ( $post_types as $post_type ) {
+			if ( 'attachment' === $post_type || ! post_type_supports( $post_type, 'excerpt' ) ) {
+				continue;
+			}
+
+			// Only update the field when core registered it for this post type.
+			$registered = wp_list_pluck( wp_get_registered_entity_fields( 'postType', $post_type ), 'id' ); /** @phpstan-ignore function.notFound (added in WordPress 7.2, guarded by function_exists) */
+			if ( ! in_array( 'excerpt', $registered, true ) ) {
+				continue;
+			}
+
+			wp_update_entity_fields( /** @phpstan-ignore function.notFound (added in WordPress 7.2, guarded by function_exists) */
+				'classifai',
+				'postType',
+				$post_type,
+				array( array( 'id' => 'excerpt' ) ),
+				'classifai/excerpt-field'
+			);
+		}
 	}
 
 	/**
