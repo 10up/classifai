@@ -54,34 +54,37 @@ Please report security bugs found in the source code of the undefined plugin thr
 
 == Upgrade Notice ==
 
+= 3.9.1 =
+This release bumps the WordPress minimum from 6.9 to 7.0.
+
 = 3.9.0 =
-**Note that this release bumps the WordPress minimum from 6.8 to 6.9.**
+This release bumps the WordPress minimum from 6.8 to 6.9.
 
 = 3.8.0 =
-**Note that the legacy settings screen (enabled via the `classifai_use_legacy_settings_panel` filter) is now formally deprecated and scheduled for removal in a future release. Please migrate to the new React-based settings experience.**
+The legacy settings screen (enabled via the `classifai_use_legacy_settings_panel` filter) is now formally deprecated and scheduled for removal in a future release. Please migrate to the new React-based settings experience.
 
 = 3.3.0 =
-**Note that this release bumps the WordPress minimum from 6.5 to 6.6.**
+This release bumps the WordPress minimum from 6.5 to 6.6.
 
 = 3.2.0 =
-**Note that this release of ClassifAI rearchitects how the settings pages are built, from a standard PHP approach to using React components. If you've created custom Features or Providers or added your own custom settings, you'll need to update your code to work in this new structure. See our [documentation](https://10up.github.io/classifai/advanced-docs/useful-snippets) for examples.**
+This release of ClassifAI rearchitects how the settings pages are built, from a standard PHP approach to using React components. If you've created custom Features or Providers or added your own custom settings, you'll need to update your code to work in this new structure. See our [documentation](https://10up.github.io/classifai/advanced-docs/useful-snippets) for examples.
 
-**Also note that this release bumps the WordPress minimum from 6.1 to 6.5.**
+This release bumps the WordPress minimum from 6.1 to 6.5.
 
 = 3.0.0 =
-**Note that this is a major release of ClassifAI that restructures most of the codebase and will have some breaking changes. If you're extending ClassifAI in any way, please ensure you fully test those integrations prior to running this update on production. For more details on what is changing, see the [migration guide](https://10up.github.io/classifai/advanced-docs/migration-guide-v2-to-v3).**
+This is a major release of ClassifAI that restructures most of the codebase and will have some breaking changes. If you're extending ClassifAI in any way, please ensure you fully test those integrations prior to running this update on production. For more details on what is changing, see the [migration guide](https://10up.github.io/classifai/advanced-docs/migration-guide-v2-to-v3).
 
 = 2.5.0 =
-**Note that this release bumps the WordPress minimum from 5.8 to 6.1.**
+This release bumps the WordPress minimum from 5.8 to 6.1.
 
 = 2.3.0 =
-**Note that this release bumps the WordPress minimum from 5.7 to 5.8.**
+This release bumps the WordPress minimum from 5.7 to 5.8.
 
 = 2.1.0 =
-**Note that this release moves the ClassifAI settings to be nested under Tools instead of it's own menu.**
+This release moves the ClassifAI settings to be nested under Tools instead of it's own menu.
 
 = 1.8.1 =
-**Note that this release bumps the WordPress minimum from 5.6 to 5.7 and the PHP minimum from 7.2 to 7.4.**
+This release bumps the WordPress minimum from 5.6 to 5.7 and the PHP minimum from 7.2 to 7.4.
 
 = 1.8.0 =
-**Note that this release bumps the PHP minimum from 7.0 to 7.2.**
+This release bumps the PHP minimum from 7.0 to 7.2.
