@@ -22,7 +22,14 @@ All notable changes to this project will be documented in this file, per [the Ke
 - PHP warnings when no models are returned for the Google AI and Together AI providers ([#1292](https://github.com/10up/classifai/pull/1292)).
 - PHP deprecation in Term Cleanup when the Elasticsearch version is unknown ([#1292](https://github.com/10up/classifai/pull/1292)).
 
+### Security
+- Resolve GHSA-fg62-h64c-495p ([GHSA-fg62-h64c-495p](https://github.com/10up/classifai/security/advisories/GHSA-fg62-h64c-495p)).
+- Resolve GHSA-63c5-vgw9-g3g3 ([GHSA-63c5-vgw9-g3g3](https://github.com/10up/classifai/security/advisories/GHSA-63c5-vgw9-g3g3)).
+- Resolve GHSA-6773-3g3h-hw92 ([GHSA-6773-3g3h-hw92](https://github.com/10up/classifai/security/advisories/GHSA-6773-3g3h-hw92)).
+- Resolve GHSA-3j5j-rr66-rh7v ([GHSA-3j5j-rr66-rh7v](https://github.com/10up/classifai/security/advisories/GHSA-3j5j-rr66-rh7v)).
+
 ### Developer
+
 - Update our Playground Preview workflow to derive the PR details from the triggering run ([#1184](https://github.com/10up/classifai/pull/1184)).
 - Add E2E test cases for Usage Tracking Feature ([#1066](https://github.com/10up/classifai/pull/1066)).
 - README CI badges now point at the existing `Test` workflow (`test.yml`) ([#1312](https://github.com/10up/classifai/pull/1312)).
