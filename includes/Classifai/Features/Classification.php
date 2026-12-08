@@ -552,6 +552,10 @@ class Classification extends Feature {
 			exit();
 		}
 
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_die( esc_html__( 'You don\'t have permission to perform this operation.', 'classifai' ) );
+		}
+
 		// Check to see if processing is disabled and overwrite that.
 		// Since we are manually classifying, we want to force this.
 		$enabled = get_post_meta( $post_id, '_classifai_process_content', true );

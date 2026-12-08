@@ -85,6 +85,7 @@ class TextToSpeech extends Feature {
 
 		add_action( 'rest_api_init', array( $this, 'register_endpoints' ) );
 		add_action( 'classifai_schedule_text_to_speech_job', array( $this, 'generate_text_to_speech_audio' ), 10, 2 );
+		add_action( 'post_updated', array( $this, 'sync_audio_visibility' ), 10, 3 );
 
 		if ( $this->is_enabled() ) {
 			add_filter( 'the_content', array( $this, 'render_post_audio_controls' ) );
@@ -713,8 +714,9 @@ class TextToSpeech extends Feature {
 
 		// The audio file name.
 		$audio_file_name = sprintf(
-			'post-as-audio-%1$s.mp3',
-			$post_id
+			'post-as-audio-%1$s-%2$s.mp3',
+			$post_id,
+			wp_generate_password( 12, false )
 		);
 
 		// Upload the audio stream as an .mp3 file.
@@ -737,6 +739,7 @@ class TextToSpeech extends Feature {
 				'guid'           => $file_data['file'],
 				'post_title'     => $audio_file_name,
 				'post_mime_type' => $file_data['type'],
+				'post_status'    => $this->get_audio_post_status( $post_id ),
 			),
 			$file_data['file'],
 			$post_id
@@ -764,6 +767,56 @@ class TextToSpeech extends Feature {
 	}
 
 	/**
+	 * Keeps a post's audio hidden from visitors while the post has a password.
+	 *
+	 * @param int      $post_id     The post ID.
+	 * @param \WP_Post $post_after  The post after the update.
+	 * @param \WP_Post $post_before The post before the update.
+	 */
+	public function sync_audio_visibility( $post_id, $post_after, $post_before ) {
+		if ( ! $post_after instanceof \WP_Post || ! $post_before instanceof \WP_Post ) {
+			return;
+		}
+
+		// Only a password being added or removed changes who may see the audio.
+		if ( ( '' === $post_after->post_password ) === ( '' === $post_before->post_password ) ) {
+			return;
+		}
+
+		$audio_id = absint( get_post_meta( $post_id, self::AUDIO_ID_KEY, true ) );
+		$audio    = $audio_id ? get_post( $audio_id ) : null;
+
+		if ( ! $audio || 'attachment' !== $audio->post_type ) {
+			return;
+		}
+
+		$status = $this->get_audio_post_status( (int) $post_id );
+
+		if ( $status === $audio->post_status ) {
+			return;
+		}
+
+		wp_update_post(
+			array(
+				'ID'          => $audio_id,
+				'post_status' => $status,
+			)
+		);
+	}
+
+	/**
+	 * Returns the post status a post's audio attachment should have.
+	 *
+	 * @param int $post_id The post the audio belongs to.
+	 * @return string 'private' while the post has a password, otherwise 'inherit'.
+	 */
+	private function get_audio_post_status( int $post_id ): string {
+		$post = get_post( $post_id );
+
+		return $post && '' !== $post->post_password ? 'private' : 'inherit';
+	}
+
+	/**
 	 * Adds audio controls to the post that has speech synthesis enabled.
 	 *
 	 * @param string $content Post content.
@@ -775,7 +828,8 @@ class TextToSpeech extends Feature {
 		if (
 			! $_post instanceof \WP_Post ||
 			! is_singular( $_post->post_type ) ||
-			! in_array( $_post->post_type, $this->get_supported_post_types(), true )
+			! in_array( $_post->post_type, $this->get_supported_post_types(), true ) ||
+			post_password_required( $_post )
 		) {
 			return $content;
 		}

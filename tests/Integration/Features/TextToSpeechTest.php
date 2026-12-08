@@ -19,6 +19,7 @@ class TextToSpeechTest extends TestCase {
 
 	public function tear_down() {
 		delete_option( self::OPTION );
+		unset( $GLOBALS['post'] );
 		parent::tear_down();
 	}
 
@@ -152,5 +153,92 @@ class TextToSpeechTest extends TestCase {
 		$this->assertSame( $attachment_id, (int) get_post_meta( $post_id, TextToSpeech::AUDIO_ID_KEY, true ) );
 		$this->assertNotNull( get_post( $attachment_id ), 'The cached audio attachment is preserved.' );
 		$this->assertSame( 'real-audio-bytes', file_get_contents( $audio_file ) );
+	}
+
+	/**
+	 * The audio player is not shown on a password-protected post until the password is entered.
+	 *
+	 * @covers ::render_post_audio_controls
+	 */
+	public function test_audio_controls_hidden_when_password_required() {
+		$this->enable_feature();
+
+		$post_id = self::factory()->post->create( [ 'post_password' => 'secret' ] );
+		( new TextToSpeech() )->save( 'fake-audio-bytes', $post_id );
+
+		$this->go_to( get_permalink( $post_id ) );
+		$GLOBALS['post'] = get_post( $post_id );
+		$this->assertSame( 'content', ( new TextToSpeech() )->render_post_audio_controls( 'content' ) );
+
+		// Simulate the visitor having entered the correct password.
+		add_filter( 'post_password_required', '__return_false' );
+		$this->assertStringContainsString( '<audio', ( new TextToSpeech() )->render_post_audio_controls( 'content' ) );
+		remove_filter( 'post_password_required', '__return_false' );
+	}
+
+	/**
+	 * Audio for a password-protected post is private, so core's REST media
+	 * endpoints never hand its URL to visitors.
+	 *
+	 * @covers ::save
+	 */
+	public function test_audio_for_password_protected_post_is_hidden_from_rest() {
+		$post_id  = self::factory()->post->create( [ 'post_password' => 'secret' ] );
+		$audio_id = ( new TextToSpeech() )->save( 'fake-audio-bytes', $post_id );
+
+		$this->assertSame( 'private', get_post( $audio_id )->post_status );
+		$this->assertNotEmpty( wp_get_attachment_url( $audio_id ), 'The player still needs the file URL.' );
+
+		wp_set_current_user( 0 );
+
+		$single = rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/media/' . $audio_id ) );
+		$this->assertSame( 401, $single->get_status() );
+
+		$list = new WP_REST_Request( 'GET', '/wp/v2/media' );
+		$list->set_param( 'parent', $post_id );
+		$this->assertSame( [], rest_do_request( $list )->get_data() );
+	}
+
+	/**
+	 * Audio for a post without a password keeps the default inherit status.
+	 *
+	 * @covers ::save
+	 */
+	public function test_audio_for_public_post_inherits_status() {
+		$post_id  = self::factory()->post->create();
+		$audio_id = ( new TextToSpeech() )->save( 'fake-audio-bytes', $post_id );
+
+		$this->assertSame( 'inherit', get_post( $audio_id )->post_status );
+	}
+
+	/**
+	 * Adding or removing a post's password hides or restores its audio for visitors.
+	 *
+	 * @covers ::sync_audio_visibility
+	 */
+	public function test_password_change_syncs_audio_visibility() {
+		$feature  = new TextToSpeech();
+		$post_id  = self::factory()->post->create();
+		$audio_id = $feature->save( 'fake-audio-bytes', $post_id );
+
+		add_action( 'post_updated', [ $feature, 'sync_audio_visibility' ], 10, 3 );
+
+		wp_update_post(
+			[
+				'ID'            => $post_id,
+				'post_password' => 'secret',
+			]
+		);
+		$this->assertSame( 'private', get_post( $audio_id )->post_status );
+
+		wp_update_post(
+			[
+				'ID'            => $post_id,
+				'post_password' => '',
+			]
+		);
+		$this->assertSame( 'inherit', get_post( $audio_id )->post_status );
+
+		remove_action( 'post_updated', [ $feature, 'sync_audio_visibility' ], 10 );
 	}
 }
