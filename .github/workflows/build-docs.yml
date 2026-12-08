@@ -12,7 +12,7 @@ permissions: {}
 jobs:
   build-docs:
     name: Build docs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
 
