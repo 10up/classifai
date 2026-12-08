@@ -11,7 +11,7 @@ namespace ClassifaiVendor\GuzzleHttp\Promise;
  * maintains a constant stack size. You can use the task queue asynchronously
  * by calling the `run()` function of the global task queue in an event loop.
  *
- *     GuzzleHttp\Promise\Utils::queue()->run();
+ *     ClassifaiVendor\GuzzleHttp\Promise\Utils::queue()->run();
  *
  * @final
  */

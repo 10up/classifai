@@ -491,7 +491,7 @@ class Embeddings extends Provider {
 		$embedding_posts = get_posts(
 			array(
 				'post_type'      => 'any',
-				'posts_per_page' => -1, // phpcs:ignore WordPress.WP.PostsPerPageNoUnlimited.posts_per_page_posts_per_page
+				'posts_per_page' => -1, // phpcs:ignore WordPress.WP.PostsPerPageNoUnlimited.posts_per_page_posts_per_page, WordPressVIPMinimum.Performance.NoPaging.posts_per_page_posts_per_page
 				'fields'         => 'ids',
 				'meta_key'       => 'classifai_openai_embeddings', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_compare'   => 'EXISTS',
@@ -1743,6 +1743,10 @@ class Embeddings extends Provider {
 	 * @return bool
 	 */
 	public function is_embeddings_generation_in_progress(): bool {
+		if ( ! self::$scheduler_instance ) {
+			return false;
+		}
+
 		if ( $this->feature_instance instanceof Classification ) {
 			return self::$scheduler_instance->is_embeddings_generation_in_progress( 'classifai_generate_term_embedding_job' );
 		}

@@ -15,7 +15,7 @@ final class Utils
      *
      * <code>
      * while ($eventLoop->isRunning()) {
-     *     GuzzleHttp\Promise\Utils::queue()->run();
+     *     ClassifaiVendor\GuzzleHttp\Promise\Utils::queue()->run();
      * }
      * </code>
      *

@@ -89,25 +89,25 @@ class AwsClient implements AwsClientInterface
      * - credentials:
      *   (ClassifaiVendor\Aws\Credentials\CredentialsInterface|array|bool|callable) Specifies
      *   the credentials used to sign requests. Provide an
-     *   Aws\Credentials\CredentialsInterface object, an associative array of
+     *   ClassifaiVendor\Aws\Credentials\CredentialsInterface object, an associative array of
      *   "key", "secret", and an optional "token" key, `false` to use null
      *   credentials, or a callable credentials provider used to create
-     *   credentials or return null. See Aws\Credentials\CredentialProvider for
+     *   credentials or return null. See ClassifaiVendor\Aws\Credentials\CredentialProvider for
      *   a list of built-in credentials providers. If no credentials are
      *   provided, the SDK will attempt to load them from the environment.
      * - token:
      *   (ClassifaiVendor\Aws\Token\TokenInterface|array|bool|callable) Specifies
      *   the token used to authorize requests. Provide an
-     *   Aws\Token\TokenInterface object, an associative array of
+     *   ClassifaiVendor\Aws\Token\TokenInterface object, an associative array of
      *   "token" and an optional "expires" key, `false` to use no
      *   token, or a callable token provider used to create a
-     *   token or return null. See Aws\Token\TokenProvider for
+     *   token or return null. See ClassifaiVendor\Aws\Token\TokenProvider for
      *   a list of built-in token providers. If no token is
      *   provided, the SDK will attempt to load one from the environment.
      * - csm:
      *   (ClassifaiVendor\Aws\ClientSideMonitoring\ConfigurationInterface|array|callable) Specifies
      *   the credentials used to sign requests. Provide an
-     *   Aws\ClientSideMonitoring\ConfigurationInterface object, a callable
+     *   ClassifaiVendor\Aws\ClientSideMonitoring\ConfigurationInterface object, a callable
      *   configuration provider used to create client-side monitoring configuration,
      *   `false` to disable csm, or an associative array with the following keys:
      *   enabled: (bool) Set to true to enable client-side monitoring, defaults
@@ -128,7 +128,7 @@ class AwsClient implements AwsClientInterface
      *   the following keys: retries: (bool) Set to false to disable reporting
      *   on retries attempted; http: (bool) Set to true to enable collecting
      *   statistics from lower level HTTP adapters (e.g., values returned in
-     *   GuzzleHttp\TransferStats). HTTP handlers must support an
+     *   ClassifaiVendor\GuzzleHttp\TransferStats). HTTP handlers must support an
      *   `http_stats_receiver` option for this to have an effect; timer: (bool)
      *   Set to true to enable a command timer that reports the total wall clock
      *   time spent on an operation in seconds.
@@ -141,9 +141,9 @@ class AwsClient implements AwsClientInterface
      *   required when connecting to a custom endpoint (e.g., a local version
      *   of S3).
      * - endpoint_discovery: (ClassifaiVendor\Aws\EndpointDiscovery\ConfigurationInterface,
-     *   Aws\CacheInterface, array, callable) Settings for endpoint discovery.
-     *   Provide an instance of Aws\EndpointDiscovery\ConfigurationInterface,
-     *   an instance Aws\CacheInterface, a callable that provides a promise for
+     *   ClassifaiVendor\Aws\CacheInterface, array, callable) Settings for endpoint discovery.
+     *   Provide an instance of ClassifaiVendor\Aws\EndpointDiscovery\ConfigurationInterface,
+     *   an instance ClassifaiVendor\Aws\CacheInterface, a callable that provides a promise for
      *   a Configuration object, or an associative array with the following
      *   keys: enabled: (bool) Set to true to enable endpoint discovery, false
      *   to explicitly disable it, defaults to false; cache_limit: (int) The
@@ -151,12 +151,12 @@ class AwsClient implements AwsClientInterface
      * - endpoint_provider: (callable) An optional PHP callable that
      *   accepts a hash of options including a "service" and "region" key and
      *   returns NULL or a hash of endpoint data, of which the "endpoint" key
-     *   is required. See Aws\Endpoint\EndpointProvider for a list of built-in
+     *   is required. See ClassifaiVendor\Aws\Endpoint\EndpointProvider for a list of built-in
      *   providers.
      * - handler: (callable) A handler that accepts a command object,
      *   request object and returns a promise that is fulfilled with an
-     *   Aws\ResultInterface object or rejected with an
-     *   Aws\Exception\AwsException. A handler does not accept a next handler
+     *   ClassifaiVendor\Aws\ResultInterface object or rejected with an
+     *   ClassifaiVendor\Aws\Exception\AwsException. A handler does not accept a next handler
      *   as it is terminal and expected to fulfill a command. If no handler is
      *   provided, a default Guzzle handler will be utilized.
      * - http: (array, default=array(0)) Set to an array of SDK request
@@ -184,8 +184,8 @@ class AwsClient implements AwsClientInterface
      *   array, callable) Configures the retry mode and maximum number of
      *   allowed retries for a client (pass 0 to disable retries). Provide an
      *   integer for 'legacy' mode with the specified number of retries.
-     *   Otherwise provide an instance of Aws\Retry\ConfigurationInterface, an
-     *   instance of  Aws\CacheInterface, a callable function, or an array with
+     *   Otherwise provide an instance of ClassifaiVendor\Aws\Retry\ConfigurationInterface, an
+     *   instance of  ClassifaiVendor\Aws\CacheInterface, a callable function, or an array with
      *   the following keys: mode: (string) Set to 'legacy', 'standard' (uses
      *   retry quota management), or 'adapative' (an experimental mode that adds
      *   client-side rate limiting to standard mode); max_attempts (int) The
@@ -199,7 +199,7 @@ class AwsClient implements AwsClientInterface
      *   version name (e.g., "v4"), a service name, and region, and
      *   returns a SignatureInterface object or null. This provider is used to
      *   create signers utilized by the client. See
-     *   Aws\Signature\SignatureProvider for a list of built-in providers
+     *   ClassifaiVendor\Aws\Signature\SignatureProvider for a list of built-in providers
      * - signature_version: (string) A string representing a custom
      *   signature version to use with a service (e.g., v4). Note that
      *   per/operation signature version MAY override this requested signature
@@ -399,7 +399,7 @@ class AwsClient implements AwsClientInterface
 
         return [
             strtolower($service),
-            "ClassifaiVendor\\Aws\\{$service}\\Exception\\{$service}Exception"
+            "Aws\\{$service}\\Exception\\{$service}Exception"
         ];
     }
 

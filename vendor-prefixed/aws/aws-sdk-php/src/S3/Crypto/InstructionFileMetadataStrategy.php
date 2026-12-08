@@ -1,9 +1,9 @@
 <?php
 namespace ClassifaiVendor\Aws\S3\Crypto;
 
-use \ClassifaiVendor\Aws\Crypto\MetadataStrategyInterface;
-use \ClassifaiVendor\Aws\Crypto\MetadataEnvelope;
-use \ClassifaiVendor\Aws\S3\S3Client;
+use ClassifaiVendor\Aws\Crypto\MetadataStrategyInterface;
+use ClassifaiVendor\Aws\Crypto\MetadataEnvelope;
+use ClassifaiVendor\Aws\S3\S3Client;
 
 /**
  * Stores and reads encryption MetadataEnvelope information in a file on Amazon

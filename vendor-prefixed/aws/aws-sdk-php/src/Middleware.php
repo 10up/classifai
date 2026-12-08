@@ -391,8 +391,8 @@ final class Middleware
     /**
      * Creates a middleware that applies a map function to results.
      *
-     * @param callable $f Map function that accepts an Aws\ResultInterface and
-     *                    returns an Aws\ResultInterface.
+     * @param callable $f Map function that accepts an ClassifaiVendor\Aws\ResultInterface and
+     *                    returns an ClassifaiVendor\Aws\ResultInterface.
      *
      * @return callable
      */

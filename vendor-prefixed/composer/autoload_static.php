@@ -4,7 +4,7 @@
 
 namespace ClassifaiVendor\Composer\Autoload;
 
-class ComposerStaticInit22a68acfd04193a98325c8fddfa2526d
+class ComposerStaticInite9df2e4cd73324a3e089abac4f50ea19
 {
     public static $files = array (
         'b986a1bf9d2dc9e4419a354b73d10b35' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
@@ -73,6 +73,7 @@ class ComposerStaticInit22a68acfd04193a98325c8fddfa2526d
 
     public static $classMap = array (
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
+        'ClassifaiVendor\\Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'ClassifaiVendor\\AWS\\CRT\\Auth\\AwsCredentials' => __DIR__ . '/..' . '/aws/aws-crt-php/src/AWS/CRT/Auth/AwsCredentials.php',
         'ClassifaiVendor\\AWS\\CRT\\Auth\\CredentialsProvider' => __DIR__ . '/..' . '/aws/aws-crt-php/src/AWS/CRT/Auth/CredentialsProvider.php',
         'ClassifaiVendor\\AWS\\CRT\\Auth\\Signable' => __DIR__ . '/..' . '/aws/aws-crt-php/src/AWS/CRT/Auth/Signable.php',
@@ -524,7 +525,6 @@ class ComposerStaticInit22a68acfd04193a98325c8fddfa2526d
         'ClassifaiVendor\\Symfony\\Polyfill\\Mbstring\\Mbstring' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/Mbstring.php',
         'ClassifaiVendor\\Symfony\\Polyfill\\Php80\\Php80' => __DIR__ . '/..' . '/symfony/polyfill-php80/Php80.php',
         'ClassifaiVendor\\Symfony\\Polyfill\\Php80\\PhpToken' => __DIR__ . '/..' . '/symfony/polyfill-php80/PhpToken.php',
-        'ClassifaiVendor\\Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'PhpToken' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/PhpToken.php',
         'Stringable' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Stringable.php',
         'UnhandledMatchError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
@@ -534,9 +534,9 @@ class ComposerStaticInit22a68acfd04193a98325c8fddfa2526d
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit22a68acfd04193a98325c8fddfa2526d::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit22a68acfd04193a98325c8fddfa2526d::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit22a68acfd04193a98325c8fddfa2526d::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInite9df2e4cd73324a3e089abac4f50ea19::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInite9df2e4cd73324a3e089abac4f50ea19::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInite9df2e4cd73324a3e089abac4f50ea19::$classMap;
 
         }, null, ClassLoader::class);
     }

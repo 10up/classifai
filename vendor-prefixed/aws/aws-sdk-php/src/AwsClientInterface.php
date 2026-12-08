@@ -63,7 +63,7 @@ interface AwsClientInterface
 
     /**
      * Returns a promise that is fulfilled with an
-     * {@see \Aws\Credentials\CredentialsInterface} object.
+     * {@see \ClassifaiVendor\Aws\Credentials\CredentialsInterface} object.
      *
      * If you need the credentials synchronously, then call the wait() method
      * on the returned promise.

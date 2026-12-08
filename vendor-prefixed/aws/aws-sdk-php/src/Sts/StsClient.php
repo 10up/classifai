@@ -37,14 +37,14 @@ class StsClient extends AwsClient
      * {@inheritdoc}
      *
      * In addition to the options available to
-     * {@see \Aws\AwsClient::__construct}, StsClient accepts the following
+     * {@see \ClassifaiVendor\Aws\AwsClient::__construct}, StsClient accepts the following
      * options:
      *
      * - sts_regional_endpoints:
      *   (ClassifaiVendor\Aws\Sts\RegionalEndpoints\ConfigurationInterface|ClassifaiVendor\Aws\CacheInterface\|callable|string|array)
      *   Specifies whether to use regional or legacy endpoints for legacy regions.
-     *   Provide an Aws\Sts\RegionalEndpoints\ConfigurationInterface object, an
-     *   instance of Aws\CacheInterface, a callable configuration provider used
+     *   Provide an ClassifaiVendor\Aws\Sts\RegionalEndpoints\ConfigurationInterface object, an
+     *   instance of ClassifaiVendor\Aws\CacheInterface, a callable configuration provider used
      *   to create endpoint configuration, a string value of `legacy` or
      *   `regional`, or an associative array with the following keys:
      *   endpoint_types (string)  Set to `legacy` or `regional`, defaults to

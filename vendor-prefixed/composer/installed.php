@@ -4,7 +4,7 @@
     'name' => '10up/classifai',
     'pretty_version' => 'dev-trunk',
     'version' => 'dev-trunk',
-    'reference' => '34b221017b5654aff83198030cf0db4ddb68cfc6',
+    'reference' => 'f826bf2fbf0a8b7c9942919856d1cbc628cad1a5',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 

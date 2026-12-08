@@ -9,8 +9,8 @@ use ClassifaiVendor\GuzzleHttp\Promise;
 
 /**
  * A configuration provider is a function that returns a promise that is
- * fulfilled with a {@see \Aws\S3\UseArnRegion\ConfigurationInterface}
- * or rejected with an {@see \Aws\S3\UseArnRegion\Exception\ConfigurationException}.
+ * fulfilled with a {@see \ClassifaiVendor\Aws\S3\UseArnRegion\ConfigurationInterface}
+ * or rejected with an {@see \ClassifaiVendor\Aws\S3\UseArnRegion\Exception\ConfigurationException}.
  *
  * <code>
  * use ClassifaiVendor\Aws\S3\UseArnRegion\ConfigurationProvider;
@@ -22,7 +22,7 @@ use ClassifaiVendor\GuzzleHttp\Promise;
  * Configuration providers can be composed to create configuration using
  * conditional logic that can create different configurations in different
  * environments. You can compose multiple providers into a single provider using
- * {@see Aws\S3\UseArnRegion\ConfigurationProvider::chain}. This function
+ * {@see ClassifaiVendor\Aws\S3\UseArnRegion\ConfigurationProvider::chain}. This function
  * accepts providers as variadic arguments and returns a new function that will
  * invoke each provider until a successful configuration is returned.
  *

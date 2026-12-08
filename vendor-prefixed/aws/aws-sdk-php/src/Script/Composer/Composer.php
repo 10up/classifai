@@ -1,7 +1,7 @@
 <?php
 namespace ClassifaiVendor\Aws\Script\Composer;
 
-use Composer\Script\Event;
+use ClassifaiVendor\Composer\Script\Event;
 use Symfony\Component\Filesystem\Exception\IOException;
 use Symfony\Component\Filesystem\Filesystem;
 

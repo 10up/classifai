@@ -2,9 +2,9 @@
 # This file is distributed under the GPLv2.
 msgid ""
 msgstr ""
-"Project-Id-Version: ClassifAI 3.9.0\n"
+"Project-Id-Version: ClassifAI 3.9.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/classifai\n"
-"POT-Creation-Date: 2026-07-15 15:24:10+00:00\n"
+"POT-Creation-Date: 2026-12-08 23:06:18+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -34,7 +34,7 @@ msgid ""
 msgstr ""
 
 #: includes/Classifai/Admin/BulkActions.php:126
-#: includes/Classifai/Admin/BulkActions.php:336
+#: includes/Classifai/Admin/BulkActions.php:344
 msgid "Classify"
 msgstr ""
 
@@ -46,101 +46,101 @@ msgstr ""
 msgid "Generate audio (text to speech)"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:245
+#: includes/Classifai/Admin/BulkActions.php:249
 #: includes/Classifai/Features/Moderation.php:268
 msgid "Moderate"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:344
-#: includes/Classifai/Features/ExcerptGeneration.php:291
+#: includes/Classifai/Admin/BulkActions.php:352
+#: includes/Classifai/Features/ExcerptGeneration.php:336
 msgid "Generate excerpt"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:352
+#: includes/Classifai/Admin/BulkActions.php:360
 msgid "Text to speech"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:395
-#: includes/Classifai/Admin/BulkActions.php:542
+#: includes/Classifai/Admin/BulkActions.php:403
+#: includes/Classifai/Admin/BulkActions.php:558
 #: includes/Classifai/Features/DescriptiveTextGenerator.php:264
 #: includes/Classifai/Providers/Azure/ComputerVision.php:898
 msgid "Generate descriptive text"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:399
-#: includes/Classifai/Admin/BulkActions.php:550
+#: includes/Classifai/Admin/BulkActions.php:407
+#: includes/Classifai/Admin/BulkActions.php:566
 #: includes/Classifai/Features/ImageTagsGenerator.php:286
 msgid "Generate image tags"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:403
-#: includes/Classifai/Admin/BulkActions.php:558
+#: includes/Classifai/Admin/BulkActions.php:411
+#: includes/Classifai/Admin/BulkActions.php:574
 msgid "Crop image"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:407
+#: includes/Classifai/Admin/BulkActions.php:415
 msgid "Extract text from images"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:411
+#: includes/Classifai/Admin/BulkActions.php:419
 msgid "Extract text from PDFs"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:415
-#: includes/Classifai/Admin/BulkActions.php:575
+#: includes/Classifai/Admin/BulkActions.php:423
+#: includes/Classifai/Admin/BulkActions.php:591
 #: includes/Classifai/Features/AudioTranscriptsGeneration.php:175
 msgid "Transcribe audio"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:533
+#: includes/Classifai/Admin/BulkActions.php:549
 msgid "Extract text from PDF"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:566
+#: includes/Classifai/Admin/BulkActions.php:582
 msgid "Extract text from image"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:617
+#: includes/Classifai/Admin/BulkActions.php:633
 msgid "Excerpts generated for"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:621
+#: includes/Classifai/Admin/BulkActions.php:637
 msgid "Text to speech conversion done for"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:625
+#: includes/Classifai/Admin/BulkActions.php:641
 msgid "PDF Text extraction done for"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:630
+#: includes/Classifai/Admin/BulkActions.php:646
 msgid "Alt text generated for"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:635
+#: includes/Classifai/Admin/BulkActions.php:651
 msgid "Tags generated for"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:640
+#: includes/Classifai/Admin/BulkActions.php:656
 msgid "Cropping done for"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:645
+#: includes/Classifai/Admin/BulkActions.php:661
 msgid "Text extraction done for"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:650
+#: includes/Classifai/Admin/BulkActions.php:666
 msgid "Audio transcribed for"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:655
+#: includes/Classifai/Admin/BulkActions.php:671
 msgid "Classification done for"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:659
+#: includes/Classifai/Admin/BulkActions.php:675
 msgid "Moderation done for"
 msgstr ""
 
-#: includes/Classifai/Admin/BulkActions.php:666
+#: includes/Classifai/Admin/BulkActions.php:682
 #. translators: %1$s: action, %2$s: number of posts, %3$s: post type
 msgid "%1$s %2$s %3$s."
 msgid_plural "%1$s %2$s %3$ss."
@@ -626,7 +626,7 @@ msgstr ""
 msgid "Classification not enabled for current item."
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:414
+#: includes/Classifai/Features/Classification.php:416
 #: includes/Classifai/Providers/Azure/Embeddings.php:355
 #: includes/Classifai/Providers/Localhost/OllamaEmbeddings.php:425
 #: includes/Classifai/Providers/OpenAI/Embeddings.php:533
@@ -634,19 +634,20 @@ msgstr ""
 msgid "Failed nonce check."
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:449
+#: includes/Classifai/Features/Classification.php:451
 msgid "ClassifAI Language Processing"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:473
+#: includes/Classifai/Features/Classification.php:475
 msgid "Automatically tag content on update"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:479
+#: includes/Classifai/Features/Classification.php:481
 msgid "Suggest terms & tags"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:544
+#: includes/Classifai/Features/Classification.php:546
+#: includes/Classifai/Features/Classification.php:556
 #: includes/Classifai/Features/TermCleanup.php:365
 #: includes/Classifai/Features/TermCleanup.php:369
 #: includes/Classifai/Features/TermCleanup.php:432
@@ -655,77 +656,77 @@ msgstr ""
 msgid "You don't have permission to perform this operation."
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:617
+#: includes/Classifai/Features/Classification.php:623
 msgid "Error: Failed to classify content."
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:634
-#: includes/Classifai/Features/TextToSpeech.php:509
+#: includes/Classifai/Features/Classification.php:640
+#: includes/Classifai/Features/TextToSpeech.php:510
 msgid "Post"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:644
+#: includes/Classifai/Features/Classification.php:650
 #. translators: %s is post type label.
 msgid "%s classified successfully."
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:714
+#: includes/Classifai/Features/Classification.php:720
 msgid "Preview Language Processing"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:726
+#: includes/Classifai/Features/Classification.php:732
 msgid "Preview"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:757
+#: includes/Classifai/Features/Classification.php:763
 msgid "Classify your content automatically or when manually triggered."
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:781
+#: includes/Classifai/Features/Classification.php:787
 msgid "Classification mode"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:789
+#: includes/Classifai/Features/Classification.php:795
 msgid "Manual review"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:790
+#: includes/Classifai/Features/Classification.php:796
 msgid "Automatic classification"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:796
+#: includes/Classifai/Features/Classification.php:802
 msgid "Recommend terms even if they do not exist on the site"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:797
+#: includes/Classifai/Features/Classification.php:803
 msgid "Only recommend terms that already exist on the site"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:808
+#: includes/Classifai/Features/Classification.php:814
 msgid "Classification method"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:837
+#: includes/Classifai/Features/Classification.php:843
 msgid "Post statuses"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:845
+#: includes/Classifai/Features/Classification.php:851
 msgid "Choose which post statuses are allowed to use this feature."
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:851
+#: includes/Classifai/Features/Classification.php:857
 msgid "Post types"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:859
+#: includes/Classifai/Features/Classification.php:865
 msgid "Choose which post types are allowed to use this feature."
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:986
+#: includes/Classifai/Features/Classification.php:992
 msgid "Classification Taxonomy Settings"
 msgstr ""
 
-#: includes/Classifai/Features/Classification.php:992
+#: includes/Classifai/Features/Classification.php:998
 msgid "Enable"
 msgstr ""
 
@@ -791,7 +792,7 @@ msgstr ""
 #: includes/Classifai/Features/ContentGeneration.php:216
 #: includes/Classifai/Features/ContentResizing.php:256
 #: includes/Classifai/Features/ContentResizing.php:263
-#: includes/Classifai/Features/ExcerptGeneration.php:380
+#: includes/Classifai/Features/ExcerptGeneration.php:425
 #: includes/Classifai/Features/KeyTakeaways.php:268
 #: includes/Classifai/Features/TitleGeneration.php:351
 #: includes/Classifai/Providers/Localhost/OllamaMultimodal.php:104
@@ -962,43 +963,43 @@ msgstr ""
 msgid "Excerpt Generation"
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:103
+#: includes/Classifai/Features/ExcerptGeneration.php:148
 msgid "Post ID to generate excerpt for."
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:117
+#: includes/Classifai/Features/ExcerptGeneration.php:162
 msgid "Content to summarize into an excerpt."
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:123
+#: includes/Classifai/Features/ExcerptGeneration.php:168
 msgid "Title of content we want a summary for."
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:129
+#: includes/Classifai/Features/ExcerptGeneration.php:174
 msgid "Author name for context in excerpt generation."
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:167
+#: includes/Classifai/Features/ExcerptGeneration.php:212
 msgid "Excerpt generation not currently enabled."
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:292
+#: includes/Classifai/Features/ExcerptGeneration.php:337
 msgid "Re-generate excerpt"
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:309
+#: includes/Classifai/Features/ExcerptGeneration.php:354
 msgid ""
 "A button will be added to the excerpt panel that can be used to generate an "
 "excerpt."
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:328
+#: includes/Classifai/Features/ExcerptGeneration.php:373
 #: includes/Classifai/Features/Feature.php:769
 #: includes/Classifai/Features/TitleGeneration.php:329
 msgid "Prompt"
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:336
+#: includes/Classifai/Features/ExcerptGeneration.php:381
 msgid ""
 "Add a custom prompt. Note the following variables that can be used in the "
 "prompt and will be replaced with content: {{WORDS}} will be replaced with "
@@ -1007,19 +1008,19 @@ msgid ""
 "name."
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:342
-#: includes/Classifai/Features/TextToSpeech.php:928
+#: includes/Classifai/Features/ExcerptGeneration.php:387
+#: includes/Classifai/Features/TextToSpeech.php:982
 #: includes/Classifai/Providers/AWS/AmazonPolly.php:544
 #: includes/Classifai/Providers/Azure/Speech.php:471
 msgid "Allowed post types"
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:350
-#: includes/Classifai/Features/TextToSpeech.php:936
+#: includes/Classifai/Features/ExcerptGeneration.php:395
+#: includes/Classifai/Features/TextToSpeech.php:990
 msgid "Choose which post types support this feature."
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:356
+#: includes/Classifai/Features/ExcerptGeneration.php:401
 #: includes/Classifai/Providers/Azure/OpenAI.php:1080
 #: includes/Classifai/Providers/GoogleAI/GeminiAPI.php:595
 #: includes/Classifai/Providers/OpenAI/ChatGPT.php:1403
@@ -1027,7 +1028,7 @@ msgstr ""
 msgid "Excerpt length"
 msgstr ""
 
-#: includes/Classifai/Features/ExcerptGeneration.php:366
+#: includes/Classifai/Features/ExcerptGeneration.php:411
 msgid ""
 "How many words should the excerpt be? Note that the final result may not "
 "exactly match this, it often tends to exceed this number by 10-15 words."
@@ -1827,70 +1828,70 @@ msgstr ""
 msgid "ElevenLabs"
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:344
+#: includes/Classifai/Features/TextToSpeech.php:345
 msgid "ID of post to run text to speech conversion on."
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:377
+#: includes/Classifai/Features/TextToSpeech.php:378
 msgid "Speech synthesis is not enabled for current item."
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:382
+#: includes/Classifai/Features/TextToSpeech.php:383
 msgid "Speech synthesis is not currently enabled."
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:441
+#: includes/Classifai/Features/TextToSpeech.php:442
 msgid "ClassifAI Text to Speech Processing"
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:472
+#: includes/Classifai/Features/TextToSpeech.php:473
 msgid "Audio generation is in progress…"
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:518
+#: includes/Classifai/Features/TextToSpeech.php:519
 msgid "Enable audio generation"
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:523
+#: includes/Classifai/Features/TextToSpeech.php:524
 #. translators: %s Post type label
 msgid "ClassifAI will generate audio for this %s when it is published or updated."
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:531
+#: includes/Classifai/Features/TextToSpeech.php:532
 msgid "Display audio controls"
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:535
+#: includes/Classifai/Features/TextToSpeech.php:536
 msgid "Controls the display of the audio player on the front-end."
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:566
+#: includes/Classifai/Features/TextToSpeech.php:567
 msgid "Invalid post."
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:749
+#: includes/Classifai/Features/TextToSpeech.php:752
 msgid "Audio creation failed."
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:871
+#: includes/Classifai/Features/TextToSpeech.php:925
 msgid "Play audio"
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:871
+#: includes/Classifai/Features/TextToSpeech.php:925
 msgid "Pause audio"
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:890
+#: includes/Classifai/Features/TextToSpeech.php:944
 msgid "Listen to this"
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:911
+#: includes/Classifai/Features/TextToSpeech.php:965
 msgid ""
 "Generate an audio file from post content and output a \"Read to Me\" "
 "component."
 msgstr ""
 
-#: includes/Classifai/Features/TextToSpeech.php:1153
+#: includes/Classifai/Features/TextToSpeech.php:1207
 msgid "Error: Audio generation failed."
 msgstr ""
 
@@ -2671,7 +2672,7 @@ msgstr ""
 #: includes/Classifai/Providers/GoogleAI/Images.php:250
 #: includes/Classifai/Providers/Localhost/StableDiffusion.php:271
 #: includes/Classifai/Providers/OpenAI/Images.php:304
-#: includes/Classifai/Providers/TogetherAI/Images.php:179
+#: includes/Classifai/Providers/TogetherAI/Images.php:180
 msgid "A prompt is required to generate an image."
 msgstr ""
 
@@ -2693,7 +2694,7 @@ msgstr ""
 #: includes/Classifai/Providers/GoogleAI/Images.php:388
 #: includes/Classifai/Providers/Localhost/StableDiffusion.php:176
 #: includes/Classifai/Providers/OpenAI/Images.php:472
-#: includes/Classifai/Providers/TogetherAI/Images.php:279
+#: includes/Classifai/Providers/TogetherAI/Images.php:280
 msgid "Number of images to generate"
 msgstr ""
 
@@ -2805,7 +2806,7 @@ msgstr ""
 
 #: includes/Classifai/Providers/Localhost/StableDiffusion.php:183
 #: includes/Classifai/Providers/OpenAI/Images.php:486
-#: includes/Classifai/Providers/TogetherAI/Images.php:286
+#: includes/Classifai/Providers/TogetherAI/Images.php:287
 msgid "Size of generated image"
 msgstr ""
 
@@ -2984,7 +2985,7 @@ msgid "Style of generated image"
 msgstr ""
 
 #: includes/Classifai/Providers/OpenAI/Images.php:503
-#: includes/Classifai/Providers/TogetherAI/Images.php:296
+#: includes/Classifai/Providers/TogetherAI/Images.php:297
 msgid "Format of generated image"
 msgstr ""
 
@@ -3100,13 +3101,13 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
-#: includes/Classifai/Providers/TogetherAI/Images.php:195
+#: includes/Classifai/Providers/TogetherAI/Images.php:196
 msgid ""
 "Image generation is disabled or Together AI authentication failed. Please "
 "check your settings."
 msgstr ""
 
-#: includes/Classifai/Providers/TogetherAI/Images.php:314
+#: includes/Classifai/Providers/TogetherAI/Images.php:315
 #. translators: %1$s is replaced with the Together AI URL
 msgid "Image generated by <a href=\"%s\">Together AI</a>"
 msgstr ""

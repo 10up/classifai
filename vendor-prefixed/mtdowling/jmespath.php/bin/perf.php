@@ -9,7 +9,7 @@ if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
     throw new RuntimeException('Unable to locate autoload.php file.');
 }
 
-$xdebug = new \Composer\XdebugHandler\XdebugHandler('perf.php');
+$xdebug = new \ClassifaiVendor\Composer\XdebugHandler\XdebugHandler('perf.php');
 $xdebug->check();
 unset($xdebug);
 

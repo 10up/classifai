@@ -358,7 +358,7 @@ class S3Client extends AwsClient implements S3ClientInterface
      * {@inheritdoc}
      *
      * In addition to the options available to
-     * {@see Aws\AwsClient::__construct}, S3Client accepts the following
+     * {@see ClassifaiVendor\Aws\AwsClient::__construct}, S3Client accepts the following
      * options:
      *
      * - bucket_endpoint: (bool) Set to true to send requests to a
@@ -372,8 +372,8 @@ class S3Client extends AwsClient implements S3ClientInterface
      * - s3_us_east_1_regional_endpoint:
      *   (ClassifaiVendor\Aws\S3\RegionalEndpoint\ConfigurationInterface|ClassifaiVendor\Aws\CacheInterface\|callable|string|array)
      *   Specifies whether to use regional or legacy endpoints for the us-east-1
-     *   region. Provide an Aws\S3\RegionalEndpoint\ConfigurationInterface object, an
-     *   instance of Aws\CacheInterface, a callable configuration provider used
+     *   region. Provide an ClassifaiVendor\Aws\S3\RegionalEndpoint\ConfigurationInterface object, an
+     *   instance of ClassifaiVendor\Aws\CacheInterface, a callable configuration provider used
      *   to create endpoint configuration, a string value of `legacy` or
      *   `regional`, or an associative array with the following keys:
      *   endpoint_types: (string)  Set to `legacy` or `regional`, defaults to
@@ -384,10 +384,10 @@ class S3Client extends AwsClient implements S3ClientInterface
      *   false. Note: you must enable S3 Accelerate on a bucket before it can be
      *   accessed via an Accelerate endpoint.
      * - use_arn_region: (ClassifaiVendor\Aws\S3\UseArnRegion\ConfigurationInterface,
-     *   Aws\CacheInterface, bool, callable) Set to true to enable the client
+     *   ClassifaiVendor\Aws\CacheInterface, bool, callable) Set to true to enable the client
      *   to use the region from a supplied ARN argument instead of the client's
-     *   region. Provide an instance of Aws\S3\UseArnRegion\ConfigurationInterface,
-     *   an instance of Aws\CacheInterface, a callable that provides a promise for
+     *   region. Provide an instance of ClassifaiVendor\Aws\S3\UseArnRegion\ConfigurationInterface,
+     *   an instance of ClassifaiVendor\Aws\CacheInterface, a callable that provides a promise for
      *   a Configuration object, or a boolean value. Defaults to false (i.e.
      *   the SDK will not follow the ARN region if it conflicts with the client
      *   region and instead throw an error).
@@ -669,7 +669,7 @@ class S3Client extends AwsClient implements S3ClientInterface
      *
      * The URL returned by this method is not signed nor does it ensure that the
      * bucket and key given to the method exist. If you need a signed URL, then
-     * use the {@see \Aws\S3\S3Client::createPresignedRequest} method and get
+     * use the {@see \ClassifaiVendor\Aws\S3\S3Client::createPresignedRequest} method and get
      * the URI of the signed request.
      *
      * @param string $bucket  The name of the bucket where the object is located

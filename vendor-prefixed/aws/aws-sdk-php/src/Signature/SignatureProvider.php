@@ -14,7 +14,7 @@ use ClassifaiVendor\Aws\Token\BearerTokenAuthorization;
  * You can wrap your calls to a signature provider with the
  * {@see SignatureProvider::resolve} function to ensure that a signature object
  * is created. If a signature object is not created, then the resolve()
- * function will throw a {@see Aws\Exception\UnresolvedSignatureException}.
+ * function will throw a {@see ClassifaiVendor\Aws\Exception\UnresolvedSignatureException}.
  *
  *     use ClassifaiVendor\Aws\Signature\SignatureProvider;
  *     $provider = SignatureProvider::defaultProvider();
@@ -24,7 +24,7 @@ use ClassifaiVendor\Aws\Token\BearerTokenAuthorization;
  *     $signer = SignatureProvider::resolve($provider, 'no', 's3', 'foo');
  *
  * You can compose multiple providers into a single provider using
- * {@see Aws\or_chain}. This function accepts providers as arguments and
+ * {@see ClassifaiVendor\Aws\or_chain}. This function accepts providers as arguments and
  * returns a new function that will invoke each provider until a non-null value
  * is returned.
  *

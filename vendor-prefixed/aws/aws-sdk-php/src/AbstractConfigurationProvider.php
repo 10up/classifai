@@ -20,7 +20,7 @@ abstract class AbstractConfigurationProvider
 
     /**
      * Wraps a config provider and saves provided configuration in an
-     * instance of Aws\CacheInterface. Forwards calls when no config found
+     * instance of ClassifaiVendor\Aws\CacheInterface. Forwards calls when no config found
      * in cache and updates cache with the results.
      *
      * @param callable $provider Configuration provider function to wrap

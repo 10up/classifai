@@ -3,7 +3,7 @@
 namespace ClassifaiVendor\Aws\EndpointV2\Ruleset;
 
 use ClassifaiVendor\Aws\Exception\UnresolvedEndpointException;
-use function \ClassifaiVendor\Aws\is_associative;
+use function ClassifaiVendor\Aws\is_associative;
 
 /**
  * Houses properties of an individual parameter definition.

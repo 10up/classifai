@@ -1,5 +1,4 @@
 <?php
-
 namespace ClassifaiVendor\Aws\S3;
 
 use ClassifaiVendor\Aws\AwsClientInterface;
@@ -8,6 +7,7 @@ use ClassifaiVendor\Aws\ResultInterface;
 use ClassifaiVendor\Aws\S3\Exception\S3Exception;
 use ClassifaiVendor\GuzzleHttp\Promise\PromiseInterface;
 use ClassifaiVendor\Psr\Http\Message\RequestInterface;
+
 interface S3ClientInterface extends AwsClientInterface
 {
     /**
@@ -24,12 +24,13 @@ interface S3ClientInterface extends AwsClientInterface
      * @return RequestInterface
      */
     public function createPresignedRequest(CommandInterface $command, $expires, array $options = []);
+
     /**
      * Returns the URL to an object identified by its bucket and key.
      *
      * The URL returned by this method is not signed nor does it ensure that the
      * bucket and key given to the method exist. If you need a signed URL, then
-     * use the {@see \Aws\S3\S3Client::createPresignedRequest} method and get
+     * use the {@see \ClassifaiVendor\Aws\S3\S3Client::createPresignedRequest} method and get
      * the URI of the signed request.
      *
      * @param string $bucket  The name of the bucket where the object is located
@@ -38,6 +39,7 @@ interface S3ClientInterface extends AwsClientInterface
      * @return string The URL to the object
      */
     public function getObjectUrl($bucket, $key);
+
     /**
      * @deprecated Use doesBucketExistV2() instead
      *
@@ -48,6 +50,7 @@ interface S3ClientInterface extends AwsClientInterface
      * @return bool
      */
     public function doesBucketExist($bucket);
+
     /**
      * Determines whether or not a bucket exists by name. This method uses S3's
      * HeadBucket operation and requires the relevant bucket permissions in the
@@ -63,6 +66,7 @@ interface S3ClientInterface extends AwsClientInterface
      * @throws S3Exception|\Exception if there is an unhandled exception
      */
     public function doesBucketExistV2($bucket, $accept403);
+
     /**
      * @deprecated Use doesObjectExistV2() instead
      *
@@ -76,6 +80,7 @@ interface S3ClientInterface extends AwsClientInterface
      * @return bool
      */
     public function doesObjectExist($bucket, $key, array $options = []);
+
     /**
      * Determines whether or not an object exists by name. This method uses S3's HeadObject
      * operation and requires the relevant bucket and object permissions to prevent errors.
@@ -93,10 +98,12 @@ interface S3ClientInterface extends AwsClientInterface
      * @throws S3Exception|\Exception if there is an unhandled exception
      */
     public function doesObjectExistV2($bucket, $key, $includeDeleteMarkers = false, array $options = []);
+
     /**
      * Register the Amazon S3 stream wrapper with this client instance.
      */
     public function registerStreamWrapper();
+
     /**
      * Registers the Amazon S3 stream wrapper with this client instance.
      *
@@ -104,6 +111,7 @@ interface S3ClientInterface extends AwsClientInterface
      * resource existence.
      */
     public function registerStreamWrapperV2();
+
     /**
      * Deletes objects from Amazon S3 that match the result of a ListObjects
      * operation. For example, this allows you to do things like delete all
@@ -112,12 +120,18 @@ interface S3ClientInterface extends AwsClientInterface
      * @param string $bucket  Bucket that contains the object keys
      * @param string $prefix  Optionally delete only objects under this key prefix
      * @param string $regex   Delete only objects that match this regex
-     * @param array  $options Aws\S3\BatchDelete options array.
+     * @param array  $options ClassifaiVendor\Aws\S3\BatchDelete options array.
      *
-     * @see \ClassifaiVendor\Aws\S3\S3Client::listObjects
+     * @see ClassifaiVendor\Aws\S3\S3Client::listObjects
      * @throws \RuntimeException if no prefix and no regex is given
      */
-    public function deleteMatchingObjects($bucket, $prefix = '', $regex = '', array $options = []);
+    public function deleteMatchingObjects(
+        $bucket,
+        $prefix = '',
+        $regex = '',
+        array $options = []
+    );
+
     /**
      * Deletes objects from Amazon S3 that match the result of a ListObjects
      * operation. For example, this allows you to do things like delete all
@@ -126,14 +140,20 @@ interface S3ClientInterface extends AwsClientInterface
      * @param string $bucket  Bucket that contains the object keys
      * @param string $prefix  Optionally delete only objects under this key prefix
      * @param string $regex   Delete only objects that match this regex
-     * @param array  $options Aws\S3\BatchDelete options array.
+     * @param array  $options ClassifaiVendor\Aws\S3\BatchDelete options array.
      *
-     * @see \ClassifaiVendor\Aws\S3\S3Client::listObjects
+     * @see ClassifaiVendor\Aws\S3\S3Client::listObjects
      *
      * @return PromiseInterface     A promise that is settled when matching
      *                              objects are deleted.
      */
-    public function deleteMatchingObjectsAsync($bucket, $prefix = '', $regex = '', array $options = []);
+    public function deleteMatchingObjectsAsync(
+        $bucket,
+        $prefix = '',
+        $regex = '',
+        array $options = []
+    );
+
     /**
      * Upload a file, stream, or string to a bucket.
      *
@@ -163,10 +183,17 @@ interface S3ClientInterface extends AwsClientInterface
      * @param string $acl     ACL to apply to the object (default: private).
      * @param array  $options Options used to configure the upload process.
      *
-     * @see \ClassifaiVendor\Aws\S3\MultipartUploader for more info about multipart uploads.
+     * @see ClassifaiVendor\Aws\S3\MultipartUploader for more info about multipart uploads.
      * @return ResultInterface Returns the result of the upload.
      */
-    public function upload($bucket, $key, $body, $acl = 'private', array $options = []);
+    public function upload(
+        $bucket,
+        $key,
+        $body,
+        $acl = 'private',
+        array $options = []
+    );
+
     /**
      * Upload a file, stream, or string to a bucket asynchronously.
      *
@@ -182,7 +209,14 @@ interface S3ClientInterface extends AwsClientInterface
      * @return PromiseInterface     Returns a promise that will be fulfilled
      *                              with the result of the upload.
      */
-    public function uploadAsync($bucket, $key, $body, $acl = 'private', array $options = []);
+    public function uploadAsync(
+        $bucket,
+        $key,
+        $body,
+        $acl = 'private',
+        array $options = []
+    );
+
     /**
      * Copy an object of any size to a different location.
      *
@@ -209,10 +243,18 @@ interface S3ClientInterface extends AwsClientInterface
      * @param string $acl           ACL to apply to the copy (default: private).
      * @param array  $options       Options used to configure the upload process.
      *
-     * @see \ClassifaiVendor\Aws\S3\MultipartCopy for more info about multipart uploads.
+     * @see ClassifaiVendor\Aws\S3\MultipartCopy for more info about multipart uploads.
      * @return ResultInterface Returns the result of the copy.
      */
-    public function copy($fromBucket, $fromKey, $destBucket, $destKey, $acl = 'private', array $options = []);
+    public function copy(
+        $fromBucket,
+        $fromKey,
+        $destBucket,
+        $destKey,
+        $acl = 'private',
+        array $options = []
+    );
+
     /**
      * Copy an object of any size to a different location asynchronously.
      *
@@ -227,53 +269,85 @@ interface S3ClientInterface extends AwsClientInterface
      * @return PromiseInterface     Returns a promise that will be fulfilled
      *                              with the result of the copy.
      */
-    public function copyAsync($fromBucket, $fromKey, $destBucket, $destKey, $acl = 'private', array $options = []);
+    public function copyAsync(
+        $fromBucket,
+        $fromKey,
+        $destBucket,
+        $destKey,
+        $acl = 'private',
+        array $options = []
+    );
+
     /**
      * Recursively uploads all files in a given directory to a given bucket.
      *
      * @param string $directory Full path to a directory to upload
      * @param string $bucket    Name of the bucket
      * @param string $keyPrefix Virtual directory key prefix to add to each upload
-     * @param array  $options   Options available in Aws\S3\Transfer::__construct
+     * @param array  $options   Options available in ClassifaiVendor\Aws\S3\Transfer::__construct
      *
-     * @see \ClassifaiVendor\Aws\S3\Transfer for more options and customization
+     * @see ClassifaiVendor\Aws\S3\Transfer for more options and customization
      */
-    public function uploadDirectory($directory, $bucket, $keyPrefix = null, array $options = []);
+    public function uploadDirectory(
+        $directory,
+        $bucket,
+        $keyPrefix = null,
+        array $options = []
+    );
+
     /**
      * Recursively uploads all files in a given directory to a given bucket.
      *
      * @param string $directory Full path to a directory to upload
      * @param string $bucket    Name of the bucket
      * @param string $keyPrefix Virtual directory key prefix to add to each upload
-     * @param array  $options   Options available in Aws\S3\Transfer::__construct
+     * @param array  $options   Options available in ClassifaiVendor\Aws\S3\Transfer::__construct
      *
-     * @see \ClassifaiVendor\Aws\S3\Transfer for more options and customization
+     * @see ClassifaiVendor\Aws\S3\Transfer for more options and customization
      *
      * @return PromiseInterface A promise that is settled when the upload is
      *                          complete.
      */
-    public function uploadDirectoryAsync($directory, $bucket, $keyPrefix = null, array $options = []);
+    public function uploadDirectoryAsync(
+        $directory,
+        $bucket,
+        $keyPrefix = null,
+        array $options = []
+    );
+
     /**
      * Downloads a bucket to the local filesystem
      *
      * @param string $directory Directory to download to
      * @param string $bucket    Bucket to download from
      * @param string $keyPrefix Only download objects that use this key prefix
-     * @param array  $options   Options available in Aws\S3\Transfer::__construct
+     * @param array  $options   Options available in ClassifaiVendor\Aws\S3\Transfer::__construct
      */
-    public function downloadBucket($directory, $bucket, $keyPrefix = '', array $options = []);
+    public function downloadBucket(
+        $directory,
+        $bucket,
+        $keyPrefix = '',
+        array $options = []
+    );
+
     /**
      * Downloads a bucket to the local filesystem
      *
      * @param string $directory Directory to download to
      * @param string $bucket    Bucket to download from
      * @param string $keyPrefix Only download objects that use this key prefix
-     * @param array  $options   Options available in Aws\S3\Transfer::__construct
+     * @param array  $options   Options available in ClassifaiVendor\Aws\S3\Transfer::__construct
      *
      * @return PromiseInterface A promise that is settled when the download is
      *                          complete.
      */
-    public function downloadBucketAsync($directory, $bucket, $keyPrefix = '', array $options = []);
+    public function downloadBucketAsync(
+        $directory,
+        $bucket,
+        $keyPrefix = '',
+        array $options = []
+    );
+
     /**
      * Returns the region in which a given bucket is located.
      *
@@ -282,6 +356,7 @@ interface S3ClientInterface extends AwsClientInterface
      * @return string
      */
     public function determineBucketRegion($bucketName);
+
     /**
      * Returns a promise fulfilled with the region in which a given bucket is
      * located.

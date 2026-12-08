@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitfd9cdd01bfae5b48cfc743c6b248ac47
+class ComposerStaticInitf1ec6587a25bd1c0fb08552a4f34d5a6
 {
     public static $files = array (
         'bc0af1337b39f0d750e835f5263eb646' => __DIR__ . '/..' . '/yahnis-elsts/plugin-update-checker/load-v5p7.php',
@@ -33,9 +33,9 @@ class ComposerStaticInitfd9cdd01bfae5b48cfc743c6b248ac47
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitfd9cdd01bfae5b48cfc743c6b248ac47::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitfd9cdd01bfae5b48cfc743c6b248ac47::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitfd9cdd01bfae5b48cfc743c6b248ac47::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitf1ec6587a25bd1c0fb08552a4f34d5a6::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitf1ec6587a25bd1c0fb08552a4f34d5a6::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitf1ec6587a25bd1c0fb08552a4f34d5a6::$classMap;
 
         }, null, ClassLoader::class);
     }

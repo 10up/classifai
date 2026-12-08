@@ -61,7 +61,7 @@ class RetryMiddleware
      *
      * The optional $extraConfig parameter is an associative array
      * that specifies additional retry conditions on top of the ones specified
-     * by default by the Aws\RetryMiddleware class, with the following keys:
+     * by default by the ClassifaiVendor\Aws\RetryMiddleware class, with the following keys:
      *
      * - errorCodes: (string[]) An indexed array of AWS exception codes to retry.
      *   Optional.

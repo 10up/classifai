@@ -1,8 +1,8 @@
 <?php
 namespace ClassifaiVendor\Aws\S3\Crypto;
 
-use \ClassifaiVendor\Aws\Crypto\MetadataStrategyInterface;
-use \ClassifaiVendor\Aws\Crypto\MetadataEnvelope;
+use ClassifaiVendor\Aws\Crypto\MetadataStrategyInterface;
+use ClassifaiVendor\Aws\Crypto\MetadataEnvelope;
 
 class HeadersMetadataStrategy implements MetadataStrategyInterface
 {

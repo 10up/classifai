@@ -322,7 +322,7 @@ function guzzle_major_version()
         return $cache;
     }
 
-    if (defined('\ClassifaiVendor\GuzzleHttp\ClientInterface::VERSION')) {
+    if (defined('\GuzzleHttp\ClientInterface::VERSION')) {
         $version = (string) ClientInterface::VERSION;
         if ($version[0] === '6') {
             return $cache = 6;
@@ -330,7 +330,7 @@ function guzzle_major_version()
         if ($version[0] === '5') {
             return $cache = 5;
         }
-    } elseif (defined('\ClassifaiVendor\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
+    } elseif (defined('\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
         return $cache = ClientInterface::MAJOR_VERSION;
     }
 

@@ -38,7 +38,7 @@ class PollyClient extends AwsClient
      * Create a pre-signed URL for Polly operation `SynthesizeSpeech`
      *
      * @param array $args parameters array for `SynthesizeSpeech`
-     *                    More information @see Aws\Polly\PollyClient::SynthesizeSpeech
+     *                    More information @see ClassifaiVendor\Aws\Polly\PollyClient::SynthesizeSpeech
      *
      * @return string
      */

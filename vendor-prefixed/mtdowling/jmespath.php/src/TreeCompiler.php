@@ -22,9 +22,9 @@ class TreeCompiler
         $this->vars = [];
         $this->source = $this->indentation = '';
         $this->write("<?php\n")
-            ->write('use ClassifaiVendor\\JmesPath\\TreeInterpreter as Ti;')
-            ->write('use ClassifaiVendor\\JmesPath\\FnDispatcher as Fd;')
-            ->write('use ClassifaiVendor\\JmesPath\\Utils;')
+            ->write('use JmesPath\\TreeInterpreter as Ti;')
+            ->write('use JmesPath\\FnDispatcher as Fd;')
+            ->write('use JmesPath\\Utils;')
             ->write('')
             ->write('function %s(Ti $interpreter, $value) {', $fnName)
             ->indent()

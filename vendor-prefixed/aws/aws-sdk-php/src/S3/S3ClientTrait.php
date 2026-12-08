@@ -14,7 +14,7 @@ use ClassifaiVendor\Psr\Http\Message\ResponseInterface;
 
 /**
  * A trait providing S3-specific functionality. This is meant to be used in
- * classes implementing \Aws\S3\S3ClientInterface
+ * classes implementing \ClassifaiVendor\Aws\S3\S3ClientInterface
  */
 trait S3ClientTrait
 {
