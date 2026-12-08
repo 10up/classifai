@@ -4,6 +4,93 @@ All notable changes to this project will be documented in this file, per [the Ke
 
 ## [Unreleased] - TBD
 
+## [3.9.1] - 2026-12-08
+**Note that this release bumps the WordPress minimum from 6.9 to 7.0.**
+
+### Added
+- Ensure our final release includes a `composer.json` file ([#1182](https://github.com/10up/classifai/pull/1182)).
+
+### Changed
+- Bump WordPress tested-up-to version 7.2 ([#1173](https://github.com/10up/classifai/pull/1173), [#1292](https://github.com/10up/classifai/pull/1292)).
+- Bump WordPress minimum supported version from 6.9 to 7.0 ([#1292](https://github.com/10up/classifai/pull/1292)).
+
+### Fixed
+- Block Based Widget Screen ([#1291](https://github.com/10up/classifai/pull/1291)).
+- The generate excerpt button not showing in the block editor on WordPress 7.2 ([#1292](https://github.com/10up/classifai/pull/1292)).
+- A JavaScript error on admin pages caused by the Recommended Content settings script loading outside of the settings page ([#1292](https://github.com/10up/classifai/pull/1292)).
+- A fatal error on the embeddings status REST route when the embeddings scheduler is not set up ([#1292](https://github.com/10up/classifai/pull/1292)).
+- PHP warnings when no models are returned for the Google AI and Together AI providers ([#1292](https://github.com/10up/classifai/pull/1292)).
+- PHP deprecation in Term Cleanup when the Elasticsearch version is unknown ([#1292](https://github.com/10up/classifai/pull/1292)).
+
+### Security
+- Resolve GHSA-fg62-h64c-495p ([GHSA-fg62-h64c-495p](https://github.com/10up/classifai/security/advisories/GHSA-fg62-h64c-495p)).
+- Resolve GHSA-63c5-vgw9-g3g3 ([GHSA-63c5-vgw9-g3g3](https://github.com/10up/classifai/security/advisories/GHSA-63c5-vgw9-g3g3)).
+- Resolve GHSA-6773-3g3h-hw92 ([GHSA-6773-3g3h-hw92](https://github.com/10up/classifai/security/advisories/GHSA-6773-3g3h-hw92)).
+- Resolve GHSA-3j5j-rr66-rh7v ([GHSA-3j5j-rr66-rh7v](https://github.com/10up/classifai/security/advisories/GHSA-3j5j-rr66-rh7v)).
+
+### Developer
+
+- Update our Playground Preview workflow to derive the PR details from the triggering run ([#1184](https://github.com/10up/classifai/pull/1184)).
+- Add E2E test cases for Usage Tracking Feature ([#1066](https://github.com/10up/classifai/pull/1066)).
+- README CI badges now point at the existing `Test` workflow (`test.yml`) ([#1312](https://github.com/10up/classifai/pull/1312)).
+- Bump `actions/checkout` from 7.0.0 to 7.0.1 ([#1163](https://github.com/10up/classifai/pull/1163)).
+- Bump `actions/dependency-review-action` from 5.0.0 to 5.0.1 ([#1299](https://github.com/10up/classifai/pull/1299)).
+- Bump `actions/download-artifact` from 8.0.1 to 8.0.2 ([#1246](https://github.com/10up/classifai/pull/1246)).
+- Bump `actions/setup-node` from 6.4.0 to 7.1.0 ([#1153](https://github.com/10up/classifai/pull/1153), [#1246](https://github.com/10up/classifai/pull/1246)).
+- Bump `actions/stale` from 10.3.0 to 11.0.0 ([#1146](https://github.com/10up/classifai/pull/1146), [#1172](https://github.com/10up/classifai/pull/1172)).
+- Bump `actions/upload-artifact` from 7.0.1 to 7.0.2 ([#1246](https://github.com/10up/classifai/pull/1246)).
+- Bump `automattic/vipwpcs` from 3.0.1 to 3.1.0 ([#1168](https://github.com/10up/classifai/pull/1168)).
+- Bump `axios` from 1.16.1 to 1.20.0 ([#1148](https://github.com/10up/classifai/pull/1148), [#1225](https://github.com/10up/classifai/pull/1225)).
+- Bump `@babel/core` from 7.25.7 to 7.29.7 ([#1198](https://github.com/10up/classifai/pull/1198)).
+- Bump `brace-expansion` from 1.1.12 to 1.1.21 ([#1165](https://github.com/10up/classifai/pull/1165), [#1224](https://github.com/10up/classifai/pull/1224)).
+- Bump `browserslist` from 4.28.4 to 4.28.8 ([#1187](https://github.com/10up/classifai/pull/1187)).
+- Bump `choices.js` from 11.2.3 to 11.2.4 ([#1193](https://github.com/10up/classifai/pull/1193)).
+- Bump `compression` from 1.8.1 to 1.8.2 ([#1236](https://github.com/10up/classifai/pull/1236)).
+- Bump `crate-ci/typos` from 1.48.0 to 1.52.2 ([#1175](https://github.com/10up/classifai/pull/1175), [#1195](https://github.com/10up/classifai/pull/1195), [#1205](https://github.com/10up/classifai/pull/1205), [#1223](https://github.com/10up/classifai/pull/1223), [#1231](https://github.com/10up/classifai/pull/1231), [#1246](https://github.com/10up/classifai/pull/1246), [#1277](https://github.com/10up/classifai/pull/1277), [#1288](https://github.com/10up/classifai/pull/1288)).
+- Bump `cross-spawn` from 7.0.6 to 7.1.2 ([#1302](https://github.com/10up/classifai/pull/1302)).
+- Bump `fast-uri` from 3.1.2 to 3.1.9 ([#1155](https://github.com/10up/classifai/pull/1155), [#1167](https://github.com/10up/classifai/pull/1167), [#1189](https://github.com/10up/classifai/pull/1189), [#1262](https://github.com/10up/classifai/pull/1262)).
+- Bump `fast-xml-parser` from 5.11.2 to 5.12.0 ([#1278](https://github.com/10up/classifai/pull/1278)).
+- Bump `follow-redirects` from 1.16.0 to 1.16.2 ([#1250](https://github.com/10up/classifai/pull/1250), [#1268](https://github.com/10up/classifai/pull/1268)).
+- Bump `github/codeql-action/analyze` from 4.36.3 to 4.39.4 ([#1146](https://github.com/10up/classifai/pull/1146), [#1153](https://github.com/10up/classifai/pull/1153), [#1163](https://github.com/10up/classifai/pull/1163), [#1172](https://github.com/10up/classifai/pull/1172), [#1175](https://github.com/10up/classifai/pull/1175), [#1180](https://github.com/10up/classifai/pull/1180), [#1195](https://github.com/10up/classifai/pull/1195), [#1211](https://github.com/10up/classifai/pull/1211), [#1223](https://github.com/10up/classifai/pull/1223), [#1246](https://github.com/10up/classifai/pull/1246), [#1255](https://github.com/10up/classifai/pull/1255), [#1259](https://github.com/10up/classifai/pull/1259), [#1277](https://github.com/10up/classifai/pull/1277), [#1299](https://github.com/10up/classifai/pull/1299)).
+- Bump `github/codeql-action/autobuild` from 4.36.3 to 4.39.4 ([#1146](https://github.com/10up/classifai/pull/1146), [#1153](https://github.com/10up/classifai/pull/1153), [#1163](https://github.com/10up/classifai/pull/1163), [#1172](https://github.com/10up/classifai/pull/1172), [#1175](https://github.com/10up/classifai/pull/1175), [#1180](https://github.com/10up/classifai/pull/1180), [#1195](https://github.com/10up/classifai/pull/1195), [#1211](https://github.com/10up/classifai/pull/1211), [#1223](https://github.com/10up/classifai/pull/1223), [#1246](https://github.com/10up/classifai/pull/1246), [#1255](https://github.com/10up/classifai/pull/1255), [#1259](https://github.com/10up/classifai/pull/1259), [#1277](https://github.com/10up/classifai/pull/1277), [#1299](https://github.com/10up/classifai/pull/1299)).
+- Bump `github/codeql-action/init` from 4.36.3 to 4.39.4 ([#1146](https://github.com/10up/classifai/pull/1146), [#1153](https://github.com/10up/classifai/pull/1153), [#1163](https://github.com/10up/classifai/pull/1163), [#1172](https://github.com/10up/classifai/pull/1172), [#1175](https://github.com/10up/classifai/pull/1175), [#1180](https://github.com/10up/classifai/pull/1180), [#1195](https://github.com/10up/classifai/pull/1195), [#1211](https://github.com/10up/classifai/pull/1211), [#1223](https://github.com/10up/classifai/pull/1223), [#1246](https://github.com/10up/classifai/pull/1246), [#1255](https://github.com/10up/classifai/pull/1255), [#1259](https://github.com/10up/classifai/pull/1259), [#1277](https://github.com/10up/classifai/pull/1277), [#1299](https://github.com/10up/classifai/pull/1299)).
+- Bump `http-cache-semantics` from 4.2.0 to 4.3.0 ([#1226](https://github.com/10up/classifai/pull/1226)).
+- Bump `http-proxy-middleware` from 2.0.9 to 2.0.12 ([#1197](https://github.com/10up/classifai/pull/1197), [#1310](https://github.com/10up/classifai/pull/1310)).
+- Bump `immutable` from 5.1.5 to 5.1.9 ([#1157](https://github.com/10up/classifai/pull/1157)).
+- Bump `ip-address` from 10.2.0 to 10.7.2 ([#1166](https://github.com/10up/classifai/pull/1166), [#1218](https://github.com/10up/classifai/pull/1218)).
+- Bump `johnbillion/wp-compat` from 1.5.0 to 3.0.1 ([#1214](https://github.com/10up/classifai/pull/1214), [#1219](https://github.com/10up/classifai/pull/1219), [#1272](https://github.com/10up/classifai/pull/1272), [#1281](https://github.com/10up/classifai/pull/1281)).
+- Bump `joi` from 18.0.2 to 18.2.9 ([#1199](https://github.com/10up/classifai/pull/1199)).
+- Bump `js-yaml` from 3.15.0 to 3.15.2 ([#1196](https://github.com/10up/classifai/pull/1196), [#1232](https://github.com/10up/classifai/pull/1232)).
+- Bump `launch-editor` from 2.14.1 to 2.14.2 ([#1252](https://github.com/10up/classifai/pull/1252)).
+- Bump `lint-staged` from 17.0.8 to 17.6.2 ([#1161](https://github.com/10up/classifai/pull/1161), [#1170](https://github.com/10up/classifai/pull/1170), [#1174](https://github.com/10up/classifai/pull/1174), [#1200](https://github.com/10up/classifai/pull/1200), [#1209](https://github.com/10up/classifai/pull/1209), [#1215](https://github.com/10up/classifai/pull/1215), [#1229](https://github.com/10up/classifai/pull/1229), [#1296](https://github.com/10up/classifai/pull/1296)).
+- Bump `motion` from 12.42.2 to 14.14.0 ([#1171](https://github.com/10up/classifai/pull/1171), [#1204](https://github.com/10up/classifai/pull/1204), [#1206](https://github.com/10up/classifai/pull/1206), [#1216](https://github.com/10up/classifai/pull/1216), [#1221](https://github.com/10up/classifai/pull/1221), [#1230](https://github.com/10up/classifai/pull/1230), [#1242](https://github.com/10up/classifai/pull/1242), [#1266](https://github.com/10up/classifai/pull/1266), [#1269](https://github.com/10up/classifai/pull/1269), [#1273](https://github.com/10up/classifai/pull/1273), [#1287](https://github.com/10up/classifai/pull/1287), [#1297](https://github.com/10up/classifai/pull/1297)).
+- Bump `node-forge` from 1.4.0 to 1.4.4 ([#1260](https://github.com/10up/classifai/pull/1260), [#1280](https://github.com/10up/classifai/pull/1280), [#1313](https://github.com/10up/classifai/pull/1313)).
+- Bump `phpcompatibility/phpcompatibility-wp` from 3.0.0-alpha2 to 3.0.0-alpha3 ([#1282](https://github.com/10up/classifai/pull/1282)).
+- Bump `phpstan/phpstan-phpunit` from 2.0.x-dev to 2.1.3 ([#1240](https://github.com/10up/classifai/pull/1240), [#1293](https://github.com/10up/classifai/pull/1293)).
+- Bump `php-stubs/wp-cli-stubs` from 2.12.0 to 2.12.0.1 ([#1295](https://github.com/10up/classifai/pull/1295)).
+- Bump `phpstan/php-8-stubs` from 0.4.36 to 0.4.45 ([#1208](https://github.com/10up/classifai/pull/1208), [#1213](https://github.com/10up/classifai/pull/1213), [#1219](https://github.com/10up/classifai/pull/1219), [#1228](https://github.com/10up/classifai/pull/1228), [#1263](https://github.com/10up/classifai/pull/1263), [#1293](https://github.com/10up/classifai/pull/1293)).
+- Bump `@playwright/test` from 1.61.1 to 1.65.1 ([#1170](https://github.com/10up/classifai/pull/1170), [#1174](https://github.com/10up/classifai/pull/1174), [#1209](https://github.com/10up/classifai/pull/1209), [#1241](https://github.com/10up/classifai/pull/1241), [#1254](https://github.com/10up/classifai/pull/1254), [#1286](https://github.com/10up/classifai/pull/1286), [#1296](https://github.com/10up/classifai/pull/1296)).
+- Bump `postcss` from 8.5.14 to 8.5.23 ([#1158](https://github.com/10up/classifai/pull/1158)).
+- Bump `postcss-selector-parser` from 6.1.2 to 6.1.5 and from 7.1.1 to 7.1.7 ([#1186](https://github.com/10up/classifai/pull/1186), [#1261](https://github.com/10up/classifai/pull/1261)).
+- Bump `proxy-addr` from 2.0.7 to 2.0.8 ([#1234](https://github.com/10up/classifai/pull/1234)).
+- Bump `react-router-dom` from 7.18.1 to 7.18.6 ([#117](https://github.com/10up/classifai/pull/1171), [#1206](https://github.com/10up/classifai/pull/1206), [#1216](https://github.com/10up/classifai/pull/1216), [#1269](https://github.com/10up/classifai/pull/1269), [#1297](https://github.com/10up/classifai/pull/1297)).
+- Bump `sanitize-html` from 2.17.4 to 2.18.1 ([#1164](https://github.com/10up/classifai/pull/1164), [#1188](https://github.com/10up/classifai/pull/1188), [#1251](https://github.com/10up/classifai/pull/1251)).
+- Bump `shell-quote` from 1.8.4 to 1.12.0 ([#1156](https://github.com/10up/classifai/pull/1156), [#1235](https://github.com/10up/classifai/pull/1235)).
+- Bump `shivammathur/setup-php` from 2.37.2 to 2.40.0 ([#1246](https://github.com/10up/classifai/pull/1246)).
+- Bump `sirbrillig/phpcs-changed` from 2.13.0 to 3.1.0 ([#1191](https://github.com/10up/classifai/pull/1191), [#1201](https://github.com/10up/classifai/pull/1201), [#1213](https://github.com/10up/classifai/pull/1213), [#1219](https://github.com/10up/classifai/pull/1219)).
+- Bump `source-map-js` from 1.2.1 to 1.2.2 ([#1233](https://github.com/10up/classifai/pull/1233)).
+- Bump `svgo` from 3.3.3 to 3.3.5 ([#1154](https://github.com/10up/classifai/pull/1154), [#1212](https://github.com/10up/classifai/pull/1212)).
+- Bump `terser` from 5.46.0 to 5.51.4 ([#1314](https://github.com/10up/classifai/pull/1314)).
+- Bump `websocket-driver` from 0.7.4 to 0.7.5 ([#1147](https://github.com/10up/classifai/pull/1147)).
+- Bump `WordPress/action-wp-playground-pr-preview` from 43fc435558bc6cee69f5b214d6b8ca4f9f80c31d to 6c9250e3acf3cdd454aa9d18f9a3c925a0dad82a ([#1223](https://github.com/10up/classifai/pull/1223), [#1267](https://github.com/10up/classifai/pull/1267)).
+- Bump `WordPress/action-wp-playground-pr-preview/.github/actions/expose-artifact-on-public-url` from 43fc435558bc6cee69f5b214d6b8ca4f9f80c31d to 6c9250e3acf3cdd454aa9d18f9a3c925a0dad82a ([#1223](https://github.com/10up/classifai/pull/1223), [#1267](https://github.com/10up/classifai/pull/1267)).
+- Bump `@wordpress/env` from 11.10.0 to 12.2.0 ([#1151](https://github.com/10up/classifai/pull/1151), [#1170](https://github.com/10up/classifai/pull/1170), [#1177](https://github.com/10up/classifai/pull/1177), [#1192](https://github.com/10up/classifai/pull/1192), [#1209](https://github.com/10up/classifai/pull/1209), [#1220](https://github.com/10up/classifai/pull/1220), [#1241](https://github.com/10up/classifai/pull/1241), [#1290](https://github.com/10up/classifai/pull/1290), [#1296](https://github.com/10up/classifai/pull/1296)).
+- Bump `@wordpress/e2e-test-utils-playwright` from 1.50.0 to 3.3.0 ([#1151](https://github.com/10up/classifai/pull/1151), [#1170](https://github.com/10up/classifai/pull/1170), [#1177](https://github.com/10up/classifai/pull/1177), [#1192](https://github.com/10up/classifai/pull/1192), [#1245](https://github.com/10up/classifai/pull/1245), [#1254](https://github.com/10up/classifai/pull/1254), [#1276](https://github.com/10up/classifai/pull/1276), [#1286](https://github.com/10up/classifai/pull/1286), [#1296](https://github.com/10up/classifai/pull/1296)).
+- Bump `@wordpress/icons` from 13.3.0 to 19.0.0 ([#1145](https://github.com/10up/classifai/pull/1145), [#1152](https://github.com/10up/classifai/pull/1152), [#1162](https://github.com/10up/classifai/pull/1162), [#1171](https://github.com/10up/classifai/pull/1171), [#1178](https://github.com/10up/classifai/pull/1178), [#1193](https://github.com/10up/classifai/pull/1193), [#1244](https://github.com/10up/classifai/pull/1244), [#1257](https://github.com/10up/classifai/pull/1257), [#1274](https://github.com/10up/classifai/pull/1274), [#1298](https://github.com/10up/classifai/pull/1298)).
+- Bump `wordpress/plugin-check-action` from 1.1.7 to 1.1.9 ([#1180](https://github.com/10up/classifai/pull/1180)).
+- Bump `wp-coding-standards/wpcs` from 3.3.0 to 3.4.1 ([#1159](https://github.com/10up/classifai/pull/1159)).
+- Bump `wp-phpunit/wp-phpunit` from 7.0.0 to 7.1.3 ([#1149](https://github.com/10up/classifai/pull/1149), [#1176](https://github.com/10up/classifai/pull/1176), [#1190](https://github.com/10up/classifai/pull/1190), [#1213](https://github.com/10up/classifai/pull/1213), [#1256](https://github.com/10up/classifai/pull/1256)).
+
 ## [3.9.0] - 2026-07-15
 **Note that this release bumps the WordPress minimum from 6.8 to 6.9.**
 
@@ -1012,6 +1099,7 @@ All notable changes to this project will be documented in this file, per [the Ke
 - Initial closed source release
 
 [Unreleased]: https://github.com/10up/classifai/compare/trunk...develop
+[3.9.1]: https://github.com/10up/classifai/compare/3.9.0...3.9.1
 [3.9.0]: https://github.com/10up/classifai/compare/3.8.0...3.9.0
 [3.8.0]: https://github.com/10up/classifai/compare/3.7.1...3.8.0
 [3.7.1]: https://github.com/10up/classifai/compare/3.7.0...3.7.1
