@@ -66,6 +66,7 @@ export default [
 				"@wordpress/edit-widgets",
 				"@wordpress/editor",
 				"@wordpress/element",
+				"@wordpress/escape-html",
 				"@wordpress/hooks",
 				"@wordpress/html-entities",
 				"@wordpress/i18n",

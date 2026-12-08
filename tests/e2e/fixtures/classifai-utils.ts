@@ -458,13 +458,16 @@ export class ClassifAIUtils {
 		// Title-only navigation: URL-param `content` makes WP wrap the content
 		// in a Classic (`core/freeform`) block, which breaks ClassifAI features
 		// that only target paragraph blocks (resize, etc.). We type the
-		// content into the default block appender instead.
+		// content into the default block appender instead. WP 7.2+ starts a
+		// new post with an empty paragraph block in place of the appender.
 		await this.admin.createNewPost( { title } );
 		await this.closeWelcomeGuide();
 
 		if ( content ) {
 			const appender = this.editor.canvas
-				.locator( '.block-editor-default-block-appender__content' )
+				.locator(
+					'.block-editor-default-block-appender__content, [data-type="core/paragraph"][data-empty="true"]'
+				)
 				.first();
 			await appender.waitFor( { state: 'visible', timeout: 10000 } );
 			await appender.click();
@@ -547,30 +550,24 @@ export class ClassifAIUtils {
 	// ---------- Feature verification ----------
 
 	/**
-	 * Open the post sidebar's ClassifAI section. Handles both the legacy
-	 * `.classifai-panel` collapsible panel and the WP 6.6+ heading-button
-	 * variant exposed as `<h2><button>ClassifAI</button></h2>`.
+	 * Open the post sidebar's ClassifAI section, rendered as a collapsed
+	 * `.classifai-panel` whose `<h2><button>ClassifAI</button></h2>` toggle
+	 * expands it.
 	 */
 	async openClassifAIPostPanel(): Promise< void > {
 		await this.activatePostTab();
-		const legacy = this.page.locator( '.classifai-panel' );
-		if ( await legacy.count() ) {
-			const cls = ( await legacy.first().getAttribute( 'class' ) ) || '';
-			if ( ! cls.includes( 'is-opened' ) ) {
-				await legacy.first().click();
-			}
+
+		const toggle = this.page
+			.locator( '.classifai-panel .components-panel__body-toggle' )
+			.first();
+		try {
+			await toggle.waitFor( { timeout: 5000 } );
+		} catch {
 			return;
 		}
 
-		// New panel: heading-button labelled "ClassifAI" in the post sidebar.
-		const headingBtn = this.page
-			.getByRole( 'button', { name: 'ClassifAI', exact: true } )
-			.first();
-		if ( await headingBtn.count() ) {
-			const aria = await headingBtn.getAttribute( 'aria-expanded' );
-			if ( aria !== 'true' ) {
-				await headingBtn.click();
-			}
+		if ( ( await toggle.getAttribute( 'aria-expanded' ) ) !== 'true' ) {
+			await toggle.click();
 		}
 	}
 
@@ -623,22 +620,37 @@ export class ClassifAIUtils {
 		await this.closeWelcomeGuide();
 	}
 
-	async verifyExcerptGenerationEnabled( enabled = true ): Promise< void > {
+	/**
+	 * Open the first post listed on /wp-admin/edit.php in the block editor.
+	 */
+	async openFirstPostInList(): Promise< void > {
 		await this.page.goto( '/wp-admin/edit.php' );
+		await this.page.locator( '#the-list .row-title' ).first().click();
+		await this.closeWelcomeGuide();
+	}
+
+	/**
+	 * Open the excerpt control of the post sidebar: the excerpt dropdown up to
+	 * WP 7.1, the "Edit Excerpt" button of the post summary on WP 7.2+.
+	 */
+	async openExcerptPanel(): Promise< void > {
 		await this.page
-			.locator( '#the-list tr:nth-child(1) td.title a.row-title' )
+			.locator(
+				'.editor-post-excerpt__dropdown button, button[aria-label="Edit Excerpt"]'
+			)
 			.first()
 			.click();
-		await this.closeWelcomeGuide();
+	}
+
+	async verifyExcerptGenerationEnabled( enabled = true ): Promise< void > {
+		await this.openFirstPostInList();
 
 		// Ensure document settings sidebar is open so the Excerpt panel is in the DOM.
 		await this.editor.openDocumentSettingsSidebar();
 		await this.activatePostTab();
 
 		// Find and open the excerpt panel.
-		await this.page
-			.locator( '.editor-post-excerpt__dropdown button' )
-			.click();
+		await this.openExcerptPanel();
 
 		const btn = this.page.locator( '.classifai-excerpt-generation button' );
 		if ( enabled ) {
@@ -697,12 +709,7 @@ export class ClassifAIUtils {
 	}
 
 	async verifyTextToSpeechEnabled( enabled = true ): Promise< void > {
-		await this.page.goto( '/wp-admin/edit.php' );
-		await this.page
-			.locator( '#the-list tr:nth-child(1) td.title a.row-title' )
-			.first()
-			.click();
-		await this.closeWelcomeGuide();
+		await this.openFirstPostInList();
 		await this.openClassifAIPostPanel();
 		const btn = this.page.locator( '#classifai-audio-controls__preview-btn' );
 		if ( enabled ) {
@@ -713,12 +720,7 @@ export class ClassifAIUtils {
 	}
 
 	async verifyTitleGenerationEnabled( enabled = true ): Promise< void > {
-		await this.page.goto( '/wp-admin/edit.php' );
-		await this.page
-			.locator( '#the-list tr:nth-child(1) td.title a.row-title' )
-			.first()
-			.click();
-		await this.closeWelcomeGuide();
+		await this.openFirstPostInList();
 		await this.openLegacyPostStatusPanelIfPresent();
 		const btn = this.page.locator( '.classifai-post-status button.title' );
 		if ( enabled ) {
@@ -773,12 +775,7 @@ export class ClassifAIUtils {
 	}
 
 	async verifyContentGenerationEnabled( enabled = true ): Promise< void > {
-		await this.page.goto( '/wp-admin/edit.php' );
-		await this.page
-			.locator( '#the-list tr:nth-child(1) td.title a.row-title' )
-			.first()
-			.click();
-		await this.closeWelcomeGuide();
+		await this.openFirstPostInList();
 
 		const chatBtn = this.page.locator( '.classifai-chat-button' ).first();
 		if ( enabled ) {
@@ -808,12 +805,7 @@ export class ClassifAIUtils {
 			await expect( generateMenu ).not.toContainText( 'Generate Images' );
 		}
 
-		await this.page.goto( '/wp-admin/edit.php' );
-		await this.page
-			.locator( '#the-list tr:nth-child(1) td.title a.row-title' )
-			.first()
-			.click();
-		await this.closeWelcomeGuide();
+		await this.openFirstPostInList();
 
 		await this.openFeaturedImageModal();
 
@@ -848,9 +840,10 @@ export class ClassifAIUtils {
 
 		// Click whichever featured image button exists. Newer WP renders a single
 		// "Set featured image" button; the legacy panel exposes
-		// `.editor-post-featured-image__toggle` once the panel is opened.
+		// `.editor-post-featured-image__toggle` once the panel is opened. WP 7.2+
+		// renders the featured image as a field of the post summary.
 		const toggle = this.page.locator(
-			'.editor-post-featured-image__toggle, .editor-post-featured-image__container button, button:has-text("Set featured image")'
+			'.editor-post-featured-image__toggle, .editor-post-featured-image__container button, button:has-text("Set featured image"), [data-field-id="featured_media"] [role="button"]'
 		);
 		await toggle.first().click();
 	}
@@ -942,8 +935,10 @@ export class ClassifAIUtils {
 			await buttonLocator.click();
 		}
 
+		// Up to WP 7.1 the terms are FormTokenField tokens. WP 7.2+ renders
+		// them as chips, in a toolbar labelled by the name of each term.
 		const tokenSelector =
-			'span.components-form-token-field__token-text span[aria-hidden="true"]';
+			'span.components-form-token-field__token-text span[aria-hidden="true"], [role="toolbar"] [aria-labelledby] > span[id]';
 		const tokens = panel.locator( tokenSelector );
 		await expect( tokens.first() ).toBeVisible();
 

@@ -54,4 +54,4 @@ parameters:
 		analyseAndScan:
 			- node_modules (?)
 	WPCompat:
-		requiresAtLeast: '6.9'
+		requiresAtLeast: '7.0'

@@ -2,6 +2,9 @@
   "$schema": "https://schemas.wp.org/trunk/wp-env.json",
   "core": null,
   "plugins": [".", "./tests/test-plugin", "https://downloads.wordpress.org/plugin/classic-editor.zip", "https://downloads.wordpress.org/plugin/elasticpress.zip", "https://downloads.wordpress.org/plugin/woocommerce.zip"],
+  "config": {
+    "WP_MEMORY_LIMIT": "256M"
+  },
   "env": {
     "development": {
       "config": {
