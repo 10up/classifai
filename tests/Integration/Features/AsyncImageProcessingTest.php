@@ -80,8 +80,8 @@ class AsyncImageProcessingTest extends TestCase {
 	/**
 	 * Load Action Scheduler for the scheduler tests.
 	 *
-	 * The test bootstrap never fires `init`, which Action Scheduler uses to
-	 * initialize its data store and procedural API. The static flag is needed
+	 * ClassifAI only loads Action Scheduler when a feature needs it. Loaded
+	 * here, after `init`, it initializes immediately. The static flag is needed
 	 * because WordPress restores the hook registry between tests.
 	 */
 	private function load_action_scheduler() {
@@ -91,10 +91,6 @@ class AsyncImageProcessingTest extends TestCase {
 
 		if ( ! function_exists( 'as_enqueue_async_action' ) ) {
 			require_once CLASSIFAI_PLUGIN_DIR . '/vendor/woocommerce/action-scheduler/action-scheduler.php';
-		}
-
-		if ( ! did_action( 'action_scheduler_init' ) ) {
-			do_action( 'init' );
 		}
 
 		self::$action_scheduler_loaded = true;
