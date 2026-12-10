@@ -7,8 +7,8 @@
 
 namespace Classifai\Admin;
 
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
-use YahnisElsts\PluginUpdateChecker\v5p7\Vcs\PluginUpdateChecker;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6p0\Vcs\PluginUpdateChecker;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -29,7 +29,7 @@ class Update {
 	/**
 	 * The update checker object.
 	 *
-	 * @var \YahnisElsts\PluginUpdateChecker\v5p7\Vcs\PluginUpdateChecker
+	 * @var \YahnisElsts\PluginUpdateChecker\v6p0\Vcs\PluginUpdateChecker
 	 */
 	protected $updater;
 
@@ -39,7 +39,7 @@ class Update {
 	 * @return bool
 	 */
 	public function can_register(): bool {
-		return class_exists( '\YahnisElsts\PluginUpdateChecker\v5\PucFactory' ) && self::license_check();
+		return class_exists( '\YahnisElsts\PluginUpdateChecker\v6\PucFactory' ) && self::license_check();
 	}
 
 	/**
