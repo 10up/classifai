@@ -27,6 +27,7 @@ import { SettingsRow } from '../settings-row';
 import { STORE_NAME } from '../../data/store';
 import { isFeatureActive } from '../../utils/utils';
 import { NLUFeatureSettings } from './nlu-feature';
+import { AcfFieldsSettings } from './acf-fields';
 import {
 	AzureOpenAIEmbeddingsResults,
 	IBMWatsonNLUResults,
@@ -305,6 +306,7 @@ export const ClassificationSettings = () => {
 					);
 				} ) }
 			</SettingsRow>
+			<AcfFieldsSettings />
 		</>
 	);
 };

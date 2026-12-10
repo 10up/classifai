@@ -10,6 +10,7 @@ import { __ } from '@wordpress/i18n';
 import { SettingsRow } from '../settings-row';
 import { STORE_NAME } from '../../data/store';
 import { PromptRepeater } from './prompt-repeater';
+import { AcfFieldsSettings } from './acf-fields';
 
 /**
  * Component for Title Generation feature settings.
@@ -30,17 +31,20 @@ export const TitleGenerationSettings = () => {
 	};
 
 	return (
-		<SettingsRow
-			label={ __( 'Prompt', 'classifai' ) }
-			description={ __(
-				'Add a custom prompt, if desired.',
-				'classifai'
-			) }
-		>
-			<PromptRepeater
-				prompts={ featureSettings.generate_title_prompt }
-				setPrompts={ setPrompts }
-			/>
-		</SettingsRow>
+		<>
+			<SettingsRow
+				label={ __( 'Prompt', 'classifai' ) }
+				description={ __(
+					'Add a custom prompt, if desired.',
+					'classifai'
+				) }
+			>
+				<PromptRepeater
+					prompts={ featureSettings.generate_title_prompt }
+					setPrompts={ setPrompts }
+				/>
+			</SettingsRow>
+			<AcfFieldsSettings />
+		</>
 	);
 };
