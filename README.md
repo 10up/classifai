@@ -143,6 +143,30 @@ A complete listing of all notable changes to ClassifAI are documented in [CHANGE
 
 Please read [CODE_OF_CONDUCT.md](https://github.com/10up/classifai/blob/develop/CODE_OF_CONDUCT.md) for details on our code of conduct, [CONTRIBUTING.md](https://github.com/10up/classifai/blob/develop/CONTRIBUTING.md) for details on the process for submitting pull requests to us, and [CREDITS.md](https://github.com/10up/classifai/blob/develop/CREDITS.md) for a listing of maintainers, contributors, and libraries for ClassifAI.
 
+### Testing
+
+The tests run in [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/), which needs Docker. From the plugin folder, install the dependencies, build the assets and start the test environment:
+
+```bash
+composer install
+npm install
+npm run build
+npm run wp-env:test start
+```
+
+Run the PHPUnit integration tests:
+```bash
+npm run test:php
+```
+
+Run the Playwright end-to-end tests:
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Neither suite calls the AI providers: the mock plugin in `tests/e2e-plugins/classifai-e2e-test-request-mock-plugin/` answers their requests with canned responses, which the PHPUnit tests also read. See [tests/e2e/README.md](tests/e2e/README.md) for more on the end-to-end tests.
+
 ## Like what you see?
 
 [![Work with the 10up WordPress Practice at Fueled](https://github.com/10up/.github/blob/trunk/profile/10up-github-banner.jpg)](http://10up.com/contact/)
