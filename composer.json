@@ -38,8 +38,9 @@
     "sirbrillig/phpcs-changed": "^3.1.0",
     "szepeviktor/phpstan-wordpress": "^2.0.3",
     "wp-coding-standards/wpcs": "^3.4.1",
-    "wp-phpunit/wp-phpunit": "^7.1",
-    "yoast/phpunit-polyfills": "^4.0"
+    "wp-phpunit/wp-phpunit": "^7.2",
+    "yoast/phpunit-polyfills": "^4.0",
+    "phpunit/phpunit": "^9.6"
   },
   "scripts": {
     "lint": "phpcs -s . --runtime-set testVersion 7.4-",
