@@ -1,36 +1,47 @@
 /**
- * ESLint flat config.
+ * ESLint flat config. Extends the `@wordpress/scripts` default config.
  *
  * @see https://eslint.org/docs/latest/use/configure/configuration-files
  */
 
+/**
+ * WordPress dependencies
+ */
 // @ts-ignore TS7016
-import wordpress from '@wordpress/eslint-plugin';
+import defaultConfig from '@wordpress/scripts/config/eslint.config.cjs';
+
+/** The plugin's shipped scripts; the project rules below apply only to them. */
+const SOURCE_FILES = [ 'src/**', 'includes/Classifai/Blocks/**' ];
 
 export default [
-	// Global ignores — these directories and config files are skipped entirely.
+	// Global ignores: these directories and config files are skipped entirely.
 	{
 		ignores: [
+			'artifacts/**',
 			'**/dist/**',
+			'docs/**',
 			'**/node_modules/**',
-			'**/tests/**',
+			'release/**',
 			'**/vendor/**',
+			'vendor-prefixed/**',
 			'**/wp-hooks-docs/**',
 			// Config files (ESLint does not auto-ignore flat config files).
 			'eslint.config.mjs',
 			'webpack.config.js',
 		],
+	},
+
+	// Base config.
+	...defaultConfig,
+
+	// Project-specific customizations applied on top of the WP recommended set.
+	{
+		name: 'classifai/custom-rules',
+		files: SOURCE_FILES,
 		languageOptions: {
 			globals: {
 				wp: "readonly",
 				jQuery: "readonly",
-				describe: "readonly",
-				before: "readonly",
-				beforeEach: "readonly",
-				expect: "readonly",
-				it: "readonly",
-				Cypress: "readonly",
-				cy: "readonly",
 				ajaxurl: "readonly",
 				FormData: "readonly",
 				classifaiMediaVars: "readonly",
@@ -79,15 +90,7 @@ export default [
 				"react-dom",
 				"react",
 			],
-		}
-	},
-
-	// Base config.
-	...wordpress.configs.recommended,
-
-	// Project-specific customizations applied on top of the WP recommended set.
-	{
-		name: 'classifai/custom-rules',
+		},
 
 		rules: {
 			// --- React best practices ---
@@ -104,6 +107,9 @@ export default [
 			'@wordpress/react-no-unsafe-timeout': 'error',
 
 			// Override WP defaults.
+			// New in @wordpress/eslint-plugin 29. Three existing _nx() calls
+			// don't print the number; fixing them changes translatable strings.
+			'@wordpress/i18n-plural-placeholder': 'warn',
 			'@wordpress/i18n-text-domain': [
 				'error',
 				{
@@ -179,7 +185,7 @@ export default [
 	// TypeScript-specific overrides.
 	{
 		name: 'classifai/typescript-overrides',
-		files: [ '**/*.ts?(x)' ],
+		files: [ 'src/**/*.ts?(x)' ],
 
 		rules: {
 			'@typescript-eslint/consistent-type-imports': [
