@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:noNamespaceSchemaLocation="http://schema.phpunit.de/9.3/phpunit.xsd"
+	xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
 	bootstrap="tests/bootstrap.php"
 	backupGlobals="false"
 	colors="true"
@@ -13,14 +13,20 @@
 	convertWarningsToExceptions="true"
 	cacheResultFile="./tests/.phpunit.result.cache"
 >
+	<php>
+		<!-- Run the tests in their own tables: wp-env's wp-tests-config.php reads
+		     the prefix from the environment and shares one database with the site
+		     the E2E suite drives. -->
+		<env name="WORDPRESS_TABLE_PREFIX" value="wptests_"/>
+	</php>
 	<testsuites>
 		<testsuite name="integration">
-			<directory suffix=".php">./tests/Integration</directory>
+			<directory suffix="Test.php">tests/Integration</directory>
 		</testsuite>
 	</testsuites>
 	<coverage processUncoveredFiles="false">
 		<include>
-			<directory suffix=".php">./includes</directory>
+			<directory suffix=".php">includes</directory>
 			<file>classifai.php</file>
 		</include>
 		<report>

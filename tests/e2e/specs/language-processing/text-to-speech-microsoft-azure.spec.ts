@@ -1,5 +1,5 @@
-import { execFileSync } from 'child_process';
 import { test, expect } from '../../fixtures/test';
+import { wpCli } from '../../utils/helpers';
 
 test.describe( '[Language Processing] Text to Speech (Microsoft Azure) Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
@@ -119,19 +119,11 @@ test.describe( '[Language Processing] Text to Speech (Microsoft Azure) Tests', (
 		await expect( page.locator( '.classifai-panel' ) ).toContainText(
 			'Audio generation is in progress…'
 		);
-		execFileSync(
-			'npx',
-			[
-				'wp-env',
-				'run',
-				'tests-cli',
-				'wp',
-				'action-scheduler',
-				'run',
-				'--hooks=classifai_schedule_text_to_speech_job',
-			],
-			{ timeout: 20000, stdio: 'inherit' }
-		);
+		wpCli( [
+			'action-scheduler',
+			'run',
+			'--hooks=classifai_schedule_text_to_speech_job',
+		] );
 		await page.reload();
 		await expect( page.locator( '.classifai-panel' ) ).not.toContainText(
 			'Audio generation is in progress…'
@@ -218,19 +210,11 @@ test.describe( '[Language Processing] Text to Speech (Microsoft Azure) Tests', (
 		await expect(
 			page.locator( '#classifai-text-to-speech-meta-box' )
 		).toContainText( 'Audio generation is in progress…' );
-		execFileSync(
-			'npx',
-			[
-				'wp-env',
-				'run',
-				'tests-cli',
-				'wp',
-				'action-scheduler',
-				'run',
-				'--hooks=classifai_schedule_text_to_speech_job',
-			],
-			{ timeout: 20000, stdio: 'inherit' }
-		);
+		wpCli( [
+			'action-scheduler',
+			'run',
+			'--hooks=classifai_schedule_text_to_speech_job',
+		] );
 		await page.reload();
 		await expect(
 			page.locator( '#classifai-text-to-speech-meta-box' )
