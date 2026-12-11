@@ -6,7 +6,7 @@ test.describe( '[Language processing] Moderation Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 
@@ -97,10 +97,14 @@ test.describe( '[Language processing] Moderation Tests', () => {
 		await page.locator( '#doaction' ).click();
 
 		await expect(
-			page.locator( `#comment-${ commentId } .column-moderation_flagged div` )
+			page.locator(
+				`#comment-${ commentId } .column-moderation_flagged div`
+			)
 		).toContainText( 'Yes' );
 		await expect(
-			page.locator( `#comment-${ commentId } .column-moderation_flags div` )
+			page.locator(
+				`#comment-${ commentId } .column-moderation_flags div`
+			)
 		).toContainText( 'harassment/threatening, violence' );
 	} );
 

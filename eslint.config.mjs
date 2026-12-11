@@ -198,4 +198,15 @@ export default [
 			'jsdoc/require-param': 'off',
 		},
 	},
+
+	// Playwright E2E tests.
+	{
+		name: 'classifai/e2e-overrides',
+		files: [ 'tests/e2e/**' ],
+
+		rules: {
+			// Playwright fixtures use `use()` which is not a React hook.
+			'react-hooks/rules-of-hooks': 'off',
+		},
+	},
 ];

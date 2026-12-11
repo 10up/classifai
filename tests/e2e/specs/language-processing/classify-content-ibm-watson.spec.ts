@@ -102,7 +102,7 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 
@@ -125,7 +125,9 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 		await page.locator( '.settings-allowed-post-types input#page' ).check();
 
 		await page
-			.locator( '.settings-allowed-post-statuses input#post_status_draft' )
+			.locator(
+				'.settings-allowed-post-statuses input#post_status_draft'
+			)
 			.check();
 		await page
 			.locator(
@@ -165,7 +167,9 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 		await page
 			.locator( '#keyword-taxonomy' )
 			.selectOption( 'watson-keyword' );
-		await page.locator( '#entity-taxonomy' ).selectOption( 'watson-entity' );
+		await page
+			.locator( '#entity-taxonomy' )
+			.selectOption( 'watson-entity' );
 		await page
 			.locator( '#concept-taxonomy' )
 			.selectOption( 'watson-concept' );
@@ -300,7 +304,7 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 	} ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 
@@ -368,12 +372,9 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 		await editor.openDocumentSettingsSidebar();
 
 		// Verify Each Created taxonomies.
-		const taxonomies: Array< 'categories' | 'keywords' | 'concepts' | 'entities' > = [
-			'categories',
-			'keywords',
-			'concepts',
-			'entities',
-		];
+		const taxonomies: Array<
+			'categories' | 'keywords' | 'concepts' | 'entities'
+		> = [ 'categories', 'keywords', 'concepts', 'entities' ];
 		for ( const taxonomy of taxonomies ) {
 			await classifaiUtils.verifyPostTaxonomyTerms( taxonomy, threshold );
 		}
@@ -391,9 +392,7 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 			'language_processing/feature_classification'
 		);
 
-		await page
-			.locator( '#category-threshold' )
-			.fill( String( threshold ) );
+		await page.locator( '#category-threshold' ).fill( String( threshold ) );
 		await page.locator( '#keyword-threshold' ).fill( String( threshold ) );
 		await page.locator( '#entity-threshold' ).fill( String( threshold ) );
 		await page.locator( '#concept-threshold' ).fill( String( threshold ) );
@@ -412,12 +411,9 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 		await editor.openDocumentSettingsSidebar();
 
 		// Verify Each Created taxonomies.
-		const taxonomies: Array< 'categories' | 'keywords' | 'concepts' | 'entities' > = [
-			'categories',
-			'keywords',
-			'concepts',
-			'entities',
-		];
+		const taxonomies: Array<
+			'categories' | 'keywords' | 'concepts' | 'entities'
+		> = [ 'categories', 'keywords', 'concepts', 'entities' ];
 		for ( const taxonomy of taxonomies ) {
 			await classifaiUtils.verifyPostTaxonomyTerms(
 				taxonomy,
@@ -433,9 +429,7 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 		page,
 	} ) => {
 		// Remove all terms.
-		await page.request.get(
-			'/wp-json/classifai/v1/clean/taxonomy-terms'
-		);
+		await page.request.get( '/wp-json/classifai/v1/clean/taxonomy-terms' );
 
 		const threshold1 = 75;
 		// Update classification method to "Add recommended terms" and threshold value.
@@ -449,7 +443,9 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 				'.classification-method-radio-control input[value="recommended_terms"]'
 			)
 			.check();
-		await page.locator( '#category-threshold' ).fill( String( threshold1 ) );
+		await page
+			.locator( '#category-threshold' )
+			.fill( String( threshold1 ) );
 		await page.locator( '#keyword-threshold' ).fill( String( threshold1 ) );
 		await page.locator( '#entity-threshold' ).fill( String( threshold1 ) );
 		await page.locator( '#concept-threshold' ).fill( String( threshold1 ) );
@@ -468,12 +464,9 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 		await editor.openDocumentSettingsSidebar();
 
 		// Verify Each Created taxonomies with threshold 75.
-		const taxonomies: Array< 'categories' | 'keywords' | 'concepts' | 'entities' > = [
-			'categories',
-			'keywords',
-			'concepts',
-			'entities',
-		];
+		const taxonomies: Array<
+			'categories' | 'keywords' | 'concepts' | 'entities'
+		> = [ 'categories', 'keywords', 'concepts', 'entities' ];
 		for ( const taxonomy of taxonomies ) {
 			await classifaiUtils.verifyPostTaxonomyTerms(
 				taxonomy,
@@ -495,7 +488,9 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 				'.classification-method-radio-control input[value="existing_terms"]'
 			)
 			.check();
-		await page.locator( '#category-threshold' ).fill( String( threshold2 ) );
+		await page
+			.locator( '#category-threshold' )
+			.fill( String( threshold2 ) );
 		await page.locator( '#keyword-threshold' ).fill( String( threshold2 ) );
 		await page.locator( '#entity-threshold' ).fill( String( threshold2 ) );
 		await page.locator( '#concept-threshold' ).fill( String( threshold2 ) );
@@ -573,10 +568,7 @@ test.describe( '[Language processing] Classify content (IBM Watson - NLU) Tests'
 		await editor.openDocumentSettingsSidebar();
 
 		// Verify Each Created taxonomies.
-		await classifaiUtils.verifyPostTaxonomyTerms(
-			'tags',
-			threshold / 100
-		);
+		await classifaiUtils.verifyPostTaxonomyTerms( 'tags', threshold / 100 );
 	} );
 
 	test( 'Can enable/disable Natural Language Understanding features.', async ( {

@@ -5,7 +5,7 @@ test.describe( '[Language Processing] Text to Speech (ElevenLabs) Tests', () => 
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 
@@ -183,9 +183,7 @@ test.describe( '[Language Processing] Text to Speech (ElevenLabs) Tests', () => 
 		await classifaiUtils.enableClassicEditor();
 
 		await page.goto( '/wp-admin/post-new.php?post_type=post' );
-		await page
-			.locator( '#title' )
-			.fill( 'Text to Speech test classic' );
+		await page.locator( '#title' ).fill( 'Text to Speech test classic' );
 		await page.locator( '#content-html' ).click();
 		await page
 			.locator( '#content' )

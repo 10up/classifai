@@ -4,7 +4,7 @@ test.describe( 'Admin can login and make sure plugin is activated', () => {
 	test.beforeAll( async ( { requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'elasticpress' );
-		} catch ( _ ) {
+		} catch {
 			// already inactive
 		}
 	} );
@@ -28,7 +28,9 @@ test.describe( 'Admin can login and make sure plugin is activated', () => {
 
 		// Check Heading.
 		await page.goto( '/wp-admin/tools.php?page=classifai' );
-		await expect( page.locator( '.classifai-settings-wrapper' ) ).toBeVisible();
+		await expect(
+			page.locator( '.classifai-settings-wrapper' )
+		).toBeVisible();
 		await expect( page.locator( '.classifai-tabs' ) ).toBeVisible();
 		await expect(
 			page.locator( '.classifai-tabs a' ).first()

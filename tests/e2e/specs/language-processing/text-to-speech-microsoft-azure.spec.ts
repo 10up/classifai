@@ -5,7 +5,7 @@ test.describe( '[Language Processing] Text to Speech (Microsoft Azure) Tests', (
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 
@@ -38,7 +38,9 @@ test.describe( '[Language Processing] Text to Speech (Microsoft Azure) Tests', (
 			.locator( '.classifai-provider-select select' )
 			.selectOption( 'ms_azure_text_to_speech' );
 
-		await page.locator( '#ms_azure_text_to_speech_endpoint_url' ).fill( '' );
+		await page
+			.locator( '#ms_azure_text_to_speech_endpoint_url' )
+			.fill( '' );
 		await page
 			.locator( '#ms_azure_text_to_speech_endpoint_url' )
 			.fill( 'https://service.com' );
@@ -196,9 +198,7 @@ test.describe( '[Language Processing] Text to Speech (Microsoft Azure) Tests', (
 		await classifaiUtils.enableClassicEditor();
 
 		await page.goto( '/wp-admin/post-new.php?post_type=post' );
-		await page
-			.locator( '#title' )
-			.fill( 'Text to Speech test classic' );
+		await page.locator( '#title' ).fill( 'Text to Speech test classic' );
 		await page.locator( '#content-html' ).click();
 		await page
 			.locator( '#content' )

@@ -10,8 +10,8 @@
   "scripts": {
     "start": "wp-scripts start",
     "build": "wp-scripts build",
-    "lint:js": "wp-scripts lint-js ./src ./includes/Classifai/Blocks",
-    "lint:js:fix": "wp-scripts lint-js ./src ./includes/Classifai/Blocks --fix",
+    "lint:js": "wp-scripts lint-js ./src ./includes/Classifai/Blocks ./tests/e2e",
+    "lint:js:fix": "wp-scripts lint-js ./src ./includes/Classifai/Blocks ./tests/e2e --fix",
     "typecheck": "tsc --noEmit",
     "test:e2e": "wp-scripts test-playwright --wp-env-config=.wp-env.test.json --config tests/e2e/playwright.config.ts",
     "test:e2e:debug": "wp-scripts test-playwright --wp-env-config=.wp-env.test.json --config tests/e2e/playwright.config.ts --ui",

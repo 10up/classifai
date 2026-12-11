@@ -5,7 +5,7 @@ test.describe( '[Language processing] Title Generation Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 		const page = await browser.newPage();
@@ -40,7 +40,9 @@ test.describe( '[Language processing] Title Generation Tests', () => {
 		await page.locator( '#openai_chatgpt_api_key' ).fill( 'password' );
 		await classifaiUtils.enableFeature();
 		await classifaiUtils.allowFeatureToAdmin();
-		await page.locator( '#openai_chatgpt_number_of_suggestions' ).fill( '1' );
+		await page
+			.locator( '#openai_chatgpt_number_of_suggestions' )
+			.fill( '1' );
 		await classifaiUtils.saveFeatureSettings();
 	} );
 
@@ -150,23 +152,35 @@ test.describe( '[Language processing] Title Generation Tests', () => {
 		).toHaveCount( 4 );
 
 		await page
-			.locator( '#classifai-prompt-setting-1 .classifai-prompt-title input' )
+			.locator(
+				'#classifai-prompt-setting-1 .classifai-prompt-title input'
+			)
 			.fill( 'First custom prompt' );
 		await page
-			.locator( '#classifai-prompt-setting-1 .classifai-prompt-text textarea' )
+			.locator(
+				'#classifai-prompt-setting-1 .classifai-prompt-text textarea'
+			)
 			.fill( 'This is our first custom title prompt' );
 
 		await page
-			.locator( '#classifai-prompt-setting-2 .classifai-prompt-title input' )
+			.locator(
+				'#classifai-prompt-setting-2 .classifai-prompt-title input'
+			)
 			.fill( 'Second custom prompt' );
 		await page
-			.locator( '#classifai-prompt-setting-2 .classifai-prompt-text textarea' )
+			.locator(
+				'#classifai-prompt-setting-2 .classifai-prompt-text textarea'
+			)
 			.fill( 'This prompt should be deleted' );
 		await page
-			.locator( '#classifai-prompt-setting-3 .classifai-prompt-title input' )
+			.locator(
+				'#classifai-prompt-setting-3 .classifai-prompt-title input'
+			)
 			.fill( 'Third custom prompt' );
 		await page
-			.locator( '#classifai-prompt-setting-3 .classifai-prompt-text textarea' )
+			.locator(
+				'#classifai-prompt-setting-3 .classifai-prompt-text textarea'
+			)
 			.fill( 'This is a custom title prompt' );
 
 		await page
@@ -255,15 +269,17 @@ test.describe( '[Language processing] Title Generation Tests', () => {
 		await classifaiUtils.enableFeature();
 		await classifaiUtils.saveFeatureSettings();
 
-		await classifaiUtils.disableFeatureForRoles( 'feature_title_generation', [
-			'administrator',
-		] );
+		await classifaiUtils.disableFeatureForRoles(
+			'feature_title_generation',
+			[ 'administrator' ]
+		);
 
 		await classifaiUtils.verifyTitleGenerationEnabled( false );
 
-		await classifaiUtils.enableFeatureForRoles( 'feature_title_generation', [
-			'administrator',
-		] );
+		await classifaiUtils.enableFeatureForRoles(
+			'feature_title_generation',
+			[ 'administrator' ]
+		);
 
 		await classifaiUtils.verifyTitleGenerationEnabled( true );
 	} );
@@ -271,15 +287,17 @@ test.describe( '[Language processing] Title Generation Tests', () => {
 	test( 'Can enable/disable title generation feature by user', async ( {
 		classifaiUtils,
 	} ) => {
-		await classifaiUtils.disableFeatureForRoles( 'feature_title_generation', [
-			'administrator',
-		] );
+		await classifaiUtils.disableFeatureForRoles(
+			'feature_title_generation',
+			[ 'administrator' ]
+		);
 
 		await classifaiUtils.verifyTitleGenerationEnabled( false );
 
-		await classifaiUtils.enableFeatureForUsers( 'feature_title_generation', [
-			'admin',
-		] );
+		await classifaiUtils.enableFeatureForUsers(
+			'feature_title_generation',
+			[ 'admin' ]
+		);
 
 		await classifaiUtils.verifyTitleGenerationEnabled( true );
 	} );

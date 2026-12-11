@@ -36,9 +36,7 @@ test.describe( 'Common Feature Fields', () => {
 				);
 
 				await expect(
-					page.locator(
-						'.classifai-enable-feature-toggle input'
-					)
+					page.locator( '.classifai-enable-feature-toggle input' )
 				).toBeAttached();
 
 				await classifaiUtils.openUserPermissionsPanel();

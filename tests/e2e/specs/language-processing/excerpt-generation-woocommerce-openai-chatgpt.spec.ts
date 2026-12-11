@@ -90,7 +90,9 @@ test.describe( '[Language processing] WooCommerce Product Excerpt Generation Tes
 
 		// Verify button exists.
 		await expect(
-			page.locator( '#classifai-excerpt-generation__excerpt-generate-btn' )
+			page.locator(
+				'#classifai-excerpt-generation__excerpt-generate-btn'
+			)
 		).toBeAttached();
 
 		// Click on button and wait for excerpt to be populated.

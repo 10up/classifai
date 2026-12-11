@@ -1,10 +1,13 @@
 /**
- * Extends the @wordpress/e2e-test-utils-playwright `test` with a ClassifAI
+ * Extends the `@wordpress/e2e-test-utils-playwright` `test` with a ClassifAI
  * specific fixture exposing helpers that mirror the Cypress commands we used
  * historically (`cy.visitFeatureSettings`, `cy.enableFeature`, etc.).
  */
-// @ts-expect-error The package export points to missing src files, so load the published build.
-import { test as base, expect } from '../../../node_modules/@wordpress/e2e-test-utils-playwright/build/index.js';
+import {
+	test as base,
+	expect,
+	// @ts-expect-error The package export points to missing src files, so load the published build.
+} from '../../../node_modules/@wordpress/e2e-test-utils-playwright/build/index.js';
 import { ClassifAIUtils } from './classifai-utils';
 
 const test = base.extend< { classifaiUtils: ClassifAIUtils } >( {
