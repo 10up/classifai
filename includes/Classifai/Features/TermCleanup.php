@@ -709,7 +709,7 @@ class TermCleanup extends Feature {
 
 		foreach ( $terms as $term_id ) {
 			// Find similar terms for the term.
-			$search_results = $this->ep_integration->exact_knn_search( $term_id, 'term', 500, $threshold );
+			$search_results = $this->ep_integration->exact_knn_search( $term_id, 'term', 500, $threshold, $taxonomy );
 
 			if ( is_wp_error( $search_results ) ) {
 				return $search_results;
