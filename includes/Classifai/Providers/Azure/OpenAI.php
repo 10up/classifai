@@ -1003,7 +1003,7 @@ class OpenAI extends Provider {
 	 * @return string
 	 */
 	public function get_content( int $post_id = 0, int $return_length = 0, bool $use_title = true, string $post_content = '' ): string {
-		$normalizer = new Normalizer();
+		$normalizer = new Normalizer( $this->feature_instance );
 
 		if ( empty( $post_content ) ) {
 			$post         = get_post( $post_id );

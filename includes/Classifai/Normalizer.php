@@ -13,6 +13,27 @@ namespace Classifai;
 class Normalizer {
 
 	/**
+	 * Feature instance the normalizer is used for.
+	 *
+	 * Used to read feature specific settings, such as which ACF
+	 * fields should be included in the normalized content.
+	 *
+	 * @var \Classifai\Features\Feature|null
+	 */
+	protected $feature_instance = null;
+
+	/**
+	 * Constructor.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param \Classifai\Features\Feature|null $feature_instance Optional feature instance.
+	 */
+	public function __construct( $feature_instance = null ) {
+		$this->feature_instance = $feature_instance;
+	}
+
+	/**
 	 * Creates a plain text normalized version of the post's content.
 	 *
 	 * The post title is also included in the content to improve
@@ -57,6 +78,7 @@ class Normalizer {
 	 * @param int|false $post_id   The post id. Optional.
 	 */
 	public function normalize_content( $post_content, $post_title = '', $post_id = false ) {
+		$post_content = $post_content . $this->get_acf_content( $post_id );
 
 		/**
 		 * Hook to filter post content before stripping HTML tags.
@@ -98,5 +120,107 @@ class Normalizer {
 		$post_content = apply_filters( 'classifai_normalize', trim( $post_content ), $post_id );
 
 		return $post_content;
+	}
+
+	/**
+	 * Returns the values of the ACF fields selected for the current feature.
+	 *
+	 * Field values are returned as plain text so they go through the same
+	 * cleanup as the rest of the content.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param int|false $post_id The post ID.
+	 * @return string
+	 */
+	protected function get_acf_content( $post_id ): string {
+		if ( empty( $post_id ) || ! $this->feature_instance ) {
+			return '';
+		}
+
+		$fields = $this->feature_instance->get_settings( 'acf_fields' );
+
+		if ( empty( $fields ) || ! is_array( $fields ) ) {
+			return '';
+		}
+
+		$values = array();
+
+		foreach ( $fields as $field_name ) {
+			$field_name = sanitize_text_field( $field_name );
+
+			if ( '' === $field_name ) {
+				continue;
+			}
+
+			$value = $this->get_acf_field_value( (int) $post_id, $field_name );
+
+			if ( '' !== $value ) {
+				$values[] = $value;
+			}
+		}
+
+		if ( empty( $values ) ) {
+			return '';
+		}
+
+		return "\n\n" . implode( "\n\n", $values );
+	}
+
+	/**
+	 * Returns a single ACF field value as plain text.
+	 *
+	 * Falls back to post meta when ACF is not active.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param int    $post_id    The post ID.
+	 * @param string $field_name The field name.
+	 * @return string
+	 */
+	protected function get_acf_field_value( int $post_id, string $field_name ): string {
+		$value = function_exists( 'get_field' )
+			? get_field( $field_name, $post_id )
+			: get_post_meta( $post_id, $field_name, true );
+
+		return $this->flatten_acf_value( $value );
+	}
+
+	/**
+	 * Flattens an ACF field value into a plain text string.
+	 *
+	 * Handles repeaters, flexible content and other fields that
+	 * return nested arrays.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param mixed $value The field value.
+	 * @return string
+	 */
+	protected function flatten_acf_value( $value ): string {
+		if ( is_scalar( $value ) ) {
+			return trim( (string) $value );
+		}
+
+		if ( $value instanceof \WP_Post ) {
+			return $value->post_title;
+		}
+
+		if ( ! is_array( $value ) ) {
+			return '';
+		}
+
+		$parts = array();
+
+		array_walk_recursive(
+			$value,
+			function ( $item ) use ( &$parts ) {
+				if ( is_scalar( $item ) && '' !== trim( (string) $item ) ) {
+					$parts[] = trim( (string) $item );
+				}
+			}
+		);
+
+		return implode( ' ', $parts );
 	}
 }

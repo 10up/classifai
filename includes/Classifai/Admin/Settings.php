@@ -11,6 +11,7 @@ use Classifai\Providers\CredentialObfuscator;
 
 use function Classifai\get_asset_info;
 use function Classifai\get_plugin;
+use function Classifai\get_acf_fields;
 use function Classifai\get_post_types_for_language_settings;
 use function Classifai\get_services_menu;
 use function Classifai\get_post_statuses_for_language_settings;
@@ -115,6 +116,7 @@ class Settings {
 			'postStatuses'     => get_post_statuses_for_language_settings(),
 			'isEPinstalled'    => is_elasticpress_installed(),
 			'nluTaxonomies'    => $this->get_nlu_taxonomies(),
+			'acfFields'        => get_acf_fields(),
 		);
 
 		wp_add_inline_script(
