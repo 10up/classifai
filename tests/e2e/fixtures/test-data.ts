@@ -3,15 +3,15 @@
  * return the values the UI is expected to display. These are framework
  * agnostic — they're a direct port of `tests/cypress/plugins/functions.js`.
  */
-import nluData from '../../test-plugin/nlu.json';
-import chatgptData from '../../test-plugin/chatgpt.json';
-import chatgptCustomExcerptData from '../../test-plugin/chatgpt-custom-excerpt-prompt.json';
-import chatgptCustomTitleData from '../../test-plugin/chatgpt-custom-title-prompt.json';
-import dalleData from '../../test-plugin/dalle.json';
-import whisperData from '../../test-plugin/whisper.json';
-import imageData from '../../test-plugin/image_analyze.json';
-import pdfData from '../../test-plugin/pdf.json';
-import geminiData from '../../test-plugin/geminiapi.json';
+import nluData from '../../e2e-plugins/classifai-e2e-test-request-mock-plugin/nlu.json';
+import chatgptData from '../../e2e-plugins/classifai-e2e-test-request-mock-plugin/chatgpt.json';
+import chatgptCustomExcerptData from '../../e2e-plugins/classifai-e2e-test-request-mock-plugin/chatgpt-custom-excerpt-prompt.json';
+import chatgptCustomTitleData from '../../e2e-plugins/classifai-e2e-test-request-mock-plugin/chatgpt-custom-title-prompt.json';
+import dalleData from '../../e2e-plugins/classifai-e2e-test-request-mock-plugin/dalle.json';
+import whisperData from '../../e2e-plugins/classifai-e2e-test-request-mock-plugin/whisper.json';
+import imageData from '../../e2e-plugins/classifai-e2e-test-request-mock-plugin/image_analyze.json';
+import pdfData from '../../e2e-plugins/classifai-e2e-test-request-mock-plugin/pdf.json';
+import geminiData from '../../e2e-plugins/classifai-e2e-test-request-mock-plugin/geminiapi.json';
 
 type NluTaxonomy = 'categories' | 'keywords' | 'concepts' | 'entities';
 

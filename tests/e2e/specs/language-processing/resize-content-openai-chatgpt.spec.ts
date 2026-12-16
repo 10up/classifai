@@ -4,7 +4,7 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 		const page = await browser.newPage();
@@ -95,10 +95,16 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 			.locator( '.components-button', { hasText: 'Expand this text' } )
 			.click();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat', { hasText: '+7 words' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat',
+				{ hasText: '+7 words' }
+			)
 		).toBeVisible();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat', { hasText: '+40 characters' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat',
+				{ hasText: '+40 characters' }
+			)
 		).toBeVisible();
 		await page
 			.locator(
@@ -123,10 +129,16 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 			.locator( '.components-button', { hasText: 'Condense this text' } )
 			.click();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat', { hasText: '-6 words' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat',
+				{ hasText: '-6 words' }
+			)
 		).toBeVisible();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat', { hasText: '-36 characters' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat',
+				{ hasText: '-36 characters' }
+			)
 		).toBeVisible();
 		await page
 			.locator(
@@ -299,10 +311,16 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 			.locator( '.components-button', { hasText: 'Expand this text' } )
 			.click();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat', { hasText: '+6 words' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat',
+				{ hasText: '+6 words' }
+			)
 		).toBeVisible();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat', { hasText: '+31 characters' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat',
+				{ hasText: '+31 characters' }
+			)
 		).toBeVisible();
 		await page
 			.locator(
@@ -325,10 +343,16 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 			.locator( '.components-button', { hasText: 'Condense this text' } )
 			.click();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat', { hasText: '-7 words' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat',
+				{ hasText: '-7 words' }
+			)
 		).toBeVisible();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat', { hasText: '-45 characters' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat',
+				{ hasText: '-45 characters' }
+			)
 		).toBeVisible();
 		await page
 			.locator(
@@ -369,17 +393,19 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 		classifaiUtils,
 	} ) => {
 		// Disable admin role.
-		await classifaiUtils.disableFeatureForRoles( 'feature_content_resizing', [
-			'administrator',
-		] );
+		await classifaiUtils.disableFeatureForRoles(
+			'feature_content_resizing',
+			[ 'administrator' ]
+		);
 
 		// Verify that the feature is not available.
 		await classifaiUtils.verifyResizeContentEnabled( false );
 
 		// Enable admin role.
-		await classifaiUtils.enableFeatureForRoles( 'feature_content_resizing', [
-			'administrator',
-		] );
+		await classifaiUtils.enableFeatureForRoles(
+			'feature_content_resizing',
+			[ 'administrator' ]
+		);
 
 		// Verify that the feature is available.
 		await classifaiUtils.verifyResizeContentEnabled( true );
@@ -389,17 +415,19 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 		classifaiUtils,
 	} ) => {
 		// Disable admin role.
-		await classifaiUtils.disableFeatureForRoles( 'feature_content_resizing', [
-			'administrator',
-		] );
+		await classifaiUtils.disableFeatureForRoles(
+			'feature_content_resizing',
+			[ 'administrator' ]
+		);
 
 		// Verify that the feature is not available.
 		await classifaiUtils.verifyResizeContentEnabled( false );
 
 		// Enable feature for admin user.
-		await classifaiUtils.enableFeatureForUsers( 'feature_content_resizing', [
-			'admin',
-		] );
+		await classifaiUtils.enableFeatureForUsers(
+			'feature_content_resizing',
+			[ 'admin' ]
+		);
 
 		// Verify that the feature is available.
 		await classifaiUtils.verifyResizeContentEnabled( true );

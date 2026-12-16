@@ -4,7 +4,7 @@ test.describe( '[Language processing] Key Takeaways Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 

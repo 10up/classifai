@@ -4,7 +4,7 @@ test.describe( '[Language processing] Classify Content (Ollama) Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 
@@ -115,7 +115,7 @@ test.describe( '[Language processing] Classify Content (Ollama) Tests', () => {
 					path: `/wp/v2/categories/${ term.id }`,
 					params: { force: true },
 				} );
-			} catch ( _ ) {
+			} catch {
 				// noop
 			}
 		}

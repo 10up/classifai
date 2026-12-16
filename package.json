@@ -4,31 +4,28 @@
   "license": "GPL-2.0-or-later",
   "repository": "https://github.com/10up/classifai/",
   "description": "Enhance your WordPress content with Artificial Intelligence and Machine Learning services.",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "start": "wp-scripts start",
     "build": "wp-scripts build",
-    "lint:js": "wp-scripts lint-js ./src ./includes/Classifai/Blocks",
-    "lint:js:fix": "wp-scripts lint-js ./src ./includes/Classifai/Blocks --fix",
+    "lint:js": "wp-scripts lint-js ./src ./includes/Classifai/Blocks ./tests/e2e",
+    "lint:js:fix": "wp-scripts lint-js ./src ./includes/Classifai/Blocks ./tests/e2e --fix",
     "typecheck": "tsc --noEmit",
-    "install_tests": "./bin/install-wp-tests.sh classifai_unit_tests root password 127.0.0.1",
-    "test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/classifai vendor/bin/phpunit -c phpunit.xml.dist",
-    "makepot": "wpi18n makepot && echo '.pot file updated'",
-    "prebuild:docs": "cp ./CHANGELOG.md ./wp-hooks-docs/docs/01.get-started/05.CHANGELOG.md",
-    "build:docs": "rm -rf docs && wp-hooks-documentor generate",
-    "test:e2e:debug": "wp-scripts test-playwright --config tests/e2e/playwright.config.ts --ui",
-    "test:e2e": "wp-scripts test-playwright --config tests/e2e/playwright.config.ts",
+    "test:e2e": "wp-scripts test-playwright --wp-env-config=.wp-env.test.json --config tests/e2e/playwright.config.ts",
+    "test:e2e:debug": "wp-scripts test-playwright --wp-env-config=.wp-env.test.json --config tests/e2e/playwright.config.ts --ui",
+    "test:php": "wp-env --config=.wp-env.test.json run cli --env-cwd=wp-content/plugins/classifai vendor/bin/phpunit -c phpunit.xml.dist",
     "env": "wp-env",
     "env:start": "wp-env start",
     "env:stop": "wp-env stop",
-    "env:destroy": "wp-env destroy",
+    "wp-env": "wp-env",
+    "wp-env:test": "wp-env --config=.wp-env.test.json",
+    "makepot": "wpi18n makepot && echo '.pot file updated'",
+    "prebuild:docs": "cp ./CHANGELOG.md ./wp-hooks-docs/docs/01.get-started/05.CHANGELOG.md",
+    "build:docs": "rm -rf docs && wp-hooks-documentor generate",
     "archive": "composer archive --file=$npm_package_name --format=zip",
-    "postarchive": "rm -rf ./release && unzip $npm_package_name.zip -d ./release",
-    "prepare": "husky install"
-  },
-  "lint-staged": {
-    "*.php": [
-      "./vendor/bin/phpcs --extensions=php --warning-severity=8 -s --runtime-set testVersion 7.4"
-    ]
+    "postarchive": "rm -rf ./release && unzip $npm_package_name.zip -d ./release"
   },
   "author": {
     "name": "10up",
@@ -37,13 +34,11 @@
     "role": "developer"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "1.65.1",
     "@types/wordpress__blocks": "^15.17.0",
-    "@wordpress/e2e-test-utils-playwright": "^3.3.0",
-    "@wordpress/env": "^12.2.0",
-    "@wordpress/scripts": "^32.6.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.2",
+    "@wordpress/e2e-test-utils-playwright": "3.3.0",
+    "@wordpress/env": "12.2.0",
+    "@wordpress/scripts": "37.3.0",
     "node-wp-i18n": "^1.2.8",
     "wp-hooks-documentor": "github:10up/wp-hooks-documentor#build"
   },

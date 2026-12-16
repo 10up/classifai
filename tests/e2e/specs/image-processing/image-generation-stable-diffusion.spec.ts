@@ -84,9 +84,9 @@ test.describe( 'Image Generation (Stable Diffusion)', () => {
 			.fill( 'A sunset over the mountains' );
 		await page.locator( '.prompt-view .button-generate' ).click();
 
-		await expect(
-			page.locator( '.generated-images ul li' )
-		).toHaveCount( 2 );
+		await expect( page.locator( '.generated-images ul li' ) ).toHaveCount(
+			2
+		);
 	} );
 
 	test( 'Can generate image directly in media library', async ( {
@@ -107,8 +107,8 @@ test.describe( 'Image Generation (Stable Diffusion)', () => {
 			.fill( 'A sunset over the mountains' );
 		await page.locator( '.prompt-view .button-generate' ).click();
 
-		await expect(
-			page.locator( '.generated-images ul li' )
-		).toHaveCount( 2 );
+		await expect( page.locator( '.generated-images ul li' ) ).toHaveCount(
+			2
+		);
 	} );
 } );

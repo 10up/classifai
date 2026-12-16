@@ -52,8 +52,8 @@ config.local.php
 /tests/_output/*
 !/tests/_output/.gitkeep
 .wp-env.override.json
+.wp-env.test.override.json
 /artifacts
-/flaky-tests
 
 # Strauss
 bin/strauss.phar

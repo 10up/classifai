@@ -91,8 +91,8 @@ test.describe( 'Speech to Text ElevenLabs Tests', () => {
 		await expect( page.locator( '.media-modal' ) ).toBeVisible();
 
 		// Verify language processing actions.
-		await expect(
-			page.locator( '#classifai-retranscribe' )
-		).toContainText( 'Re-transcribe' );
+		await expect( page.locator( '#classifai-retranscribe' ) ).toContainText(
+			'Re-transcribe'
+		);
 	} );
 } );

@@ -4,7 +4,7 @@ test.describe( '[Language processing] Content Generation Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 		const page = await browser.newPage();
@@ -324,7 +324,9 @@ test.describe( '[Language processing] Content Generation Tests', () => {
 		await classifaiUtils.verifyContentGenerationEnabled( true );
 	} );
 
-	test( 'Can enable/disable feature by role', async ( { classifaiUtils } ) => {
+	test( 'Can enable/disable feature by role', async ( {
+		classifaiUtils,
+	} ) => {
 		await classifaiUtils.visitFeatureSettings(
 			'language_processing/feature_content_generation'
 		);
@@ -350,7 +352,9 @@ test.describe( '[Language processing] Content Generation Tests', () => {
 		await classifaiUtils.verifyContentGenerationEnabled( true );
 	} );
 
-	test( 'Can enable/disable feature by user', async ( { classifaiUtils } ) => {
+	test( 'Can enable/disable feature by user', async ( {
+		classifaiUtils,
+	} ) => {
 		// Disable admin role.
 		await classifaiUtils.disableFeatureForRoles(
 			'feature_content_generation',

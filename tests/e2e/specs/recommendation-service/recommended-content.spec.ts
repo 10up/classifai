@@ -1,10 +1,10 @@
-import { test } from '../../fixtures/test';
+import { test, expect } from '../../fixtures/test';
 
 test.describe( '[Recommendation Service] Recommended Content Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 		const page = await browser.newPage();
@@ -41,11 +41,16 @@ test.describe( '[Recommendation Service] Recommended Content Tests', () => {
 
 		await classifaiUtils.allowFeatureToAdmin();
 		await classifaiUtils.saveFeatureSettings();
-	} );
 
-	test.skip( 'Can add the Recommended Content block in a post', async () => {
-		// Skipped in Cypress; preserved as skip in Playwright.
-		// Original test inserted the 'core/query/classifai/recommended-content'
-		// block via cy.insertBlockCustom and verified it rendered in the editor.
+		// The saved settings are shown again after a reload.
+		await page.reload();
+		await expect(
+			page.locator(
+				'.classifai-enable-feature-toggle input[type="checkbox"]'
+			)
+		).toBeChecked();
+		await expect( page.locator( '#embedding-threshold' ) ).toHaveValue(
+			'50'
+		);
 	} );
 } );

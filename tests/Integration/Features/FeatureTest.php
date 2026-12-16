@@ -30,7 +30,10 @@ class FeatureTest extends TestCase {
 	 */
 	private function defaults( TitleGeneration $feature ): array {
 		$method = new \ReflectionMethod( $feature, 'get_default_settings' );
-		$method->setAccessible( true );
+		// Needed before PHP 8.1; deprecated in PHP 8.5.
+		if ( PHP_VERSION_ID < 80100 ) {
+			$method->setAccessible( true );
+		}
 		return $method->invoke( $feature );
 	}
 

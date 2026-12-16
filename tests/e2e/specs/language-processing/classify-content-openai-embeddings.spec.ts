@@ -4,7 +4,7 @@ test.describe( '[Language processing] Classify Content (OpenAI) Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 
@@ -114,7 +114,7 @@ test.describe( '[Language processing] Classify Content (OpenAI) Tests', () => {
 					path: `/wp/v2/categories/${ term.id }`,
 					params: { force: true },
 				} );
-			} catch ( _ ) {
+			} catch {
 				// noop
 			}
 		}
@@ -165,24 +165,6 @@ test.describe( '[Language processing] Classify Content (OpenAI) Tests', () => {
 		).toBeVisible();
 	} );
 
-	// TODO: Update this test to use new previewer.
-	test.skip( 'Can see the preview on the settings page', async ( {
-		classifaiUtils,
-		page,
-	} ) => {
-		await classifaiUtils.visitFeatureSettings(
-			'language_processing/feature_classification'
-		);
-
-		await classifaiUtils.saveFeatureSettings();
-
-		// Click the Preview button.
-		await page.locator( '#get-classifier-preview-data-btn' ).click();
-
-		// Check the term is received and visible.
-		await expect( page.locator( '.tax-row--category' ) ).toBeAttached();
-	} );
-
 	test( 'Can create category and post and category will not get auto-assigned if feature turned off', async ( {
 		classifaiUtils,
 		editor,
@@ -210,7 +192,7 @@ test.describe( '[Language processing] Classify Content (OpenAI) Tests', () => {
 					path: `/wp/v2/categories/${ term.id }`,
 					params: { force: true },
 				} );
-			} catch ( _ ) {
+			} catch {
 				// noop
 			}
 		}
