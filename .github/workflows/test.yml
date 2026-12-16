@@ -376,8 +376,7 @@ jobs:
               "./release/classifai",
               "./tests/e2e-plugins/classifai-e2e-test-request-mock-plugin",
               "https://downloads.wordpress.org/plugin/classic-editor.zip",
-              "https://downloads.wordpress.org/plugin/elasticpress.zip",
-              "https://downloads.wordpress.org/plugin/woocommerce.zip"
+              "https://downloads.wordpress.org/plugin/elasticpress.zip"
             ],
             "mappings": {
               "/wp-content/plugins/classifai": "./release/classifai"

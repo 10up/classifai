@@ -7,8 +7,7 @@
 		".",
 		"./tests/e2e-plugins/classifai-e2e-test-request-mock-plugin",
 		"https://downloads.wordpress.org/plugin/classic-editor.zip",
-		"https://downloads.wordpress.org/plugin/elasticpress.zip",
-		"https://downloads.wordpress.org/plugin/woocommerce.zip"
+		"https://downloads.wordpress.org/plugin/elasticpress.zip"
 	],
 	"config": {
 		"FS_METHOD": "direct",
@@ -16,6 +15,7 @@
 		"WP_MEMORY_LIMIT": "256M"
 	},
 	"mappings": {
-		"/wp-content/plugins/classifai": "."
+		"/wp-content/plugins/classifai": ".",
+		"/wp-content/plugins/woocommerce": "https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip"
 	}
 }
