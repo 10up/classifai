@@ -13,6 +13,7 @@ use WP_REST_Request;
 use WP_Error;
 
 use function Classifai\get_asset_info;
+use function Classifai\get_post_statuses_for_language_settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -257,6 +258,12 @@ class TextToSpeech extends Feature {
 		$post_id = (int) $request->get_param( 'id' );
 
 		if ( ! $this->is_feature_enabled() ) {
+			return;
+		}
+
+		// Only generate audio automatically for allowed post statuses,
+		// so sites can opt out of generation for drafts.
+		if ( ! in_array( get_post_status( $post ), $this->get_supported_post_statuses(), true ) ) {
 			return;
 		}
 
@@ -634,6 +641,10 @@ class TextToSpeech extends Feature {
 			delete_post_meta( $post_id, self::DISPLAY_GENERATED_AUDIO );
 		}
 
+		if ( ! in_array( get_post_status( $post_id ), $this->get_supported_post_statuses(), true ) ) {
+			return;
+		}
+
 		$job_args = array(
 			'post_id'         => (int) $post_id,
 			'calling_user_id' => get_current_user_id(),
@@ -978,6 +989,20 @@ class TextToSpeech extends Feature {
 		}
 
 		add_settings_field(
+			'post_statuses',
+			esc_html__( 'Post statuses', 'classifai' ),
+			array( $this, 'render_checkbox_group' ),
+			$this->get_option_name(),
+			$this->get_option_name() . '_section',
+			array(
+				'label_for'      => 'post_statuses',
+				'options'        => get_post_statuses_for_language_settings(),
+				'default_values' => $settings['post_statuses'],
+				'description'    => __( 'Choose which post statuses are allowed to use this feature. Uncheck Draft to stop audio being generated for drafts.', 'classifai' ),
+			)
+		);
+
+		add_settings_field(
 			'post_types',
 			esc_html__( 'Allowed post types', 'classifai' ),
 			array( $this, 'render_checkbox_group' ),
@@ -1015,10 +1040,17 @@ class TextToSpeech extends Feature {
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
-			'post_types' => array(
+			'post_statuses' => array(
+				'publish' => 'publish',
+				'future'  => 'future',
+				'draft'   => 'draft',
+				'pending' => 'pending',
+				'private' => 'private',
+			),
+			'post_types'    => array(
 				'post' => 'post',
 			),
-			'provider'   => Speech::ID,
+			'provider'      => Speech::ID,
 		);
 	}
 
@@ -1029,7 +1061,10 @@ class TextToSpeech extends Feature {
 	 * @return array
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
+		$settings   = $this->get_settings();
 		$post_types = \Classifai\get_post_types_for_language_settings();
+
+		$new_settings['post_statuses'] = isset( $new_settings['post_statuses'] ) ? array_map( 'sanitize_text_field', $new_settings['post_statuses'] ) : $settings['post_statuses'];
 
 		foreach ( $post_types as $post_type ) {
 			if ( ! isset( $new_settings['post_types'][ $post_type->name ] ) ) {

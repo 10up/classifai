@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file, per [the Ke
 
 ## [Unreleased] - TBD
 
+### Added
+- Text to Speech: Add a post statuses setting so audio generation can be limited to chosen statuses (e.g. no generation for drafts).
+
 ## [3.9.1] - 2026-12-08
 **Note that this release bumps the WordPress minimum from 6.9 to 7.0.**
 

@@ -96,6 +96,29 @@ class TextToSpeechTest extends TestCase {
 	}
 
 	/**
+	 * Automatic generation is skipped for post statuses that are not allowed.
+	 *
+	 * @covers ::rest_handle_audio
+	 */
+	public function test_rest_handle_audio_skips_disallowed_post_status() {
+		$this->as_user_with_role( 'administrator' );
+		$this->enable_feature();
+		$settings                  = get_option( self::OPTION );
+		$settings['post_statuses'] = [ 'publish' => 'publish' ];
+		update_option( self::OPTION, $settings );
+
+		$post_id = self::factory()->post->create( [ 'post_status' => 'draft' ] );
+		$request = new WP_REST_Request( 'POST', '/wp/v2/posts/' . $post_id );
+		$request->set_param( 'id', $post_id );
+
+		( new TextToSpeech() )->rest_handle_audio( get_post( $post_id ), $request );
+
+		$this->assertEmpty( get_post_meta( $post_id, '_classifai_text_to_speech_scheduled', true ) );
+		$this->assertEmpty( get_post_meta( $post_id, '_classifai_text_to_speech_error', true ) );
+		$this->assertEmpty( get_post_meta( $post_id, TextToSpeech::AUDIO_ID_KEY, true ) );
+	}
+
+	/**
 	 * The save handler writes the audio attachment ID and timestamp meta.
 	 *
 	 * @covers ::save
