@@ -30,6 +30,13 @@ class TermCleanup extends Feature {
 	const ID = 'feature_term_cleanup';
 
 	/**
+	 * Option name prefix, saved per taxonomy once a comparison has finished.
+	 *
+	 * @var string
+	 */
+	const COMPLETED_OPTION_PREFIX = 'classifai_term_cleanup_completed_';
+
+	/**
 	 * Setting page URL.
 	 *
 	 * @var string
@@ -393,6 +400,8 @@ class TermCleanup extends Feature {
 				delete_term_meta( $term_id, 'classifai_similar_terms' );
 			}
 		}
+
+		delete_option( self::COMPLETED_OPTION_PREFIX . $taxonomy );
 
 		$job_args = array(
 			array(
@@ -912,6 +921,23 @@ class TermCleanup extends Feature {
 				$list_table->display();
 				?>
 			</form>
+			<?php
+		} elseif ( get_option( self::COMPLETED_OPTION_PREFIX . $taxonomy ) ) {
+			?>
+			<div class="notice notice-info inline">
+				<p>
+					<?php
+					echo wp_kses_post(
+						sprintf(
+							/* translators: %1$s: Taxonomy name, %2$s: Settings page URL. */
+							__( 'The comparison finished and there are no similar %1$s to review. To find more matches, lower the confidence threshold in the <a href="%2$s">Term Cleanup settings</a> and run it again.', 'classifai' ),
+							esc_html( strtolower( $label ) ),
+							esc_url( admin_url( 'tools.php?page=classifai#/language_processing/feature_term_cleanup' ) )
+						)
+					);
+					?>
+				</p>
+			</div>
 			<?php
 		}
 	}
