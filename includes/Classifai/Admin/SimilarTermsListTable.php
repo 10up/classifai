@@ -177,13 +177,49 @@ class SimilarTermsListTable extends WP_List_Table {
 			esc_html( $term->name ),
 			'<a href="' . esc_url( get_edit_term_link( $term->term_id, $term->taxonomy ) ) . '" target="_blank">' . esc_html( (string) $term->term_id ) . '</a>',
 			esc_html( $term->slug ),
-			// translators: %d: Term count.
-			'<a href="' . esc_url( admin_url( 'edit.php?tag=' . $term->slug ) ) . '" target="_blank">' . esc_html( sprintf( _n( '%d time', '%d times', $term->count, 'classifai' ), $term->count ) ) . '</a>',
+			$this->get_usage_html( $term ),
 			esc_html( $term->parent > 0 ? get_term( $term->parent )->name : 'None' ),
 			$score ? esc_html( round( $score * 100, 2 ) . '%' ) : '',
 			esc_url( $merge_url ),
 			esc_html__( 'Merge and keep this', 'classifai' )
 		);
+	}
+
+	/**
+	 * Gets the usage count of a term, linked to the list of items that use it.
+	 *
+	 * Builds the URL the same way as WP_Terms_List_Table::column_posts().
+	 *
+	 * @param \WP_Term $term Term Object.
+	 * @return string
+	 */
+	protected function get_usage_html( $term ) {
+		// translators: %d: Term count.
+		$count = esc_html( sprintf( _n( '%d time', '%d times', $term->count, 'classifai' ), $term->count ) );
+
+		$tax = get_taxonomy( $term->taxonomy );
+		// A taxonomy shared by many post types can only link to one of them.
+		$post_type = in_array( 'post', $tax->object_type, true ) ? 'post' : reset( $tax->object_type );
+		$object    = get_post_type_object( $post_type );
+
+		if ( ! $object || ! $object->show_ui ) {
+			return $count;
+		}
+
+		$args = $tax->query_var
+			? array( $tax->query_var => $term->slug )
+			: array(
+				'taxonomy' => $tax->name,
+				'term'     => $term->slug,
+			);
+
+		if ( 'post' !== $post_type ) {
+			$args['post_type'] = $post_type;
+		}
+
+		$url = add_query_arg( $args, admin_url( 'attachment' === $post_type ? 'upload.php' : 'edit.php' ) );
+
+		return '<a href="' . esc_url( $url ) . '" target="_blank">' . $count . '</a>';
 	}
 
 	/**
