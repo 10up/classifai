@@ -133,7 +133,10 @@ abstract class TestCase extends WP_UnitTestCase {
 
 		// Feature::get_default_settings() is protected; reach it via reflection.
 		$method = new \ReflectionMethod( $feature, 'get_default_settings' );
-		$method->setAccessible( true );
+		// Needed before PHP 8.1; deprecated in PHP 8.5.
+		if ( PHP_VERSION_ID < 80100 ) {
+			$method->setAccessible( true );
+		}
 		$defaults = $method->invoke( $feature );
 
 		$settings = array_replace_recursive( $defaults, $overrides );
