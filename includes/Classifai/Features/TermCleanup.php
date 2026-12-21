@@ -945,6 +945,11 @@ class TermCleanup extends Feature {
 		// Check the nonce for security
 		check_ajax_referer( 'classifai-term-cleanup-status', 'nonce' );
 
+		// The status is only shown on the Term Cleanup screen, which requires manage_options.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'error' => __( 'You don\'t have permission to perform this operation.', 'classifai' ) ) );
+		}
+
 		$data     = array(
 			'is_running' => false,
 			'status'     => '',
