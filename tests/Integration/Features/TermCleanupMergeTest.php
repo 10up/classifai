@@ -61,6 +61,10 @@ class TermCleanupMergeTest extends TestCase {
 	 * Build a merge request with a valid nonce for the current user, and return
 	 * the feature set up as it is at runtime.
 	 *
+	 * The handler redirects and exits after merging, so the redirect is turned
+	 * into an exception to stop it there. The test case restores hooks on tear
+	 * down.
+	 *
 	 * @return TermCleanup
 	 */
 	private function set_merge_request(): TermCleanup {
@@ -74,11 +78,20 @@ class TermCleanupMergeTest extends TestCase {
 			'to'       => $this->to,
 		);
 
+		add_filter(
+			'wp_redirect',
+			function () {
+				throw new Exception( 'redirected' );
+			}
+		);
+
 		return $feature;
 	}
 
 	/**
 	 * A Contributor with a valid merge nonce is stopped and both terms remain.
+	 *
+	 * If the handler gets as far as merging, the redirect exception fails the test.
 	 *
 	 * @covers ::merge_term
 	 */
@@ -100,26 +113,16 @@ class TermCleanupMergeTest extends TestCase {
 	/**
 	 * An administrator's merge deletes the source term.
 	 *
-	 * The handler redirects and exits after merging, so the redirect is turned
-	 * into an exception to stop it there.
-	 *
 	 * @covers ::merge_term
 	 */
 	public function test_admin_can_merge() {
 		$this->as_user_with_role( 'administrator' );
 		$feature = $this->set_merge_request();
 
-		$stop = function () {
-			throw new Exception( 'redirected' );
-		};
-		add_filter( 'wp_redirect', $stop );
-
 		try {
 			$feature->merge_term();
 		} catch ( Exception $e ) {
 			$this->assertSame( 'redirected', $e->getMessage() );
-		} finally {
-			remove_filter( 'wp_redirect', $stop );
 		}
 
 		$this->assertNull( get_term( $this->from, 'category' ) );
