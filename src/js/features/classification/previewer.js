@@ -138,27 +138,27 @@ import './previewer.scss';
 				} )
 				.then( ( data ) => {
 					if ( ! data.success ) {
-							previewWrapper.style.display = 'block';
-							previewWrapper.textContent =
-								typeof data.data === 'string'
-									? data.data
-									: 'An error occurred while fetching the preview.';
-							e.target
-								.closest( '.button' )
-								.classList.remove(
-									'get-classifier-preview-data-btn--loading'
-								);
-							return;
-						}
+						previewWrapper.style.display = 'block';
+						previewWrapper.textContent =
+							typeof data.data === 'string'
+								? data.data
+								: 'An error occurred while fetching the preview.';
+						e.target
+							.closest( '.button' )
+							.classList.remove(
+								'get-classifier-preview-data-btn--loading'
+							);
+						return;
+					}
 
-						const {
-							data: {
-								categories = [],
-								concepts = [],
-								entities = [],
-								keywords = [],
-							},
-						} = data;
+					const {
+						data: {
+							categories = [],
+							concepts = [],
+							entities = [],
+							keywords = [],
+						},
+					} = data;
 
 					const dataToFilter = {
 						categories,
@@ -171,9 +171,9 @@ import './previewer.scss';
 						dataToFilter,
 						thresholds
 					);
-						const fragment = buildPreviewUI( filteredItems );
-						previewWrapper.style.display = 'block';
-						previewWrapper.replaceChildren( fragment );
+					const fragment = buildPreviewUI( filteredItems );
+					previewWrapper.style.display = 'block';
+					previewWrapper.replaceChildren( fragment );
 
 					e.target
 						.closest( '.button' )
@@ -262,20 +262,20 @@ import './previewer.scss';
 				} )
 				.then( ( data ) => {
 					if ( ! data.success ) {
-							previewWrapper.style.display = 'block';
-							previewWrapper.textContent =
-								typeof data.data === 'string'
-									? data.data
-									: 'An error occurred while fetching the preview.';
-							e.target
-								.closest( '.button' )
-								.classList.remove(
-									'get-classifier-preview-data-btn--loading'
-								);
-							return;
-						}
+						previewWrapper.style.display = 'block';
+						previewWrapper.textContent =
+							typeof data.data === 'string'
+								? data.data
+								: 'An error occurred while fetching the preview.';
+						e.target
+							.closest( '.button' )
+							.classList.remove(
+								'get-classifier-preview-data-btn--loading'
+							);
+						return;
+					}
 
-						const fragment = buildPreviewUIForEmbeddings( data.data );
+					const fragment = buildPreviewUIForEmbeddings( data.data );
 					previewWrapper.style.display = 'block';
 					previewWrapper.replaceChildren( fragment );
 
