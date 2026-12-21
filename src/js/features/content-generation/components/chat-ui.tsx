@@ -241,18 +241,14 @@ export const ChatUI: React.FC = () => {
 				content: '',
 			} )
 			.then( () => {
-				const contentWithEntities = decodeEntities( content );
-
-				const containsBlockMarkup =
-					contentWithEntities.includes( '<!-- wp:' );
-
 				let blocks;
-				if ( containsBlockMarkup ) {
-					blocks = parse( contentWithEntities );
+				if ( content.includes( '<!-- wp:' ) ) {
+					blocks = parse( content );
 				} else {
+					// The content is HTML, so only decode the plain text version.
 					blocks = pasteHandler( {
-						HTML: contentWithEntities,
-						plainText: contentWithEntities,
+						HTML: content,
+						plainText: decodeEntities( content ),
 						mode: 'BLOCKS',
 					} );
 				}
