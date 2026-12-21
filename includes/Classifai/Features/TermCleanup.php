@@ -429,8 +429,7 @@ class TermCleanup extends Feature {
 		if (
 			empty( $_GET['_wpnonce'] ) ||
 			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_cancel_term_cleanup' ) ||
-			! current_user_can( 'manage_options' ) ||
-			! $this->is_feature_enabled()
+			! current_user_can( 'manage_options' )
 		) {
 			wp_die( esc_html__( 'You don\'t have permission to perform this operation.', 'classifai' ) );
 		}
@@ -975,8 +974,7 @@ class TermCleanup extends Feature {
 		if (
 			empty( $_GET['_wpnonce'] ) ||
 			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_merge_term' ) ||
-			! current_user_can( 'manage_options' ) ||
-			! $this->is_feature_enabled()
+			! current_user_can( 'manage_options' )
 		) {
 			wp_die( esc_html__( 'You don\'t have permission to perform this operation.', 'classifai' ) );
 		}
@@ -1076,8 +1074,7 @@ class TermCleanup extends Feature {
 		if (
 			empty( $_GET['_wpnonce'] ) ||
 			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_skip_similar_term' ) ||
-			! current_user_can( 'manage_options' ) ||
-			! $this->is_feature_enabled()
+			! current_user_can( 'manage_options' )
 		) {
 			wp_die( esc_html__( 'You don\'t have permission to perform this operation.', 'classifai' ) );
 		}
