@@ -416,9 +416,8 @@ class Classification extends Feature {
 			wp_send_json_error( esc_html__( 'Failed nonce check.', 'classifai' ) );
 		}
 
-		// The previewer is used from the feature settings screen. Require
-		// the same access as the REST classification endpoint.
-		if ( ! $this->has_access() ) {
+		// The previewer is only shown on the settings screen, which requires manage_options.
+		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( esc_html__( 'You do not have permission to preview posts.', 'classifai' ) );
 		}
 
@@ -434,14 +433,15 @@ class Classification extends Feature {
 			)
 		);
 
-		// Only return posts the current user may read.
-		$posts = array_values(
-			array_filter(
-				$posts,
-				function ( $post ) {
-					return current_user_can( 'read_post', $post->ID );
-				}
-			)
+		// Only return what the previewer's post selector needs.
+		$posts = array_map(
+			function ( $post ) {
+				return array(
+					'ID'         => $post->ID,
+					'post_title' => $post->post_title,
+				);
+			},
+			$posts
 		);
 
 		wp_send_json_success( $posts );
