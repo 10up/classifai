@@ -24,59 +24,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 class CredentialObfuscator {
 
 	/**
-	 * Number of characters to show at the beginning of obfuscated values.
+	 * Fixed placeholder returned for every non-empty credential.
 	 *
-	 * @var int
+	 * One constant length for all values, so the placeholder reveals
+	 * neither a prefix nor the length of the stored credential.
 	 */
-	const VISIBLE_PREFIX_LENGTH = 8;
-
-	/**
-	 * Minimum number of consecutive asterisks to detect an obfuscated value.
-	 *
-	 * @var int
-	 */
-	const MIN_ASTERISKS_TO_DETECT = 3;
+	const PLACEHOLDER = '********';
 
 	/**
 	 * Obfuscate a credential value.
 	 *
-	 * Returns first N characters followed by asterisks.
-	 * Example: "sk-abc123xyz789" becomes "sk-abc************"
+	 * Returns a fixed placeholder for any non-empty value.
+	 * Example: "sk-abc123xyz789" becomes "********"
 	 *
 	 * @since 3.8.0
 	 *
 	 * @param string $value The credential value to obfuscate.
-	 * @return string The obfuscated value, or original if too short.
+	 * @return string The placeholder value, or empty string if empty.
 	 */
 	public static function obfuscate( string $value ): string {
 		if ( empty( $value ) ) {
 			return $value;
 		}
 
-		$length = strlen( $value );
-
-		// If the value is too short, just return asterisks.
-		if ( $length <= self::VISIBLE_PREFIX_LENGTH && $length <= self::MIN_ASTERISKS_TO_DETECT ) {
-			return str_repeat( '*', self::MIN_ASTERISKS_TO_DETECT );
-		} elseif ( $length <= self::VISIBLE_PREFIX_LENGTH ) {
-			return str_repeat( '*', $length );
-		}
-
-		$prefix    = substr( $value, 0, self::VISIBLE_PREFIX_LENGTH );
-		$asterisks = str_repeat( '*', $length - self::VISIBLE_PREFIX_LENGTH );
-
-		// If we don't have enough asterisks, add more.
-		if ( strlen( $asterisks ) < self::MIN_ASTERISKS_TO_DETECT ) {
-			$asterisks = str_repeat( '*', self::MIN_ASTERISKS_TO_DETECT );
-		}
-
-		return $prefix . $asterisks;
+		return self::PLACEHOLDER;
 	}
 
 	/**
 	 * Check if a value appears to be obfuscated.
 	 *
-	 * Detects values containing 3 or more consecutive asterisks.
+	 * The current placeholder is matched exactly. Legacy placeholders
+	 * (an 8 character prefix followed by 3 or more asterisks at the end
+	 * of the string) are still detected, so settings saved with the old
+	 * format keep their stored credential on the next save.
 	 *
 	 * @since 3.8.0
 	 *
@@ -88,7 +68,12 @@ class CredentialObfuscator {
 			return false;
 		}
 
-		$pattern = '/\*{' . self::MIN_ASTERISKS_TO_DETECT . ',}/';
+		if ( self::PLACEHOLDER === $value ) {
+			return true;
+		}
+
+		// Legacy format: prefix + trailing asterisks at end of string.
+		$pattern = '/.{8,}\*{3,}$/';
 		return (bool) preg_match( $pattern, $value );
 	}
 

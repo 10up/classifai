@@ -22,33 +22,17 @@ class CredentialObfuscatorTest extends TestCase {
 	}
 
 	/**
+	 * Every non-empty value maps to the same fixed placeholder, so the
+	 * masked output reveals no prefix and no length information.
+	 *
 	 * @covers ::obfuscate
 	 */
-	public function test_obfuscate_very_short_values_fully_masked() {
-		// Length <= MIN_ASTERISKS_TO_DETECT (3) collapses to exactly 3 asterisks.
-		$this->assertSame( '***', CredentialObfuscator::obfuscate( 'a' ) );
-		$this->assertSame( '***', CredentialObfuscator::obfuscate( 'ab' ) );
-		$this->assertSame( '***', CredentialObfuscator::obfuscate( 'abc' ) );
-
-		// Length > 3 but <= VISIBLE_PREFIX_LENGTH (8) → asterisks equal to length.
-		$this->assertSame( '****', CredentialObfuscator::obfuscate( 'abcd' ) );
+	public function test_obfuscate_returns_fixed_placeholder() {
+		$this->assertSame( '********', CredentialObfuscator::obfuscate( 'a' ) );
+		$this->assertSame( '********', CredentialObfuscator::obfuscate( 'abc' ) );
 		$this->assertSame( '********', CredentialObfuscator::obfuscate( 'abcdefgh' ) );
-	}
-
-	/**
-	 * @covers ::obfuscate
-	 */
-	public function test_obfuscate_long_values_keep_prefix() {
-		// 15 chars → 8-char prefix + 7 asterisks.
-		$this->assertSame( 'sk-abc12*******', CredentialObfuscator::obfuscate( 'sk-abc123xyz789' ) );
-	}
-
-	/**
-	 * @covers ::obfuscate
-	 */
-	public function test_obfuscate_nine_char_value_enforces_min_asterisks() {
-		// 9 chars → 8-char prefix + only 1 trailing char, padded up to the 3 asterisk minimum.
-		$this->assertSame( 'abcdefgh***', CredentialObfuscator::obfuscate( 'abcdefghi' ) );
+		$this->assertSame( '********', CredentialObfuscator::obfuscate( 'sk-abc123xyz789' ) );
+		$this->assertSame( '********', CredentialObfuscator::obfuscate( str_repeat( 'x', 64 ) ) );
 	}
 
 	/**
@@ -71,12 +55,21 @@ class CredentialObfuscatorTest extends TestCase {
 	 */
 	public function test_is_obfuscated() {
 		$this->assertFalse( CredentialObfuscator::is_obfuscated( '' ) );
-		$this->assertFalse( CredentialObfuscator::is_obfuscated( '**' ), 'Two asterisks should not count.' );
 		$this->assertFalse( CredentialObfuscator::is_obfuscated( 'sk-abc123xyz789' ), 'A realistic raw key is not obfuscated.' );
 
-		$this->assertTrue( CredentialObfuscator::is_obfuscated( '***' ) );
-		$this->assertTrue( CredentialObfuscator::is_obfuscated( 'sk-abc***' ) );
-		$this->assertTrue( CredentialObfuscator::is_obfuscated( 'ab***cd' ), 'Asterisks mid-string count.' );
+		// Current placeholder format.
+		$this->assertTrue( CredentialObfuscator::is_obfuscated( '********' ) );
+		$this->assertTrue( CredentialObfuscator::is_obfuscated( CredentialObfuscator::PLACEHOLDER ) );
+
+		// Legacy format (8+ char prefix + trailing asterisks) is still
+		// detected so old saved settings keep their stored credential.
+		$this->assertTrue( CredentialObfuscator::is_obfuscated( 'sk-abc12*******' ) );
+		$this->assertTrue( CredentialObfuscator::is_obfuscated( 'abcdefgh***' ) );
+
+		// Asterisks mid-string no longer count: a real credential that
+		// happens to contain them must be saveable.
+		$this->assertFalse( CredentialObfuscator::is_obfuscated( 'ab***cd' ), 'Asterisks mid-string should not count.' );
+		$this->assertFalse( CredentialObfuscator::is_obfuscated( '***' ), 'Bare short asterisk run should not count.' );
 	}
 
 	/**
@@ -84,7 +77,20 @@ class CredentialObfuscatorTest extends TestCase {
 	 */
 	public function test_merge_credentials_preserves_existing_when_obfuscated() {
 		$merged = CredentialObfuscator::merge_credentials(
-			[ 'api_key' => 'sk-realo***' ],
+			[ 'api_key' => '********' ],
+			[ 'api_key' => 'sk-realold-value' ],
+			'openai_chatgpt'
+		);
+
+		$this->assertSame( 'sk-realold-value', $merged['api_key'] );
+	}
+
+	/**
+	 * @covers ::merge_credentials
+	 */
+	public function test_merge_credentials_preserves_existing_when_legacy_obfuscated() {
+		$merged = CredentialObfuscator::merge_credentials(
+			[ 'api_key' => 'sk-abc12*******' ],
 			[ 'api_key' => 'sk-realold-value' ],
 			'openai_chatgpt'
 		);
@@ -111,12 +117,12 @@ class CredentialObfuscatorTest extends TestCase {
 	 */
 	public function test_merge_credentials_obfuscated_without_existing_passes_through() {
 		$merged = CredentialObfuscator::merge_credentials(
-			[ 'api_key' => 'sk-real***' ],
+			[ 'api_key' => '********' ],
 			[],
 			'openai_chatgpt'
 		);
 
-		$this->assertSame( 'sk-real***', $merged['api_key'] );
+		$this->assertSame( '********', $merged['api_key'] );
 	}
 
 	/**
@@ -156,7 +162,7 @@ class CredentialObfuscatorTest extends TestCase {
 		$new = [
 			'provider'       => 'openai_chatgpt',
 			'openai_chatgpt' => [ 'api_key' => 'sk-new-active-key' ],
-			'azure_openai'   => [ 'api_key' => 'azure***' ],
+			'azure_openai'   => [ 'api_key' => '********' ],
 		];
 
 		$existing = [
