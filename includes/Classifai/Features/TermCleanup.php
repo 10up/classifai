@@ -360,7 +360,8 @@ class TermCleanup extends Feature {
 	public function start_term_cleanup_process() {
 		if (
 			empty( $_POST['classifai_term_cleanup_nonce'] ) ||
-			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['classifai_term_cleanup_nonce'] ) ), 'classifai_term_cleanup' )
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['classifai_term_cleanup_nonce'] ) ), 'classifai_term_cleanup' ) ||
+			! current_user_can( 'manage_options' )
 		) {
 			wp_die( esc_html__( 'You don\'t have permission to perform this operation.', 'classifai' ) );
 		}
@@ -427,7 +428,9 @@ class TermCleanup extends Feature {
 		// Check the nonce for security
 		if (
 			empty( $_GET['_wpnonce'] ) ||
-			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_cancel_term_cleanup' )
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_cancel_term_cleanup' ) ||
+			! current_user_can( 'manage_options' ) ||
+			! $this->is_feature_enabled()
 		) {
 			wp_die( esc_html__( 'You don\'t have permission to perform this operation.', 'classifai' ) );
 		}
@@ -971,7 +974,9 @@ class TermCleanup extends Feature {
 		// Check the nonce for security
 		if (
 			empty( $_GET['_wpnonce'] ) ||
-			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_merge_term' )
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_merge_term' ) ||
+			! current_user_can( 'manage_options' ) ||
+			! $this->is_feature_enabled()
 		) {
 			wp_die( esc_html__( 'You don\'t have permission to perform this operation.', 'classifai' ) );
 		}
@@ -1070,7 +1075,9 @@ class TermCleanup extends Feature {
 		// Check the nonce for security
 		if (
 			empty( $_GET['_wpnonce'] ) ||
-			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_skip_similar_term' )
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_skip_similar_term' ) ||
+			! current_user_can( 'manage_options' ) ||
+			! $this->is_feature_enabled()
 		) {
 			wp_die( esc_html__( 'You don\'t have permission to perform this operation.', 'classifai' ) );
 		}

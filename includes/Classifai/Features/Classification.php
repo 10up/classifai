@@ -416,6 +416,12 @@ class Classification extends Feature {
 			wp_send_json_error( esc_html__( 'Failed nonce check.', 'classifai' ) );
 		}
 
+		// The previewer is used from the feature settings screen. Require
+		// the same access as the REST classification endpoint.
+		if ( ! $this->has_access() ) {
+			wp_send_json_error( esc_html__( 'You do not have permission to preview posts.', 'classifai' ) );
+		}
+
 		$search_term   = isset( $_POST['search'] ) ? sanitize_text_field( wp_unslash( $_POST['search'] ) ) : '';
 		$post_types    = isset( $_POST['post_types'] ) ? explode( ',', sanitize_text_field( wp_unslash( $_POST['post_types'] ) ) ) : 'post';
 		$post_statuses = isset( $_POST['post_status'] ) ? explode( ',', sanitize_text_field( wp_unslash( $_POST['post_status'] ) ) ) : 'publish';
@@ -425,6 +431,16 @@ class Classification extends Feature {
 				'post_type'   => $post_types,
 				'post_status' => $post_statuses,
 				's'           => $search_term,
+			)
+		);
+
+		// Only return posts the current user may read.
+		$posts = array_values(
+			array_filter(
+				$posts,
+				function ( $post ) {
+					return current_user_can( 'read_post', $post->ID );
+				}
 			)
 		);
 

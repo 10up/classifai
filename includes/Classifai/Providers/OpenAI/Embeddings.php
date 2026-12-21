@@ -556,7 +556,8 @@ class Embeddings extends Provider {
 	public function classifai_regen_embeddings() {
 		if (
 			! isset( $_GET['embeddings_nonce'] ) ||
-			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['embeddings_nonce'] ) ), 'regen_embeddings' )
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['embeddings_nonce'] ) ), 'regen_embeddings' ) ||
+			! current_user_can( 'manage_options' )
 		) {
 			wp_die( esc_html__( 'You do not have permission to perform this operation.', 'classifai' ) );
 		}
