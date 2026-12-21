@@ -597,6 +597,12 @@ class AmazonPolly extends Provider {
 			wp_send_json_error( $error );
 		}
 
+		// Ensure the current user has the proper permissions and not just the right nonce.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$error = new WP_Error( 'classifai_permission_error', __( 'You do not have permission to perform this operation.', 'classifai' ) );
+			wp_send_json_error( $error );
+		}
+
 		// Set the feature instance if it's not already set.
 		if ( ! $this->feature_instance instanceof TextToSpeech ) {
 			$this->feature_instance = new TextToSpeech();
