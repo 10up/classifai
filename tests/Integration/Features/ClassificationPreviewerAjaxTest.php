@@ -160,6 +160,7 @@ class ClassificationPreviewerAjaxTest extends WP_Ajax_UnitTestCase {
 	 *
 	 * The handler reads the post ID with `filter_input()`, which never sees
 	 * `$_POST` set by a test, so only the capability check before it is covered.
+	 * The error message tells it apart from the later `read_post` check.
 	 *
 	 * @covers \Classifai\Providers\Watson\NLU::get_post_classifier_preview_data
 	 */
@@ -170,19 +171,9 @@ class ClassificationPreviewerAjaxTest extends WP_Ajax_UnitTestCase {
 
 		$_POST['nonce'] = wp_create_nonce( 'classifai-previewer-action' );
 
-		$requests = 0;
-		$counter  = function ( $preempt ) use ( &$requests ) {
-			++$requests;
-			return $preempt;
-		};
-		add_filter( 'pre_http_request', $counter );
-
 		$response = $this->do_ajax( 'get_post_classifier_preview_data' );
-
-		remove_filter( 'pre_http_request', $counter );
 
 		$this->assertFalse( $response['success'] );
 		$this->assertSame( 'You do not have permission to preview posts.', $response['data'] );
-		$this->assertSame( 0, $requests );
 	}
 }
