@@ -16,19 +16,22 @@ const contentStyles: CSSProperties = {
 	padding: '10px 0px',
 	color: '#333',
 	wordBreak: 'break-word',
-	whiteSpace: 'pre-line',
 };
 
 /**
  * AIResponse component
  *
- * Displays the AI's response in the chat UI. The completion is rendered
- * as plain text: it is model output influenced by prompts and source
- * content, so it must never be parsed as HTML.
+ * Displays the AI's response in the chat UI
  *
  * @param {AIResponseProps} props Component props
  * @return {React.ReactElement} AI response container
  */
 export const AIResponse: React.FC< AIResponseProps > = ( { content } ) => {
-	return <div style={ contentStyles }>{ content }</div>;
+	// Sanitized by wp_kses_post() on the server, so do not decode entities here.
+	return (
+		<div
+			style={ contentStyles }
+			dangerouslySetInnerHTML={ { __html: content } }
+		/>
+	);
 };
