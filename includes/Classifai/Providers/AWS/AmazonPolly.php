@@ -597,8 +597,7 @@ class AmazonPolly extends Provider {
 			wp_send_json_error( $error );
 		}
 
-		// The generic 'classifai' nonce is enqueued on every admin screen,
-		// so a nonce check alone is not enough here.
+		// Ensure the current user has the proper permissions and not just the right nonce.
 		if ( ! current_user_can( 'manage_options' ) ) {
 			$error = new WP_Error( 'classifai_permission_error', __( 'You do not have permission to perform this operation.', 'classifai' ) );
 			wp_send_json_error( $error );
