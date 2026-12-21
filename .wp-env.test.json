@@ -16,6 +16,6 @@
 	},
 	"mappings": {
 		"/wp-content/plugins/classifai": ".",
-		"/wp-content/plugins/woocommerce": "https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip"
+		"/wp-content/plugins/woocommerce": "https://downloads.wordpress.org/plugin/woocommerce.11.3.2.zip"
 	}
 }
