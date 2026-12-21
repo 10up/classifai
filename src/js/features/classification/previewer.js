@@ -4,6 +4,11 @@
 import Choices from 'choices.js';
 
 /**
+ * WordPress dependencies
+ */
+import { decodeEntities } from '@wordpress/html-entities';
+
+/**
  * Internal dependencies
  */
 import './previewer.scss';
@@ -139,10 +144,7 @@ import './previewer.scss';
 				.then( ( data ) => {
 					if ( ! data.success ) {
 						previewWrapper.style.display = 'block';
-						previewWrapper.textContent =
-							typeof data.data === 'string'
-								? data.data
-								: 'An error occurred while fetching the preview.';
+						previewWrapper.textContent = data.data;
 						e.target
 							.closest( '.button' )
 							.classList.remove(
@@ -263,10 +265,7 @@ import './previewer.scss';
 				.then( ( data ) => {
 					if ( ! data.success ) {
 						previewWrapper.style.display = 'block';
-						previewWrapper.textContent =
-							typeof data.data === 'string'
-								? data.data
-								: 'An error occurred while fetching the preview.';
+						previewWrapper.textContent = data.data;
 						e.target
 							.closest( '.button' )
 							.classList.remove(
@@ -503,7 +502,7 @@ import './previewer.scss';
 				selectElChoices.setChoices(
 					posts.map( ( post ) => ( {
 						value: post.ID,
-						label: post.post_title,
+						label: decodeEntities( post.post_title ),
 					} ) ),
 					'value',
 					'label',
