@@ -533,6 +533,11 @@ class Embeddings extends Provider {
 			wp_send_json_error( esc_html__( 'Failed nonce check.', 'classifai' ) );
 		}
 
+		// The previewer is only shown on the settings screen, which requires manage_options.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( esc_html__( 'You do not have permission to preview posts.', 'classifai' ) );
+		}
+
 		$post_id = filter_input( INPUT_POST, 'post_id', FILTER_SANITIZE_NUMBER_INT );
 
 		$embeddings       = $this->generate_embeddings_for_post( (int) $post_id, true );
