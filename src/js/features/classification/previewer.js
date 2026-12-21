@@ -138,24 +138,27 @@ import './previewer.scss';
 				} )
 				.then( ( data ) => {
 					if ( ! data.success ) {
-						previewWrapper.style.display = 'block';
-						previewWrapper.innerHTML = data.data;
-						e.target
-							.closest( '.button' )
-							.classList.remove(
-								'get-classifier-preview-data-btn--loading'
-							);
-						return;
-					}
+							previewWrapper.style.display = 'block';
+							previewWrapper.textContent =
+								typeof data.data === 'string'
+									? data.data
+									: 'An error occurred while fetching the preview.';
+							e.target
+								.closest( '.button' )
+								.classList.remove(
+									'get-classifier-preview-data-btn--loading'
+								);
+							return;
+						}
 
-					const {
-						data: {
-							categories = [],
-							concepts = [],
-							entities = [],
-							keywords = [],
-						},
-					} = data;
+						const {
+							data: {
+								categories = [],
+								concepts = [],
+								entities = [],
+								keywords = [],
+							},
+						} = data;
 
 					const dataToFilter = {
 						categories,
@@ -168,9 +171,9 @@ import './previewer.scss';
 						dataToFilter,
 						thresholds
 					);
-					const htmlData = buildPreviewUI( filteredItems );
-					previewWrapper.style.display = 'block';
-					previewWrapper.innerHTML = htmlData;
+						const fragment = buildPreviewUI( filteredItems );
+						previewWrapper.style.display = 'block';
+						previewWrapper.replaceChildren( fragment );
 
 					e.target
 						.closest( '.button' )
@@ -259,17 +262,20 @@ import './previewer.scss';
 				} )
 				.then( ( data ) => {
 					if ( ! data.success ) {
-						previewWrapper.style.display = 'block';
-						previewWrapper.innerHTML = data.data;
-						e.target
-							.closest( '.button' )
-							.classList.remove(
-								'get-classifier-preview-data-btn--loading'
-							);
-						return;
-					}
+							previewWrapper.style.display = 'block';
+							previewWrapper.textContent =
+								typeof data.data === 'string'
+									? data.data
+									: 'An error occurred while fetching the preview.';
+							e.target
+								.closest( '.button' )
+								.classList.remove(
+									'get-classifier-preview-data-btn--loading'
+								);
+							return;
+						}
 
-					const fragment = buildPreviewUIForEmbeddings( data.data );
+						const fragment = buildPreviewUIForEmbeddings( data.data );
 					previewWrapper.style.display = 'block';
 					previewWrapper.replaceChildren( fragment );
 
@@ -353,23 +359,36 @@ import './previewer.scss';
 	}
 
 	/**
-	 * Builds user readable HTML data from the response by NLU.
+	 * Builds user readable preview from the response by NLU.
+	 *
+	 * Builds DOM nodes and sets text with textContent so labels returned
+	 * by the NLU service can never be parsed as HTML.
 	 *
 	 * @param {Array} filteredItems Array of data that needs to be rendered.
-	 * @return {string} HTML preview string.
+	 * @return {DocumentFragment} Preview fragment.
 	 */
 	function buildPreviewUI( filteredItems = [] ) {
-		let htmlData = '';
+		const fragment = document.createDocumentFragment();
+
 		// check if filteredItems.forEach type is function
 		if ( ! filteredItems.forEach ) {
-			return '';
+			return fragment;
 		}
 
 		filteredItems.forEach( ( obj ) => {
 			Object.keys( obj ).forEach( ( prop ) => {
-				htmlData += `<div class="tax-row tax-row--${ prop } ${
+				// Create the category row container.
+				const taxRowDiv = document.createElement( 'div' );
+				taxRowDiv.className = `tax-row tax-row--${ prop } ${
 					featureStatuses[ `${ prop }Status` ] ? '' : 'tax-row--hide'
-				}"><div class="tax-type tax-type--${ prop }">${ prop }</div>`;
+				}`;
+
+				// Create and append the category label div.
+				const taxTypeDiv = document.createElement( 'div' );
+				taxTypeDiv.className = `tax-type tax-type--${ prop }`;
+				taxTypeDiv.textContent = prop;
+				taxRowDiv.appendChild( taxTypeDiv );
+
 				obj[ prop ].forEach( ( item ) => {
 					let rating = 0;
 					let name = 0;
@@ -388,21 +407,38 @@ import './previewer.scss';
 
 					const width = 300 + 300 * rating;
 					rating = ( rating * 100 ).toFixed( 2 );
-					name = name
+					name = String( name )
 						.split( '/' )
 						.filter( ( i ) => '' !== i )
 						.join( ', ' );
 
-					htmlData += `<div class="tax-cell" style="width: ${ width }px">`;
-					htmlData += `<span class="tax-score">${ rating }%</span> <span class="tax-label">${ name }</span>`;
-					htmlData += '</div>';
+					// Create the item cell.
+					const taxCellDiv = document.createElement( 'div' );
+					taxCellDiv.className = 'tax-cell';
+					taxCellDiv.style.width = `${ width }px`;
+
+					// Create and append the rating span.
+					const taxScoreSpan = document.createElement( 'span' );
+					taxScoreSpan.className = 'tax-score';
+					taxScoreSpan.textContent = `${ rating }%`;
+					taxCellDiv.appendChild( taxScoreSpan );
+
+					taxCellDiv.appendChild( document.createTextNode( ' ' ) );
+
+					// Create and append the label span.
+					const taxLabelSpan = document.createElement( 'span' );
+					taxLabelSpan.className = 'tax-label';
+					taxLabelSpan.textContent = name;
+					taxCellDiv.appendChild( taxLabelSpan );
+
+					taxRowDiv.appendChild( taxCellDiv );
 				} );
 
-				htmlData += '</div>';
+				fragment.appendChild( taxRowDiv );
 			} );
 		} );
 
-		return htmlData;
+		return fragment;
 	}
 
 	/*
@@ -413,7 +449,7 @@ import './previewer.scss';
 	);
 	const selectElChoices = new Choices( selectEl, {
 		noResultsText: '',
-		allowHTML: true,
+		allowHTML: false,
 	} );
 
 	/**
