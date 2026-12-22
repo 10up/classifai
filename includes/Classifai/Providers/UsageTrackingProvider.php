@@ -1,6 +1,8 @@
 <?php
 /**
  * Usage Tracking Provider.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers;
@@ -9,6 +11,9 @@ use Classifai\Providers\OpenAI\APIRequest;
 use Classifai\Features\Feature;
 use WP_Error;
 
+/**
+ * Base class for the Providers that track API usage.
+ */
 abstract class UsageTrackingProvider extends Provider {
 
 	/**

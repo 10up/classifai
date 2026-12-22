@@ -1,4 +1,9 @@
 <?php
+/**
+ * Base class for all Features.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -14,6 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Base class for all Features.
+ */
 abstract class Feature {
 	/**
 	 * ID of the current feature.
@@ -588,7 +596,7 @@ abstract class Feature {
 		$type          = $args['input_type'] ?? 'text';
 		$value         = ( isset( $setting_index[ $args['label_for'] ] ) ) ? $setting_index[ $args['label_for'] ] : '';
 
-		// Check for a default value
+		// Check for a default value.
 		$value = ( empty( $value ) && isset( $args['default_value'] ) ) ? $args['default_value'] : $value;
 		$attrs = '';
 		$class = '';
@@ -813,7 +821,7 @@ abstract class Feature {
 		$setting_index = $this->get_settings( $option_index );
 		$saved         = ( isset( $setting_index[ $args['label_for'] ] ) ) ? $setting_index[ $args['label_for'] ] : '';
 
-		// Check for a default value
+		// Check for a default value.
 		$saved   = ( empty( $saved ) && isset( $args['default_value'] ) ) ? $args['default_value'] : $saved;
 		$options = isset( $args['options'] ) ? $args['options'] : array();
 		?>
@@ -839,7 +847,7 @@ abstract class Feature {
 	/**
 	 * Render a group of checkboxes.
 	 *
-	 * @param array $args The args passed to add_settings_field
+	 * @param array $args The args passed to add_settings_field.
 	 */
 	public function render_checkbox_group( array $args = array() ) {
 		$option_index  = isset( $args['option_index'] ) ? $args['option_index'] : false;
@@ -949,7 +957,7 @@ abstract class Feature {
 	/**
 	 * Render a group of radio.
 	 *
-	 * @param array $args The args passed to add_settings_field
+	 * @param array $args The args passed to add_settings_field.
 	 */
 	public function render_radio_group( array $args = array() ) {
 		$option_index  = isset( $args['option_index'] ) ? $args['option_index'] : false;
@@ -992,7 +1000,7 @@ abstract class Feature {
 	/**
 	 * Render allowed users input field.
 	 *
-	 * @param array $args The args passed to add_settings_field
+	 * @param array $args The args passed to add_settings_field.
 	 */
 	public function render_allowed_users( array $args = array() ) {
 		$setting_index = $this->get_settings();

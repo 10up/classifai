@@ -1,4 +1,9 @@
 <?php
+/**
+ * Abstract Base Class for ClassifAI Taxonomies. A Taxonomy should.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Taxonomy;
 

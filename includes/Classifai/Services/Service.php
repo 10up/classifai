@@ -1,6 +1,8 @@
 <?php
 /**
  * Abstract class for all services
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Services;
@@ -9,6 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Base class for all Services.
+ */
 abstract class Service {
 
 	/**
@@ -46,7 +51,7 @@ abstract class Service {
 	 *
 	 * @param string $display_name Name that appears in menu item and page title.
 	 * @param string $menu_slug    Slug for the settings page.
-	 * @param array  $providers    Array of provider classes for this service
+	 * @param array  $providers    Array of provider classes for this service.
 	 */
 	public function __construct( string $display_name, string $menu_slug, array $providers ) {
 		$this->menu_slug    = $menu_slug;
@@ -68,7 +73,7 @@ abstract class Service {
 		 *
 		 * @return array The filtered available providers.
 		 */
-		$this->providers = apply_filters( "{$this->menu_slug}_providers", $this->providers );
+		$this->providers = apply_filters( "{$this->menu_slug}_providers", $this->providers ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Public hook name.
 
 		if ( ! empty( $this->providers ) && is_array( $this->providers ) ) {
 			foreach ( $this->providers as $provider ) {
@@ -89,7 +94,7 @@ abstract class Service {
 		 *
 		 * @return array The filtered available features.
 		 */
-		$this->features = apply_filters( "{$this->menu_slug}_features", $this->features );
+		$this->features = apply_filters( "{$this->menu_slug}_features", $this->features ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Public hook name.
 
 		if ( ! empty( $this->features ) && is_array( $this->features ) ) {
 			foreach ( $this->features as $feature ) {

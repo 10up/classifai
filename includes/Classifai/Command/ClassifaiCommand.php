@@ -1,4 +1,9 @@
 <?php
+/**
+ * WP-CLI commands for ClassifAI.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Command;
 
@@ -23,13 +28,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPressVIPMinimum.Classes.RestrictedExtendClasses.wp_cli -- WPCOM_VIP_CLI_Command only exists on WordPress VIP.
+
 /**
  * ClassifaiCommand is the command line interface of the ClassifAI plugin.
  * It provides subcommands to test classification results and batch
  * classify posts using the IBM Watson NLU API and images using the
  * Azure AI Computer Vision API.
  */
-// phpcs:ignore WordPressVIPMinimum.Classes.RestrictedExtendClasses.wp_cli
 class ClassifaiCommand extends \WP_CLI_Command {
 
 	/**

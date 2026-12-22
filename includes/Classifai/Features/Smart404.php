@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class Smart404.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 

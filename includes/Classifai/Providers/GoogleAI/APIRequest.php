@@ -1,4 +1,9 @@
 <?php
+/**
+ * The APIRequest class is a low level class to make Google AI API.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Providers\GoogleAI;
 
@@ -68,8 +73,8 @@ class APIRequest {
 	/**
 	 * Makes an authorized GET request.
 	 *
-	 * @param string $url     The Google AI API url
-	 * @param array  $options Additional query params
+	 * @param string $url     The Google AI API url.
+	 * @param array  $options Additional query params.
 	 * @return array|WP_Error
 	 */
 	public function get( string $url, array $options = array() ) {

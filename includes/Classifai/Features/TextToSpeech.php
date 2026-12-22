@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class TextToSpeech.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -277,7 +282,7 @@ class TextToSpeech extends Feature {
 
 		$audio_id = get_post_meta( $post_id, self::AUDIO_ID_KEY, true );
 
-		// Since we have dynamic generation option agnostic to meta saves we need a flag to differentiate audio generation accurately
+		// Since we have dynamic generation option agnostic to meta saves we need a flag to differentiate audio generation accurately.
 		$process_content = false;
 		if (
 			( $this->get_audio_generation_initial_state( $post ) && ! $audio_id ) ||
@@ -399,7 +404,7 @@ class TextToSpeech extends Feature {
 			$results = $this->run( $request->get_param( 'id' ), 'synthesize' );
 
 			if ( $results && ! is_wp_error( $results ) ) {
-				// An integer result means the provider returned a cached attachment ID
+				// An integer result means the provider returned a cached attachment ID.
 				$attachment_id = is_int( $results ) ? $results : $this->save( $results, $request->get_param( 'id' ) );
 
 				if ( ! is_wp_error( $attachment_id ) ) {
@@ -678,7 +683,7 @@ class TextToSpeech extends Feature {
 		$results = $this->run( $post_id, 'synthesize' );
 
 		if ( $results && ! is_wp_error( $results ) ) {
-			// An integer result means the provider returned a cached attachment ID
+			// An integer result means the provider returned a cached attachment ID.
 			if ( ! is_int( $results ) ) {
 				$this->save( $results, $post_id );
 			}

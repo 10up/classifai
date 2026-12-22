@@ -1,6 +1,8 @@
 <?php
 /**
  * Together AI shared functionality
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\TogetherAI;

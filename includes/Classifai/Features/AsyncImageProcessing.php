@@ -1,4 +1,9 @@
 <?php
+/**
+ * Runs the image processing Features in the background.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 

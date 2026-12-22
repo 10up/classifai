@@ -1,6 +1,8 @@
 <?php
 /**
  * ElevenLabs Text to Speech integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\ElevenLabs;
@@ -9,6 +11,9 @@ use Classifai\Features\TextToSpeech as FeatureTextToSpeech;
 use Classifai\Providers\Provider;
 use WP_Error;
 
+/**
+ * ElevenLabs provider for text to speech.
+ */
 class TextToSpeech extends Provider {
 	use ElevenLabs;
 

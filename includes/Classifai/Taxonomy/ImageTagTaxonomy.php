@@ -1,7 +1,15 @@
 <?php
+/**
+ * The Image Tag taxonomy.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Taxonomy;
 
+/**
+ * The Image Tag taxonomy.
+ */
 class ImageTagTaxonomy extends AbstractTaxonomy {
 
 	/**

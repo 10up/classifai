@@ -1,4 +1,9 @@
 <?php
+/**
+ * Linker connects Watson classification results with Taxonomy Terms.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Providers\Watson;
 
@@ -88,7 +93,7 @@ class Linker {
 	 * Eg:- /animals/pets/cats
 	 *
 	 * @param int   $post_id The id of the post to link.
-	 * @param array $categories The list of categories to link
+	 * @param array $categories The list of categories to link.
 	 * @param bool  $link_categories Whether link categories to post or return array of term ids.
 	 * @return array|\WP_Error List of the terms to link. WP_Error class object on error.
 	 */
@@ -156,7 +161,7 @@ class Linker {
 	 * ]
 	 *
 	 * @param int   $post_id The id of the post to link.
-	 * @param array $keywords NLU returned keywords
+	 * @param array $keywords NLU returned keywords.
 	 * @param bool  $link_keywords Whether link keywords to post or return array of term ids.
 	 * @return array|\WP_Error List of the terms to link. WP_Error class object on error.
 	 */
@@ -281,7 +286,7 @@ class Linker {
 	 * ]
 	 *
 	 * @param int   $post_id The id of the post to link.
-	 * @param array $entities The entities returned by the NLU api
+	 * @param array $entities The entities returned by the NLU api.
 	 * @param bool  $link_entities Whether link entities to post or return array of term ids.
 	 * @return array|\WP_Error List of the terms to link. WP_Error class object on error.
 	 */

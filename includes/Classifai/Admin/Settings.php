@@ -1,4 +1,9 @@
 <?php
+/**
+ * Registers the ClassifAI settings screen.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Admin;
 
@@ -20,6 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Registers the ClassifAI settings screen.
+ */
 class Settings {
 
 	/**

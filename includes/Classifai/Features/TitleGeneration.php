@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class TitleGeneration.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 

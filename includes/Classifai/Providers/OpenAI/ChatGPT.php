@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI ChatGPT integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
@@ -23,6 +25,9 @@ use function Classifai\get_modified_image_source_url;
 use function Classifai\get_largest_size_and_dimensions_image_url;
 use function Classifai\get_temperature;
 
+/**
+ * OpenAI ChatGPT provider for text generation.
+ */
 class ChatGPT extends Provider {
 
 	use OpenAI;
@@ -456,7 +461,7 @@ class ChatGPT extends Provider {
 					if ( ! $response || 'none' === $response ) {
 						$response = new WP_Error( 'no_choices', esc_html__( 'No text found.', 'classifai' ) );
 					} else {
-						// Save all the results for later
+						// Save all the results for later.
 						update_post_meta( $post_id, 'classifai_computer_vision_ocr', $response );
 					}
 				}
@@ -614,7 +619,7 @@ class ChatGPT extends Provider {
 	/**
 	 * Generate an excerpt using ChatGPT.
 	 *
-	 * @param int   $post_id The Post ID we're processing
+	 * @param int   $post_id The Post ID we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string|WP_Error
 	 */
@@ -726,7 +731,7 @@ class ChatGPT extends Provider {
 	/**
 	 * Generate titles using ChatGPT.
 	 *
-	 * @param int   $post_id The Post Id we're processing
+	 * @param int   $post_id The Post Id we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
@@ -838,7 +843,7 @@ class ChatGPT extends Provider {
 	/**
 	 * Resizes content.
 	 *
-	 * @param int   $post_id The Post Id we're processing
+	 * @param int   $post_id The Post Id we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
@@ -944,7 +949,7 @@ class ChatGPT extends Provider {
 	/**
 	 * Generate key takeaways from content.
 	 *
-	 * @param int   $post_id The Post ID we're processing
+	 * @param int   $post_id The Post ID we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string|WP_Error
 	 */
@@ -1115,7 +1120,7 @@ class ChatGPT extends Provider {
 	/**
 	 * Generate content.
 	 *
-	 * @param int   $post_id The Post ID we're processing
+	 * @param int   $post_id The Post ID we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string|WP_Error
 	 */
@@ -1278,7 +1283,7 @@ class ChatGPT extends Provider {
 
 		if ( empty( $post_content ) ) {
 			$post         = get_post( $post_id );
-			$post_content = apply_filters( 'the_content', $post->post_content );
+			$post_content = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 		}
 
 		$post_content = preg_replace( '#\[.+\](.+)\[/.+\]#', '$1', $post_content );

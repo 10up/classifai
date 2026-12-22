@@ -1,4 +1,10 @@
 <?php
+/**
+ * Handle bulk actions.
+ *
+ * @package Classifai
+ */
+
 namespace Classifai\Admin;
 
 use Classifai\Features\AudioTranscriptsGeneration;

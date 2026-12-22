@@ -1,6 +1,8 @@
 <?php
 /**
  * IBM Watson NLU
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Watson;
@@ -18,6 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * IBM Watson Natural Language Understanding provider for classification.
+ */
 class NLU extends Provider {
 
 	const ID = 'ibm_watson_nlu';
@@ -371,7 +376,7 @@ class NLU extends Provider {
 	/**
 	 * Authenticate our credentials.
 	 *
-	 * @param array $settings The list of settings to be saved
+	 * @param array $settings The list of settings to be saved.
 	 * @return bool|WP_Error
 	 */
 	protected function authenticate_credentials( array $settings = array() ) {
@@ -468,7 +473,7 @@ class NLU extends Provider {
 	 *
 	 * Existing terms relationships are removed during classification.
 	 *
-	 * @param int $post_id the post to classify & link
+	 * @param int $post_id the post to classify & link.
 	 * @return array|WP_Error
 	 */
 	public function classify( int $post_id ) {

@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class ImageGeneration.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 

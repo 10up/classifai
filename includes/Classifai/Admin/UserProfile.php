@@ -1,4 +1,9 @@
 <?php
+/**
+ * The UserProfile class provides opt-out settings for ClassifAI feature on user profile page.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Admin;
 

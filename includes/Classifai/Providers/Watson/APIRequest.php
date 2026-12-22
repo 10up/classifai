@@ -1,4 +1,9 @@
 <?php
+/**
+ * APIRequest class is the low level class to make IBM Watson API.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Providers\Watson;
 
@@ -41,8 +46,8 @@ class APIRequest {
 	 * Adds authorization headers to the request options and makes an
 	 * HTTP request. The result is parsed and returned if valid JSON.
 	 *
-	 * @param string $url The Watson API url
-	 * @param array  $options Additional query params
+	 * @param string $url The Watson API url.
+	 * @param array  $options Additional query params.
 	 * @return array|\WP_Error
 	 */
 	public function request( string $url, array $options = array() ) {
@@ -66,8 +71,8 @@ class APIRequest {
 	 * Makes an authorized GET request and returns the parsed JSON
 	 * response if valid.
 	 *
-	 * @param string $url The Watson API url
-	 * @param array  $options Additional query params
+	 * @param string $url The Watson API url.
+	 * @param array  $options Additional query params.
 	 * @return array|\WP_Error
 	 */
 	public function get( string $url, array $options = array() ) {
@@ -79,8 +84,8 @@ class APIRequest {
 	 * Makes an authorized POST request and returns the parsed JSON
 	 * response if valid.
 	 *
-	 * @param string $url The Watson API url
-	 * @param array  $options Additional query params
+	 * @param string $url The Watson API url.
+	 * @param array  $options Additional query params.
 	 * @return array|\WP_Error
 	 */
 	public function post( string $url, array $options = array() ) {

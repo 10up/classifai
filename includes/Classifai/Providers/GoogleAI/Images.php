@@ -1,6 +1,8 @@
 <?php
 /**
  * Google AI Image integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\GoogleAI;
@@ -13,6 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Google AI provider for image generation.
+ */
 class Images extends Provider {
 
 	use \Classifai\Providers\GoogleAI\GoogleAI;

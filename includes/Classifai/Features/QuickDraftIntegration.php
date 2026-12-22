@@ -3,6 +3,8 @@
  * Quick Draft Integration Feature.
  *
  * Integrates ClassifAI Content Generation with WordPress Quick Draft widget.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Features;

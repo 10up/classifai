@@ -1,6 +1,8 @@
 <?php
 /**
  * Ollama Multimodal integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Localhost;

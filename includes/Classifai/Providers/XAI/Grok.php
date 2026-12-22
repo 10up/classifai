@@ -1,6 +1,8 @@
 <?php
 /**
- * xAI Grok integration
+ * The xAI Grok integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\XAI;
@@ -20,6 +22,9 @@ use function Classifai\get_modified_image_source_url;
 use function Classifai\get_largest_size_and_dimensions_image_url;
 use function Classifai\get_temperature;
 
+/**
+ * The xAI Grok provider for text generation.
+ */
 class Grok extends Provider {
 	/**
 	 * Provider ID
@@ -29,28 +34,28 @@ class Grok extends Provider {
 	const ID = 'xai_grok';
 
 	/**
-	 * xAI Grok URL
+	 * The xAI Grok URL
 	 *
 	 * @var string
 	 */
 	protected $completions_url = 'https://api.x.ai/v1/chat/completions';
 
 	/**
-	 * xAI Models URL
+	 * The xAI Models URL
 	 *
 	 * @var string
 	 */
 	protected $models_url = 'https://api.x.ai/v1/language-models';
 
 	/**
-	 * xAI Grok default model
+	 * The xAI Grok default model
 	 *
 	 * @var string
 	 */
 	protected $default_model = 'grok-4.3';
 
 	/**
-	 * xAI Grok default vision model
+	 * The xAI Grok default vision model
 	 *
 	 * @var string
 	 */
@@ -64,7 +69,7 @@ class Grok extends Provider {
 	protected $max_tokens = 1000000;
 
 	/**
-	 * xAI Grok constructor.
+	 * The xAI Grok constructor.
 	 *
 	 * @param \Classifai\Features\Feature $feature_instance The feature instance.
 	 */
@@ -439,7 +444,7 @@ class Grok extends Provider {
 	/**
 	 * Generate an excerpt using Grok.
 	 *
-	 * @param int   $post_id The Post ID we're processing
+	 * @param int   $post_id The Post ID we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string|WP_Error
 	 */
@@ -551,7 +556,7 @@ class Grok extends Provider {
 	/**
 	 * Generate titles using xAI Grok.
 	 *
-	 * @param int   $post_id The Post Id we're processing
+	 * @param int   $post_id The Post Id we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
@@ -663,7 +668,7 @@ class Grok extends Provider {
 	/**
 	 * Resizes content.
 	 *
-	 * @param int   $post_id The Post Id we're processing
+	 * @param int   $post_id The Post Id we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
@@ -797,7 +802,7 @@ class Grok extends Provider {
 
 		if ( empty( $post_content ) ) {
 			$post         = get_post( $post_id );
-			$post_content = apply_filters( 'the_content', $post->post_content );
+			$post_content = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 		}
 
 		$post_content = preg_replace( '#\[.+\](.+)\[/.+\]#', '$1', $post_content );

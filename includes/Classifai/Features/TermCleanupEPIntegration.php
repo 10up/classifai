@@ -1,6 +1,8 @@
 <?php
 /**
  * Integration with ElasticPress for the Term Cleanup Feature.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Features;

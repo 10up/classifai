@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class ImageTagsGenerator.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -315,7 +320,7 @@ class ImageTagsGenerator extends Feature {
 	/**
 	 * Adds the rescan buttons to the media modal.
 	 *
-	 * @param array         $form_fields Array of fields
+	 * @param array         $form_fields Array of fields.
 	 * @param \WP_Post|null $post        Post object for the attachment being viewed.
 	 * @return array
 	 */

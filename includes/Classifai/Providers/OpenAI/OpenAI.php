@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI shared functionality
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;

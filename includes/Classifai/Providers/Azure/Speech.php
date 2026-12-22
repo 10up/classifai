@@ -1,6 +1,8 @@
 <?php
 /**
  * Provides Text to Speech synthesis feature using Microsoft Azure Text to Speech.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Azure;
@@ -13,6 +15,9 @@ use WP_Error;
 use function Classifai\safe_wp_remote_post;
 use function Classifai\safe_wp_remote_get;
 
+/**
+ * Azure AI Speech provider for text to speech.
+ */
 class Speech extends Provider {
 
 	const ID = 'ms_azure_text_to_speech';

@@ -1,4 +1,9 @@
 <?php
+/**
+ * The Classifier object uses the IBM Watson NLU API to classify plain.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Providers\Watson;
 
@@ -44,11 +49,11 @@ class Classifier {
 	/**
 	 * Classifies the text specified using IBM Watson NLU API.
 	 *
-	 * https://cloud.ibm.com/apidocs/natural-language-understanding#analyze
+	 * See https://cloud.ibm.com/apidocs/natural-language-understanding#analyze
 	 *
-	 * @param string $text The plain text to classify
-	 * @param array  $options NLU classification options
-	 * @param array  $request_options Extra options to pass to the underlying HTTP request
+	 * @param string $text The plain text to classify.
+	 * @param array  $options NLU classification options.
+	 * @param array  $request_options Extra options to pass to the underlying HTTP request.
 	 * @return array|\WP_Error
 	 */
 	public function classify( string $text, array $options = array(), array $request_options = array() ) {
@@ -97,8 +102,8 @@ class Classifier {
 	/**
 	 * Prepares the NLU Request body JSON from the arguments specified.
 	 *
-	 * @param string $text The plain text to classify
-	 * @param array  $options The NLU classification options
+	 * @param string $text The plain text to classify.
+	 * @param array  $options The NLU classification options.
 	 * @return string|bool
 	 */
 	public function get_body( string $text, array $options = array() ) {

@@ -7,6 +7,8 @@
  * multiple Providers; ungrouped profiles are 1:1 with a Provider.
  *
  * @since 3.8.0
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers;

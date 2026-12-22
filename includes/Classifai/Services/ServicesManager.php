@@ -1,6 +1,8 @@
 <?php
 /**
  * This class manages the known services that ClassifAI provides
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Services;
@@ -12,6 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Registers the Services and their settings.
+ */
 class ServicesManager {
 
 	/**
@@ -65,7 +70,7 @@ class ServicesManager {
 			$this->do_settings();
 		}
 
-		// Register the functionality
+		// Register the functionality.
 		$this->register_services();
 
 		add_filter( 'classifai_debug_information', array( $this, 'add_debug_information' ), 1 );
@@ -167,7 +172,7 @@ class ServicesManager {
 	public function get_settings( $index = false ) {
 		$settings = get_option( 'classifai_settings', array() );
 
-		// Special handling polyfill for pre-1.3 settings which were nested
+		// Special handling polyfill for pre-1.3 settings which were nested.
 		if ( ! isset( $settings['email'] ) && isset( $settings['registration']['email'] ) ) {
 			$settings['email'] = $settings['registration']['email'];
 		}

@@ -1,4 +1,9 @@
 <?php
+/**
+ * TaxonomyFactory builds the Taxonomy taxonomy class instances. Instances.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Taxonomy;
 
@@ -82,7 +87,7 @@ class TaxonomyFactory {
 	 *
 	 * An exception is thrown if an invalid taxonomy name was specified.
 	 *
-	 * @param string $taxonomy The taxonomy name
+	 * @param string $taxonomy The taxonomy name.
 	 * @return \Classifai\Taxonomy\AbstractTaxonomy A base taxonomy subclass instance.
 	 * @throws \Exception An exception.
 	 */
@@ -106,7 +111,7 @@ class TaxonomyFactory {
 	/**
 	 * Checks if the taxonomy specified was previously built.
 	 *
-	 * @param string $taxonomy The taxonomy name
+	 * @param string $taxonomy The taxonomy name.
 	 * @return bool True if the taxonomy exists else false
 	 */
 	public function exists( string $taxonomy ): bool {

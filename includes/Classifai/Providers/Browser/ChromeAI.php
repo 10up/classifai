@@ -1,6 +1,8 @@
 <?php
 /**
  * Chrome AI integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Browser;
@@ -15,6 +17,9 @@ use WP_Error;
 
 use function Classifai\get_default_prompt;
 
+/**
+ * Provider for Chrome's built-in AI.
+ */
 class ChromeAI extends Provider {
 
 	/**
@@ -105,7 +110,7 @@ class ChromeAI extends Provider {
 	/**
 	 * Generate an excerpt.
 	 *
-	 * @param int   $post_id The Post ID we're processing
+	 * @param int   $post_id The Post ID we're processing.
 	 * @param array $args    Arguments passed in.
 	 * @return array|WP_Error
 	 */
@@ -194,7 +199,7 @@ class ChromeAI extends Provider {
 	/**
 	 * Generate a title using Chrome AI.
 	 *
-	 * @param int   $post_id The Post Id we're processing
+	 * @param int   $post_id The Post Id we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return array|WP_Error
 	 */
@@ -274,7 +279,7 @@ class ChromeAI extends Provider {
 	/**
 	 * Resizes content.
 	 *
-	 * @param int   $post_id The Post ID we're processing
+	 * @param int   $post_id The Post ID we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return array|WP_Error
 	 */
@@ -360,7 +365,7 @@ class ChromeAI extends Provider {
 
 		if ( empty( $post_content ) ) {
 			$post         = get_post( $post_id );
-			$post_content = apply_filters( 'the_content', $post->post_content );
+			$post_content = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 		}
 
 		$post_content = preg_replace( '#\[.+\](.+)\[/.+\]#', '$1', $post_content );

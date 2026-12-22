@@ -1,4 +1,9 @@
 <?php
+/**
+ * The APIRequest class is a low level class to make OpenAI API.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Providers\OpenAI;
 
@@ -68,8 +73,8 @@ class APIRequest {
 	/**
 	 * Makes an authorized GET request.
 	 *
-	 * @param string $url The OpenAI API url
-	 * @param array  $options Additional query params
+	 * @param string $url The OpenAI API url.
+	 * @param array  $options Additional query params.
 	 * @return array|WP_Error
 	 */
 	public function get( string $url, array $options = array() ) {

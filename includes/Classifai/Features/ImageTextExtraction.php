@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class ImageTextExtraction.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -416,7 +421,7 @@ class ImageTextExtraction extends Feature {
 	/**
 	 * Adds the rescan buttons to the media modal.
 	 *
-	 * @param array         $form_fields Array of fields
+	 * @param array         $form_fields Array of fields.
 	 * @param \WP_Post|null $post        Post object for the attachment being viewed.
 	 * @return array
 	 */

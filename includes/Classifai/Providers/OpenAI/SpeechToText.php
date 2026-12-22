@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI Speech to Text integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
@@ -13,6 +15,9 @@ use function Classifai\is_attachment;
 use function Classifai\is_remote_url;
 use function Classifai\is_local_path;
 
+/**
+ * OpenAI provider for speech to text.
+ */
 class SpeechToText extends Provider {
 
 	use \Classifai\Providers\OpenAI\OpenAI;

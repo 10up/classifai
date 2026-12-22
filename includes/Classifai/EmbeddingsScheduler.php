@@ -1,4 +1,9 @@
 <?php
+/**
+ * Schedules the generation of term embeddings.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai;
 
@@ -10,6 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Schedules the generation of term embeddings.
+ */
 class EmbeddingsScheduler {
 
 	/**

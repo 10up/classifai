@@ -94,7 +94,7 @@ class Update {
 	 * @return object            The modified transient object.
 	 */
 	public function maybe_update( $transient ) {
-		// Check for an updated version
+		// Check for an updated version.
 		$update = $this->updater->getUpdate();
 
 		if ( $update ) {

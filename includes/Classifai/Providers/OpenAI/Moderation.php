@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI Moderation integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
@@ -9,6 +11,9 @@ use Classifai\Providers\Provider;
 use Classifai\Features\Moderation as ModerationFeature;
 use WP_Error;
 
+/**
+ * OpenAI provider for content moderation.
+ */
 class Moderation extends Provider {
 
 	use OpenAI;

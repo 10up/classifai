@@ -7,6 +7,8 @@
  * api_key, endpoint_url, etc.
  *
  * @since 3.8.0
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers;

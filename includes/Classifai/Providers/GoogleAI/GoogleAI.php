@@ -1,6 +1,8 @@
 <?php
 /**
  * Google AI shared functionality
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\GoogleAI;

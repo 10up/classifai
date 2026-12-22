@@ -1,4 +1,9 @@
 <?php
+/**
+ * Helper functions.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai;
 
@@ -100,7 +105,7 @@ function get_post_types_for_language_settings(): array {
 	$post_types = get_post_types( array( 'public' => true ), 'objects' );
 	$post_types = array_filter( $post_types, 'is_post_type_viewable' );
 
-	// Remove the attachment post type
+	// Remove the attachment post type.
 	unset( $post_types['attachment'] );
 
 	/**
@@ -227,7 +232,7 @@ function get_largest_acceptable_image_url( string $full_image, string $full_url,
  * @return string|null The image URL, or null if no acceptable image found.
  */
 function get_largest_size_and_dimensions_image_url( string $full_image, string $full_url, array $metadata, array $width = array( 0, 4200 ), array $height = array( 0, 4200 ), int $max_size = MB_IN_BYTES ) {
-	// Check if the full size image meets our filesize and dimension requirements
+	// Check if the full size image meets our filesize and dimension requirements.
 	$file_size = @filesize( $full_image ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, Generic.PHP.NoSilencedErrors.Forbidden
 	if (
 		( $file_size && $max_size >= $file_size )
@@ -237,7 +242,7 @@ function get_largest_size_and_dimensions_image_url( string $full_image, string $
 		return $full_url;
 	}
 
-	// If the full size doesn't match, run the same checks on our resized images
+	// If the full size doesn't match, run the same checks on our resized images.
 	if ( isset( $metadata['sizes'] ) && is_array( $metadata['sizes'] ) ) {
 		usort( $metadata['sizes'], __NAMESPACE__ . '\sort_images_by_size_cb' );
 
@@ -347,7 +352,7 @@ function get_services_menu(): array {
  *
  * @param string  $key               $_GET or $_POST array key.
  * @param boolean $is_get            If the request is $_GET. Defaults to false.
- * @param string  $sanitize_callback Sanitize callback. Defaults to `sanitize_text_field`
+ * @param string  $sanitize_callback Sanitize callback. Defaults to `sanitize_text_field`.
  * @return string|boolean Sanitized string or `false` as fallback.
  */
 function clean_input( string $key = '', bool $is_get = false, string $sanitize_callback = 'sanitize_text_field' ) {
@@ -654,12 +659,12 @@ function get_classification_mode(): string {
 	if ( $feature->is_feature_enabled() ) {
 		if ( empty( $value ) ) {
 			// existing users
-			// default: automatic_classification
+			// Default: automatic_classification.
 			return 'automatic_classification';
 		}
 	} else {
 		// new users
-		// default: manual_review
+		// Default: manual_review.
 		return 'manual_review';
 	}
 

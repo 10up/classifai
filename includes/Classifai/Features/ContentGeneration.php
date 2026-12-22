@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class ContentGeneration.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 

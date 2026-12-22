@@ -1,6 +1,8 @@
 <?php
 /**
  * Google AI Gemini API integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\GoogleAI;
@@ -14,6 +16,9 @@ use WP_Error;
 
 use function Classifai\get_default_prompt;
 
+/**
+ * Google Gemini provider for text generation.
+ */
 class GeminiAPI extends Provider {
 
 	use \Classifai\Providers\GoogleAI\GoogleAI;
@@ -183,7 +188,7 @@ class GeminiAPI extends Provider {
 	/**
 	 * Generate an excerpt using Google AI (Gemini API).
 	 *
-	 * @param int   $post_id The Post ID we're processing
+	 * @param int   $post_id The Post ID we're processing.
 	 * @param array $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
@@ -307,7 +312,7 @@ class GeminiAPI extends Provider {
 	/**
 	 * Generate titles using Google AI (Gemini API).
 	 *
-	 * @param int   $post_id The Post Id we're processing
+	 * @param int   $post_id The Post Id we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
@@ -430,7 +435,7 @@ class GeminiAPI extends Provider {
 	/**
 	 * Resizes content.
 	 *
-	 * @param int   $post_id The Post Id we're processing
+	 * @param int   $post_id The Post Id we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
@@ -551,7 +556,7 @@ class GeminiAPI extends Provider {
 
 		if ( empty( $post_content ) ) {
 			$post         = get_post( $post_id );
-			$post_content = apply_filters( 'the_content', $post->post_content );
+			$post_content = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 		}
 
 		$post_content = preg_replace( '#\[.+\](.+)\[/.+\]#', '$1', $post_content );

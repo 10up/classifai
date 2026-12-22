@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class AudioTranscriptsGeneration.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 

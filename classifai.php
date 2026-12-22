@@ -13,6 +13,8 @@
  * License URI:       https://spdx.org/licenses/GPL-2.0-or-later.html
  * Text Domain:       classifai
  * Domain Path:       /languages
+ *
+ * @package Classifai
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -74,7 +76,7 @@ if ( ! classifai_site_meets_php_requirements() ) {
  */
 function classifai_define( $name, $value ) {
 	if ( ! defined( $name ) ) {
-		define( $name, $value );
+		define( $name, $value ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.VariableConstantNameFound -- Every caller in config.php passes a constant name of the plugin's own.
 	}
 }
 
@@ -89,7 +91,7 @@ function classifai_autoload() {
 	// Track if the autoloader was loaded.
 	$loaded = false;
 
-	// Load the prefixed vendor autoloader (contains AWS SDK and all other dependencies)
+	// Load the prefixed vendor autoloader (contains AWS SDK and all other dependencies).
 	if ( file_exists( CLASSIFAI_PLUGIN_DIR . '/vendor-prefixed/autoload.php' ) ) {
 		require_once CLASSIFAI_PLUGIN_DIR . '/vendor-prefixed/autoload.php';
 
@@ -97,7 +99,7 @@ function classifai_autoload() {
 		$loaded = true;
 	}
 
-	// Load the main vendor autoloader (contains plugin classes and other dependencies)
+	// Load the main vendor autoloader (contains plugin classes and other dependencies).
 	if ( $loaded && file_exists( CLASSIFAI_PLUGIN_DIR . '/vendor/autoload.php' ) ) {
 		require_once CLASSIFAI_PLUGIN_DIR . '/vendor/autoload.php';
 	} else {
@@ -118,7 +120,7 @@ function classifai_autoload() {
  *
  * @return string
  */
-function get_error_install_message() {
+function get_error_install_message() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function name.
 	return esc_html__( 'Error: Please run $ composer install in the ClassifAI plugin directory.', 'classifai' );
 }
 

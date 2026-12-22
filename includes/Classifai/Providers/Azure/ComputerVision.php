@@ -1,6 +1,8 @@
 <?php
 /**
  * Azure AI Vision
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Azure;
@@ -23,6 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Azure AI Vision provider for image processing.
+ */
 class ComputerVision extends Provider {
 
 	const ID = 'ms_computer_vision';
@@ -441,7 +446,7 @@ class ComputerVision extends Provider {
 				 */
 				$rtn = apply_filters( 'classifai_ocr_text', implode( ' ', $text ), $details );
 
-				// Save all the results for later
+				// Save all the results for later.
 				update_post_meta( $attachment_id, 'classifai_computer_vision_ocr', $details );
 			}
 		}
@@ -624,7 +629,7 @@ class ComputerVision extends Provider {
 	 * Scan the image and return the results.
 	 *
 	 * @param string                      $image_url Path to the uploaded image.
-	 * @param \Classifai\Features\Feature $feature   Feature instance
+	 * @param \Classifai\Features\Feature $feature   Feature instance.
 	 * @return bool|object|WP_Error
 	 */
 	protected function scan_image( string $image_url, ?\Classifai\Features\Feature $feature = null ) {
@@ -696,7 +701,7 @@ class ComputerVision extends Provider {
 	/**
 	 * Build and return the API endpoint based on settings.
 	 *
-	 * @param \Classifai\Features\Feature $feature Feature instance
+	 * @param \Classifai\Features\Feature $feature Feature instance.
 	 * @return string
 	 */
 	protected function prep_api_url( ?\Classifai\Features\Feature $feature = null ): string {

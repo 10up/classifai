@@ -1,10 +1,15 @@
 <?php
 /**
  * Service definition for Usage Tracking
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Services;
 
+/**
+ * Usage Tracking Service.
+ */
 class UsageTracking extends Service {
 
 	/**

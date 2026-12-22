@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class ExcerptGeneration.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -430,7 +435,7 @@ class ExcerptGeneration extends Feature {
 			'post_types'              => array(
 				'post' => 'post',
 			),
-			'length'                  => absint( apply_filters( 'excerpt_length', 55 ) ),
+			'length'                  => absint( apply_filters( 'excerpt_length', 55 ) ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 			'provider'                => ChatGPT::ID,
 		);
 	}

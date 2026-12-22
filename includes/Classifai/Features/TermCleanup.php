@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class TermCleanup.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -111,10 +116,10 @@ class TermCleanup extends Feature {
 		add_action( 'admin_post_classifai_merge_term', array( $this, 'merge_term' ) );
 		add_action( 'admin_post_classifai_skip_similar_term', array( $this, 'skip_similar_term' ) );
 
-		// Ajax action handler
+		// Ajax action handler.
 		add_action( 'wp_ajax_classifai_get_term_cleanup_status', array( $this, 'get_term_cleanup_status' ) );
 
-		// Admin notices
+		// Admin notices.
 		add_action( 'admin_notices', array( $this, 'render_notices' ) );
 	}
 
@@ -425,7 +430,7 @@ class TermCleanup extends Feature {
 	 * Cancel the term cleanup process.
 	 */
 	public function cancel_term_cleanup_process() {
-		// Check the nonce for security
+		// Check the nonce for security.
 		if (
 			empty( $_GET['_wpnonce'] ) ||
 			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_cancel_term_cleanup' ) ||
@@ -605,7 +610,7 @@ class TermCleanup extends Feature {
 		$limit    = apply_filters( 'classifai_term_cleanup_compare_limit', 2000, $taxonomy );
 		$meta_key = sanitize_text_field( $this->get_embeddings_meta_key() );
 
-		// SQL query to retrieve term meta using joins
+		// SQL query to retrieve term meta using joins.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Running a custom query to get 1k terms embeddings at a time.
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
@@ -942,7 +947,7 @@ class TermCleanup extends Feature {
 	 * Ajax handler for refresh compare status.
 	 */
 	public function get_term_cleanup_status() {
-		// Check the nonce for security
+		// Check the nonce for security.
 		check_ajax_referer( 'classifai-term-cleanup-status', 'nonce' );
 
 		// The status is only shown on the Term Cleanup screen, which requires manage_options.
@@ -975,7 +980,7 @@ class TermCleanup extends Feature {
 	 * Merge term.
 	 */
 	public function merge_term() {
-		// Check the nonce for security
+		// Check the nonce for security.
 		if (
 			empty( $_GET['_wpnonce'] ) ||
 			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_merge_term' ) ||
@@ -1075,7 +1080,7 @@ class TermCleanup extends Feature {
 	 * Skip similar term.
 	 */
 	public function skip_similar_term() {
-		// Check the nonce for security
+		// Check the nonce for security.
 		if (
 			empty( $_GET['_wpnonce'] ) ||
 			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_skip_similar_term' ) ||

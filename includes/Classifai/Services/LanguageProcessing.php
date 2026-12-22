@@ -1,10 +1,15 @@
 <?php
 /**
  * Service definition for Language Processing
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Services;
 
+/**
+ * Language Processing Service.
+ */
 class LanguageProcessing extends Service {
 
 	/**

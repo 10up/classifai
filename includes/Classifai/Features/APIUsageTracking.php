@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class APIUsageTracking.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 

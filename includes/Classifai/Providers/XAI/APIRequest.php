@@ -1,4 +1,9 @@
 <?php
+/**
+ * The APIRequest class is a low level class to make xAI API.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Providers\XAI;
 
@@ -51,7 +56,7 @@ class APIRequest {
 	public $settings;
 
 	/**
-	 * xAI APIRequest constructor.
+	 * The xAI APIRequest constructor.
 	 *
 	 * @param string        $api_key xAI API key.
 	 * @param string        $feature Feature name.
@@ -68,8 +73,8 @@ class APIRequest {
 	/**
 	 * Makes an authorized GET request.
 	 *
-	 * @param string $url The xAI API url
-	 * @param array  $options Additional query params
+	 * @param string $url The xAI API url.
+	 * @param array  $options Additional query params.
 	 * @return array|WP_Error
 	 */
 	public function get( string $url, array $options = array() ) {

@@ -5,11 +5,15 @@
  * @var array    $attributes Block attributes.
  * @var string   $content    Block content.
  * @var WP_Block $block      Block instance.
+ *
+ * @package Classifai
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Core includes this file inside a function, so these variables are local.
 
 $block_title = $attributes['title'] ?? '';
 $layout      = $attributes['render'] ?? 'list';

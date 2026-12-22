@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class ContentResizing.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 

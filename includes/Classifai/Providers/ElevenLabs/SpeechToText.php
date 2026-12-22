@@ -1,6 +1,8 @@
 <?php
 /**
  * ElevenLabs Speech to Text integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\ElevenLabs;
@@ -13,6 +15,9 @@ use function Classifai\is_attachment;
 use function Classifai\is_remote_url;
 use function Classifai\is_local_path;
 
+/**
+ * ElevenLabs provider for speech to text.
+ */
 class SpeechToText extends Provider {
 
 	use \Classifai\Providers\ElevenLabs\ElevenLabs;

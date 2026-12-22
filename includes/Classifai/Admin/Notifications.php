@@ -1,4 +1,10 @@
 <?php
+/**
+ * Admin notices shown by the plugin.
+ *
+ * @package Classifai
+ */
+
 /* phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage */
 
 namespace Classifai\Admin;
@@ -13,6 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Admin notices shown by the plugin.
+ */
 class Notifications {
 
 	/**

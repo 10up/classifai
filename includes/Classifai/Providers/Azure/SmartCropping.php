@@ -122,7 +122,7 @@ class SmartCropping {
 	 * Generate cropped image sizes.
 	 *
 	 * @param array $metadata Image attachment metadata.
-	 * @param int   $attachment_id Attachment ID
+	 * @param int   $attachment_id Attachment ID.
 	 * @return array|\WP_Error
 	 */
 	public function generate_cropped_images( array $metadata, int $attachment_id ) {

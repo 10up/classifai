@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI Embeddings integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
@@ -23,6 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * OpenAI provider for embeddings.
+ */
 class Embeddings extends Provider {
 
 	use \Classifai\Providers\OpenAI\OpenAI;
@@ -1111,7 +1116,7 @@ class Embeddings extends Provider {
 	 *
 	 * @param string $post_type Post type.
 	 * @param bool   $all       Whether to generate embeddings for all posts or just those without embeddings.
-	 * @param array  $args      Overridable query args for WP_Query()
+	 * @param array  $args      Overridable query args for WP_Query().
 	 * @param int    $user_id   The user ID to run this as.
 	 */
 	public function trigger_post_update( string $post_type = 'post', bool $all = false, array $args = array(), int $user_id = 0 ) {
@@ -1236,7 +1241,7 @@ class Embeddings extends Provider {
 	 *
 	 * @param string $taxonomy Taxonomy slug.
 	 * @param bool   $all      Whether to generate embeddings for all terms or just those without embeddings.
-	 * @param array  $args     Overridable query args for get_terms()
+	 * @param array  $args     Overridable query args for get_terms().
 	 * @param int    $user_id  The user ID to run this as.
 	 */
 	public function trigger_taxonomy_update( string $taxonomy = '', bool $all = false, array $args = array(), int $user_id = 0 ) {
@@ -1323,7 +1328,7 @@ class Embeddings extends Provider {
 	 *
 	 * @param string $taxonomy Taxonomy slug.
 	 * @param bool   $all      Whether to generate embeddings for all terms or just those without embeddings.
-	 * @param array  $args     Overridable query args for get_terms()
+	 * @param array  $args     Overridable query args for get_terms().
 	 * @param int    $user_id  The user ID to run this as.
 	 */
 	public function generate_term_embedding_job( string $taxonomy = '', bool $all = false, array $args = array(), int $user_id = 0 ) {

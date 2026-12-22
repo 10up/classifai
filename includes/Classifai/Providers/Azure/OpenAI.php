@@ -1,6 +1,8 @@
 <?php
 /**
  * Azure OpenAI integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Azure;
@@ -19,6 +21,9 @@ use function Classifai\sanitize_number_of_responses_field;
 use function Classifai\safe_wp_remote_post;
 use function Classifai\get_temperature;
 
+/**
+ * Azure OpenAI provider for text generation.
+ */
 class OpenAI extends Provider {
 
 	/**
@@ -233,7 +238,7 @@ class OpenAI extends Provider {
 	/**
 	 * Build and return the API endpoint based on settings.
 	 *
-	 * @param \Classifai\Features\Feature $feature Feature instance
+	 * @param \Classifai\Features\Feature $feature Feature instance.
 	 * @return string
 	 */
 	protected function prep_api_url( ?\Classifai\Features\Feature $feature = null ): string {
@@ -347,7 +352,7 @@ class OpenAI extends Provider {
 	/**
 	 * Generate an excerpt.
 	 *
-	 * @param int   $post_id The Post ID we're processing
+	 * @param int   $post_id The Post ID we're processing.
 	 * @param array $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
@@ -461,7 +466,7 @@ class OpenAI extends Provider {
 	/**
 	 * Generate titles using Azure OpenAI.
 	 *
-	 * @param int   $post_id The Post Id we're processing
+	 * @param int   $post_id The Post Id we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
@@ -575,7 +580,7 @@ class OpenAI extends Provider {
 	/**
 	 * Resizes content.
 	 *
-	 * @param int   $post_id The Post Id we're processing
+	 * @param int   $post_id The Post Id we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
@@ -682,7 +687,7 @@ class OpenAI extends Provider {
 	/**
 	 * Generate key takeaways from content.
 	 *
-	 * @param int   $post_id The Post ID we're processing
+	 * @param int   $post_id The Post ID we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string|WP_Error
 	 */
@@ -855,7 +860,7 @@ class OpenAI extends Provider {
 	/**
 	 * Generate content.
 	 *
-	 * @param int   $post_id The Post ID we're processing
+	 * @param int   $post_id The Post ID we're processing.
 	 * @param array $args Arguments passed in.
 	 * @return string|WP_Error
 	 */
@@ -1007,7 +1012,7 @@ class OpenAI extends Provider {
 
 		if ( empty( $post_content ) ) {
 			$post         = get_post( $post_id );
-			$post_content = apply_filters( 'the_content', $post->post_content );
+			$post_content = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 		}
 
 		$post_content = preg_replace( '#\[.+\](.+)\[/.+\]#', '$1', $post_content );

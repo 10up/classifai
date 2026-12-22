@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class Classification.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -230,7 +235,7 @@ class Classification extends Feature {
 	 * so they can show in the UI.
 	 *
 	 * @param int   $post_id The post ID.
-	 * @param array $results Term results
+	 * @param array $results Term results.
 	 * @param bool  $link Whether to link the terms or not.
 	 * @return array|WP_Error
 	 */
@@ -978,7 +983,7 @@ class Classification extends Feature {
 	/**
 	 * Render the NLU features settings.
 	 *
-	 * @param array $args Settings for the inputs
+	 * @param array $args Settings for the inputs.
 	 */
 	public function render_nlu_feature_settings( array $args ) {
 		$feature = $args['feature'];
@@ -988,7 +993,7 @@ class Classification extends Feature {
 		$features   = $this->get_settings();
 		$taxonomy   = isset( $features[ "{$feature}_taxonomy" ] ) ? $features[ "{$feature}_taxonomy" ] : $labels['taxonomy_default'];
 
-		// Enable classification type
+		// Enable classification type.
 		$feature_args = array(
 			'label_for'  => $feature,
 			'input_type' => 'checkbox',
@@ -1072,12 +1077,12 @@ class Classification extends Feature {
 		if ( isset( $old_settings['authenticated'] ) && $old_settings['authenticated'] ) {
 			$new_settings['provider'] = 'ibm_watson_nlu';
 
-			// Status
+			// Status.
 			if ( isset( $old_settings['enable_content_classification'] ) ) {
 				$new_settings['status'] = $old_settings['enable_content_classification'];
 			}
 
-			// Post types
+			// Post types.
 			if ( isset( $old_settings['post_types'] ) ) {
 				if ( is_array( $old_settings['post_types'] ) ) {
 					foreach ( $old_settings['post_types'] as $post_type => $value ) {
@@ -1095,7 +1100,7 @@ class Classification extends Feature {
 				unset( $new_settings['post_types']['attachment'] );
 			}
 
-			// Post statuses
+			// Post statuses.
 			if ( isset( $old_settings['post_statuses'] ) ) {
 				if ( is_array( $old_settings['post_statuses'] ) ) {
 					foreach ( $old_settings['post_statuses'] as $post_status => $value ) {
@@ -1111,12 +1116,12 @@ class Classification extends Feature {
 				}
 			}
 
-			// Roles
+			// Roles.
 			if ( isset( $old_settings['content_classification_roles'] ) ) {
 				$new_settings['roles'] = $old_settings['content_classification_roles'];
 			}
 
-			// Users
+			// Users.
 			if ( isset( $old_settings['content_classification_users'] ) ) {
 				$new_settings['users'] = $old_settings['content_classification_users'];
 			}

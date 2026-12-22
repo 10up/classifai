@@ -1,6 +1,8 @@
 <?php
 /**
  * Service definition for Image Processing
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Services;
@@ -17,6 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Image Processing Service.
+ */
 class ImageProcessing extends Service {
 
 	/**

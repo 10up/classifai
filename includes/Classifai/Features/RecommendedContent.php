@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class RecommendedContent.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 

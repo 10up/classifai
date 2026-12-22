@@ -17,6 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Amazon Polly provider for text to speech.
+ */
 class AmazonPolly extends Provider {
 
 	const ID = 'aws_polly';

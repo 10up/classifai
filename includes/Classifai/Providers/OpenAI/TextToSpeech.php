@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI Text to Speech integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
@@ -9,6 +11,9 @@ use Classifai\Providers\Provider;
 use Classifai\Features\TextToSpeech as FeatureTextToSpeech;
 use WP_Error;
 
+/**
+ * OpenAI provider for text to speech.
+ */
 class TextToSpeech extends Provider {
 	use OpenAI;
 

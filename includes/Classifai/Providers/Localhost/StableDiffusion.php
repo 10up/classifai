@@ -1,6 +1,8 @@
 <?php
 /**
  * Stable Diffusion integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Localhost;

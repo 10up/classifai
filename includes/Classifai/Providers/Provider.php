@@ -1,12 +1,17 @@
 <?php
 /**
  *  Abstract class that defines the providers for a service.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers;
 
 use Classifai\Providers\CredentialResolver;
 
+/**
+ * Base class for all Providers.
+ */
 abstract class Provider {
 
 	/**

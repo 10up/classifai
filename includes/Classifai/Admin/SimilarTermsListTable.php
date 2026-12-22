@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class for displaying the list of similar terms for a given taxonomy.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Admin;
 
@@ -279,7 +284,7 @@ class SimilarTermsListTable extends WP_List_Table {
 	/**
 	 * Generates content for a single row of the table.
 	 *
-	 * @param object|array $item The current item
+	 * @param object|array $item The current item.
 	 */
 	public function single_row( $item ) {
 		$term  = $item['term'];

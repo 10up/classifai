@@ -1,4 +1,9 @@
 <?php
+/**
+ * PostClassifier classifies and links WP posts to Taxonomy Terms based.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Providers\Watson;
 
@@ -45,8 +50,8 @@ class PostClassifier {
 	 * The features option can be used to override the configured
 	 * settings.
 	 *
-	 * @param int   $post_id The post to classify
-	 * @param array $opts The classification options
+	 * @param int   $post_id The post to classify.
+	 * @param array $opts The classification options.
 	 * @return array|\WP_Error
 	 */
 	public function classify( int $post_id, array $opts = array() ) {
@@ -70,8 +75,8 @@ class PostClassifier {
 	 * Classifies the specified post using Watson NLU and also links to
 	 * Taxonomy terms if output was valid.
 	 *
-	 * @param int   $post_id    The post to classify
-	 * @param array $opts       The classification options
+	 * @param int   $post_id    The post to classify.
+	 * @param array $opts       The classification options.
 	 * @param bool  $link_terms Whether to link the terms or not.
 	 * @return array|bool|\WP_Error
 	 */

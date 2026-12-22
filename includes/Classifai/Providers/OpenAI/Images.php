@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI Image integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
@@ -14,6 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * OpenAI provider for image generation.
+ */
 class Images extends Provider {
 
 	use \Classifai\Providers\OpenAI\OpenAI;

@@ -1,10 +1,15 @@
 <?php
 /**
  * Service definition for Recommended Content
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Services;
 
+/**
+ * Content Recommendation Service.
+ */
 class ContentRecommendation extends Service {
 
 	/**

@@ -1,10 +1,15 @@
 <?php
 /**
  * OpenAI Embedding calculations
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
 
+/**
+ * Calculations for comparing embeddings.
+ */
 class EmbeddingCalculations {
 
 	/**

@@ -1,6 +1,8 @@
 <?php
 /**
  * Integration with ElasticPress for the Smart 404 Feature.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Features;

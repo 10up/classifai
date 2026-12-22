@@ -1,4 +1,9 @@
 <?php
+/**
+ * Schedules the Term Cleanup background jobs.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai;
 
@@ -9,6 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Schedules the Term Cleanup background jobs.
+ */
 class TermCleanupScheduler {
 
 	/**

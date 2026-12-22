@@ -1,6 +1,8 @@
 <?php
 /**
  * ElevenLabs shared functionality
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\ElevenLabs;

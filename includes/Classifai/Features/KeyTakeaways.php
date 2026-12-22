@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class KeyTakeaways.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 

@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class Moderation.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -120,7 +125,7 @@ class Moderation extends Feature {
 			return false;
 		}
 
-		// Handle checks for the post item_type (which isn't actually implemented yet)
+		// Handle checks for the post item_type (which isn't actually implemented yet).
 		if ( 'post' === $item_type ) {
 			if ( ! in_array( 'post', $this->get_moderation_content_settings(), true ) ) {
 				return new WP_Error( 'not_enabled', esc_html__( 'Post moderation not currently enabled.', 'classifai' ) );
@@ -180,7 +185,7 @@ class Moderation extends Feature {
 	 * Save comment moderation data.
 	 *
 	 * @param array $result Moderation result.
-	 * @param int   $comment_id Comment ID
+	 * @param int   $comment_id Comment ID.
 	 */
 	public function save_comment( array $result, int $comment_id ) {
 		$flagged = $result['flagged'];
@@ -247,8 +252,8 @@ class Moderation extends Feature {
 	/**
 	 * Add action to comment row.
 	 *
-	 * @param array       $actions Comment row action
-	 * @param \WP_Comment $comment Comment object
+	 * @param array       $actions Comment row action.
+	 * @param \WP_Comment $comment Comment object.
 	 * @return array
 	 */
 	public function comment_row_actions( array $actions, \WP_Comment $comment ): array {
@@ -274,7 +279,7 @@ class Moderation extends Feature {
 	/**
 	 * Prints custom column header
 	 *
-	 * @param array $columns Columns
+	 * @param array $columns Columns.
 	 * @return array
 	 */
 	public function add_comment_list_columns( array $columns ): array {
@@ -287,8 +292,8 @@ class Moderation extends Feature {
 	/**
 	 * Prints custom column content.
 	 *
-	 * @param string $column_name Column name
-	 * @param int    $comment_id  Column ID
+	 * @param string $column_name Column name.
+	 * @param int    $comment_id  Column ID.
 	 */
 	public function add_comment_list_column_content( string $column_name, int $comment_id ) {
 		if ( 'moderation_flagged' === $column_name ) {

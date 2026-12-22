@@ -1,10 +1,19 @@
 <?php
+/**
+ * The main plugin class. Sets up the Services, admin screens and other components.
+ *
+ * @package Classifai
+ */
+
 namespace Classifai;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * The main plugin class. Sets up the Services, admin screens and other components.
+ */
 class Plugin {
 
 	/**
@@ -58,7 +67,7 @@ class Plugin {
 		 * @since 1.2.0
 		 * @hook before_classifai_init
 		 */
-		do_action( 'before_classifai_init' );
+		do_action( 'before_classifai_init' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name.
 
 		// Initialize the services; each service handles their features.
 		$this->init_services();
@@ -79,7 +88,7 @@ class Plugin {
 		 * @since 1.2.0
 		 * @hook after_classifai_init
 		 */
-		do_action( 'after_classifai_init' );
+		do_action( 'after_classifai_init' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name.
 	}
 
 	/**

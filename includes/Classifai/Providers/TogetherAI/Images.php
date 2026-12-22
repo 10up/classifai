@@ -1,6 +1,8 @@
 <?php
 /**
  * Together AI Image integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\TogetherAI;
@@ -14,6 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Together AI provider for image generation.
+ */
 class Images extends Provider {
 
 	use \Classifai\Providers\TogetherAI\TogetherAI;
