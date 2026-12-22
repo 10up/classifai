@@ -154,9 +154,10 @@ npm run build
 npm run wp-env:test start
 ```
 
-Run the PHPUnit integration tests:
+Run the PHPUnit integration tests (single site and multisite):
 ```bash
 npm run test:php
+npm run test:php:multisite
 ```
 
 Run the Playwright end-to-end tests:
