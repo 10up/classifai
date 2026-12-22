@@ -24,8 +24,7 @@
     "makepot": "wpi18n makepot && echo '.pot file updated'",
     "prebuild:docs": "cp ./CHANGELOG.md ./wp-hooks-docs/docs/01.get-started/05.CHANGELOG.md",
     "build:docs": "rm -rf docs && wp-hooks-documentor generate",
-    "archive": "composer archive --file=$npm_package_name --format=zip",
-    "postarchive": "rm -rf ./release && unzip $npm_package_name.zip -d ./release"
+    "archive": "rm -rf release classifai.zip && mkdir -p release/classifai && rsync -ac --exclude-from=.distignore ./ release/classifai/ && cd release && zip -qr ../classifai.zip classifai"
   },
   "author": {
     "name": "10up",

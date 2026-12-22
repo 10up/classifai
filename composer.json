@@ -72,12 +72,6 @@
       }
     }
   },
-  "archive": {
-    "exclude": [
-      "!/vendor/",
-      "!/vendor-prefixed/"
-    ]
-  },
   "extra": {
     "aws/aws-sdk-php": [
         "Polly"

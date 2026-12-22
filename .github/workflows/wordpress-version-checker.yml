@@ -11,15 +11,22 @@ on:
   schedule:
     - cron: '0 0 * * 1'
 
+# Cancels all previous workflow runs for pull requests that have not completed.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+  cancel-in-progress: true
+
 # Disable permissions for all available scopes by default.
 # Any needed permissions should be configured at the job level.
 permissions: {}
 
 jobs:
   wordpress-version-checker:
+    name: WordPress version checker
     runs-on: ubuntu-latest
     permissions:
       issues: write
+    timeout-minutes: 10
 
     steps:
       - name: WordPress version checker

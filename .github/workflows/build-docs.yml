@@ -9,40 +9,46 @@ on:
 # Any needed permissions should be configured at the job level.
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   build-docs:
     name: Build docs
+    # Newer images print a PHP DOMDocument warning that stops the hook docs build.
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: write # Pushes the built docs to the gh-pages branch.
+    timeout-minutes: 20
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The deploy step authenticates with its own github_token.
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-    - name: Setup proper PHP version
-      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
-      with:
-        php-version: 8.3
+      - name: Set up PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.3'
+          coverage: none
 
-    - name: Setup node
-      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-      with:
-        node-version-file: .nvmrc
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
 
-    - name: Install dependencies and build assets
-      run: |
-        npm install
-        npm run build
-        npm run makepot
-        composer install --no-dev -o
+      - name: Install npm dependencies
+        run: npm ci
 
-    - name: Build docs
-      run: |
-        npm run build:docs
+      - name: Build docs
+        run: npm run build:docs
 
-    - name: Deploy docs update
-      uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: './docs/build'
+      - name: Deploy docs update
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: './docs/build'
