@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      # Keeps the checkout credentials: the last step pushes to the stable branch.
+      # Keeps the checkout credentials: the "Release to Stable" step pushes with them.
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -73,3 +73,21 @@ jobs:
           FOLDER: release/classifai
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MESSAGE: 'Release: ({sha}) {msg}'
+
+      # Attaches the zip before the release is published, so updates never see a release without it.
+      - name: Draft the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/^ \* Version: *//p' release/classifai/classifai.php)
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$VERSION' isn't a release version, so no release was drafted."
+            exit 1
+          fi
+          export VERSION
+          IS_DRAFT=$(gh release list --limit 100 --json tagName,isDraft --jq '.[] | select(.tagName == env.VERSION) | .isDraft')
+          case "$IS_DRAFT" in
+            '') gh release create "$VERSION" classifai.zip --draft --target stable --title "$VERSION" --notes '' ;;
+            true) gh release upload "$VERSION" classifai.zip --clobber ;;
+            *) echo "::warning::$VERSION is already published, so its zip was left alone." ;;
+          esac
