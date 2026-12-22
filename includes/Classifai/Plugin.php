@@ -47,7 +47,6 @@ class Plugin {
 	 */
 	public function enable() {
 		add_action( 'init', array( $this, 'init' ), 20 );
-		add_action( 'init', array( $this, 'i18n' ) );
 		add_action( 'admin_init', array( $this, 'init_admin_helpers' ) );
 		add_action( 'admin_init', array( $this, 'add_privacy_policy_content' ) );
 		add_action( 'admin_init', array( $this, 'maybe_migrate_to_v3' ) );
@@ -89,13 +88,6 @@ class Plugin {
 		 * @hook after_classifai_init
 		 */
 		do_action( 'after_classifai_init' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name.
-	}
-
-	/**
-	 * Load translations.
-	 */
-	public function i18n() {
-		load_plugin_textdomain( 'classifai', false, CLASSIFAI_PLUGIN_DIR . '/languages' );
 	}
 
 	/**
