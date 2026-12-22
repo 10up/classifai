@@ -55,8 +55,10 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 * [--link=<link>]
 	 * : Whether to link classification results to Taxonomy terms. Default true
 	 *
-	 * @param array $args Arguments.
-	 * @param array $opts Options.
+	 * @param array<mixed> $args Arguments.
+	 * @param array<mixed> $opts Options.
+	 *
+	 * @return void
 	 */
 	public function post( $args = array(), $opts = array() ) {
 		$defaults = array(
@@ -158,8 +160,10 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 * [--only-normalize=<bool>]
 	 * : Prints the normalized text that will be sent to the NLU API, Default false
 	 *
-	 * @param array $args Arguments.
-	 * @param array $opts Options.
+	 * @param array<mixed> $args Arguments.
+	 * @param array<mixed> $opts Options.
+	 *
+	 * @return void
 	 */
 	public function text( $args = array(), $opts = array() ) {
 		$defaults = array(
@@ -255,8 +259,10 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 * [--dry-run=<bool>]
 	 * : Whether to run as a dry-run. Default true
 	 *
-	 * @param array $args Arguments.
-	 * @param array $opts Options.
+	 * @param array<mixed> $args Arguments.
+	 * @param array<mixed> $opts Options.
+	 *
+	 * @return void
 	 */
 	public function text_to_speech( $args = array(), $opts = array() ) {
 		$defaults = array(
@@ -420,8 +426,10 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 * [--model=<string>]
 	 * : The model to be used for transcription.
 	 *
-	 * @param array $args Arguments.
-	 * @param array $opts Options.
+	 * @param array<mixed> $args Arguments.
+	 * @param array<mixed> $opts Options.
+	 *
+	 * @return void
 	 */
 	public function transcribe_audio( $args = array(), $opts = array() ) {
 		$defaults = array(
@@ -654,8 +662,10 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 * [--dry-run=<bool>]
 	 * : Whether to run as a dry-run. Default true
 	 *
-	 * @param array $args Arguments.
-	 * @param array $opts Options.
+	 * @param array<mixed> $args Arguments.
+	 * @param array<mixed> $opts Options.
+	 *
+	 * @return void
 	 */
 	public function generate_excerpt( $args = array(), $opts = array() ) {
 		$defaults = array(
@@ -870,8 +880,10 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 * [--force]
 	 * : Force classification to N attachments. Default false.
 	 *
-	 * @param array $args Arguments.
-	 * @param array $opts Options.
+	 * @param array<mixed> $args Arguments.
+	 * @param array<mixed> $opts Options.
+	 *
+	 * @return void
 	 */
 	public function image( $args = array(), $opts = array() ) {
 		$default_opts = array(
@@ -890,7 +902,8 @@ class ClassifaiCommand extends \WP_CLI_Command {
 		$total = count( $attachment_ids );
 
 		if ( empty( $total ) ) {
-			return \WP_CLI::log( 'No images to classify.' );
+			\WP_CLI::log( 'No images to classify.' );
+			return;
 		}
 
 		$limit_total = $total;
@@ -954,8 +967,10 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 * [--skip=<skip>]
 	 * : Skip first N attachments. Default false.
 	 *
-	 * @param array $args Arguments.
-	 * @param array $opts Options.
+	 * @param array<mixed> $args Arguments.
+	 * @param array<mixed> $opts Options.
+	 *
+	 * @return void
 	 */
 	public function crop( $args = array(), $opts = array() ) {
 		$image_cropping = new ImageCropping();
@@ -981,7 +996,8 @@ class ClassifaiCommand extends \WP_CLI_Command {
 		$total = count( $attachment_ids );
 
 		if ( empty( $total ) ) {
-			return \WP_CLI::log( 'No images to crop.' );
+			\WP_CLI::log( 'No images to crop.' );
+			return;
 		}
 
 		$limit_total = $total;
@@ -1051,8 +1067,10 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 * [--dry-run=<bool>]
 	 * : Whether to run as a dry-run. Default true
 	 *
-	 * @param array $args Arguments.
-	 * @param array $opts Options.
+	 * @param array<mixed> $args Arguments.
+	 * @param array<mixed> $opts Options.
+	 *
+	 * @return void
 	 */
 	public function embeddings( $args = array(), $opts = array() ) {
 		$defaults = array(
@@ -1207,8 +1225,10 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 * Prints the Basic Auth header based on credentials configured in
 	 * the plugin.
 	 *
-	 * @param array $args Arguments.
-	 * @param array $opts Options.
+	 * @param array<mixed> $args Arguments.
+	 * @param array<mixed> $opts Options.
+	 *
+	 * @return void
 	 */
 	public function auth( $args = array(), $opts = array() ) {
 		$username = get_username();
@@ -1234,8 +1254,10 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	/**
 	 * Restores the plugin configuration to factory defaults. Any API credentials will need to be re-entered after this is ran.
 	 *
-	 * @param array $args Arguments.
-	 * @param array $opts Options.
+	 * @param array<mixed> $args Arguments.
+	 * @param array<mixed> $opts Options.
+	 *
+	 * @return void
 	 */
 	public function reset( $args = array(), $opts = array() ) {
 		\WP_CLI::warning(
@@ -1258,6 +1280,8 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 *
 	 * Copied from WordPress.com VIP's implementation:
 	 * https://github.com/Automattic/vip-go-mu-plugins/blob/develop/vip-helpers/vip-wp-cli.php
+	 *
+	 * @return void
 	 */
 	private function inmemory_cleanup() {
 		global $wp_object_cache, $wpdb;
@@ -1278,8 +1302,8 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	/**
 	 * Returns the list of post ids to classify with Watson
 	 *
-	 * @param array $opts Options from WP CLI.
-	 * @return array
+	 * @param array<mixed> $opts Options from WP CLI.
+	 * @return array<mixed>
 	 */
 	private function get_posts_to_classify( $opts = array() ) {
 		$query_params = array(
@@ -1302,8 +1326,8 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	/**
 	 * Returns the list of attachment ids to classify with Azure Compute Vision
 	 *
-	 * @param array $opts Options from WP CLI.
-	 * @return array
+	 * @param array<mixed> $opts Options from WP CLI.
+	 * @return array<mixed>
 	 */
 	private function get_attachment_to_classify( $opts = array() ) {
 		$limit = is_numeric( $opts['limit'] ) ? $opts['limit'] : 100;
@@ -1351,6 +1375,8 @@ class ClassifaiCommand extends \WP_CLI_Command {
 	 *
 	 * @param mixed $output  The variable to output.
 	 * @param int   $post_id The post id.
+	 *
+	 * @return void
 	 */
 	private function print( $output, $post_id ) {
 		if ( ! is_wp_error( $output ) ) {

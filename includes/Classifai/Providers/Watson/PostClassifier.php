@@ -50,9 +50,9 @@ class PostClassifier {
 	 * The features option can be used to override the configured
 	 * settings.
 	 *
-	 * @param int   $post_id The post to classify.
-	 * @param array $opts The classification options.
-	 * @return array|\WP_Error
+	 * @param int          $post_id The post to classify.
+	 * @param array<mixed> $opts    The classification options.
+	 * @return array<mixed>|\WP_Error
 	 */
 	public function classify( int $post_id, array $opts = array() ) {
 		$classifier = $this->get_classifier();
@@ -75,10 +75,10 @@ class PostClassifier {
 	 * Classifies the specified post using Watson NLU and also links to
 	 * Taxonomy terms if output was valid.
 	 *
-	 * @param int   $post_id    The post to classify.
-	 * @param array $opts       The classification options.
-	 * @param bool  $link_terms Whether to link the terms or not.
-	 * @return array|bool|\WP_Error
+	 * @param int          $post_id    The post to classify.
+	 * @param array<mixed> $opts       The classification options.
+	 * @param bool         $link_terms Whether to link the terms or not.
+	 * @return array<mixed>|bool|\WP_Error
 	 */
 	public function classify_and_link( int $post_id, array $opts = array(), bool $link_terms = true ) {
 		$output = $this->classify( $post_id, $opts );
@@ -97,11 +97,11 @@ class PostClassifier {
 	/**
 	 * Links the Watson NLU response output to Taxonomy Terms
 	 *
-	 * @param int   $post_id The post id.
-	 * @param array $output  The classification results from Watson NLU.
-	 * @param array $opts    Link options.
-	 * @param bool  $link_terms Whether to link the terms or not.
-	 * @return array The linked output.
+	 * @param int          $post_id    The post id.
+	 * @param array<mixed> $output     The classification results from Watson NLU.
+	 * @param array<mixed> $opts       Link options.
+	 * @param bool         $link_terms Whether to link the terms or not.
+	 * @return array<mixed> The linked output.
 	 */
 	public function link( int $post_id, array $output, array $opts = array(), bool $link_terms = true ): array {
 		$linker = $this->get_linker();
@@ -168,7 +168,7 @@ class PostClassifier {
 	 * Builds the features to send to Watson NLU based on currently
 	 * configured settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_features(): array {
 		$classification = new Classification();

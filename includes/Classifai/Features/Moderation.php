@@ -48,6 +48,8 @@ class Moderation extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -58,6 +60,8 @@ class Moderation extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * This only runs if is_feature_enabled() returns true.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		if ( in_array( 'comments', $this->get_moderation_content_settings(), true ) ) {
@@ -72,6 +76,8 @@ class Moderation extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -184,8 +190,10 @@ class Moderation extends Feature {
 	/**
 	 * Save comment moderation data.
 	 *
-	 * @param array $result Moderation result.
-	 * @param int   $comment_id Comment ID.
+	 * @param array<mixed> $result     Moderation result.
+	 * @param int          $comment_id Comment ID.
+	 *
+	 * @return void
 	 */
 	public function save_comment( array $result, int $comment_id ) {
 		$flagged = $result['flagged'];
@@ -218,6 +226,8 @@ class Moderation extends Feature {
 	 * Moderate newly added comments.
 	 *
 	 * @param int $comment_id Comment ID.
+	 *
+	 * @return void
 	 */
 	public function moderate_comment( int $comment_id ) {
 		$result = $this->run( $comment_id, 'comment' );
@@ -232,6 +242,8 @@ class Moderation extends Feature {
 	 *
 	 * This fires when the "Moderate" action link is clicked
 	 * in the comment list.
+	 *
+	 * @return void
 	 */
 	public function maybe_moderate_comment() {
 		$action     = sanitize_text_field( wp_unslash( $_GET['a'] ?? null ) );
@@ -252,9 +264,9 @@ class Moderation extends Feature {
 	/**
 	 * Add action to comment row.
 	 *
-	 * @param array       $actions Comment row action.
-	 * @param \WP_Comment $comment Comment object.
-	 * @return array
+	 * @param array<mixed> $actions Comment row action.
+	 * @param \WP_Comment  $comment Comment object.
+	 * @return array<mixed>
 	 */
 	public function comment_row_actions( array $actions, \WP_Comment $comment ): array {
 		$nonce = wp_create_nonce( 'moderate_comment' );
@@ -279,8 +291,8 @@ class Moderation extends Feature {
 	/**
 	 * Prints custom column header
 	 *
-	 * @param array $columns Columns.
-	 * @return array
+	 * @param array<mixed> $columns Columns.
+	 * @return array<mixed>
 	 */
 	public function add_comment_list_columns( array $columns ): array {
 		$columns['moderation_flagged'] = __( 'Moderation flagged', 'classifai' );
@@ -294,6 +306,8 @@ class Moderation extends Feature {
 	 *
 	 * @param string $column_name Column name.
 	 * @param int    $comment_id  Column ID.
+	 *
+	 * @return void
 	 */
 	public function add_comment_list_column_content( string $column_name, int $comment_id ) {
 		if ( 'moderation_flagged' === $column_name ) {
@@ -327,6 +341,8 @@ class Moderation extends Feature {
 
 	/**
 	 * Add any needed custom fields.
+	 *
+	 * @return void
 	 */
 	public function add_custom_settings_fields() {
 		$settings      = $this->get_settings();
@@ -352,7 +368,7 @@ class Moderation extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -366,8 +382,8 @@ class Moderation extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$settings      = $this->get_settings();
@@ -389,7 +405,7 @@ class Moderation extends Feature {
 	/**
 	 * Returns an array of fields enabled to be moderated.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_moderation_content_settings(): array {
 		$settings       = $this->get_settings();

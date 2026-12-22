@@ -29,7 +29,7 @@ class TaxonomyFactory {
 	/**
 	 * Define the taxonomy mapping object.
 	 *
-	 * @var array $mapping A map of Watson taxonomies.
+	 * @var array<mixed> $mapping A map of Watson taxonomies.
 	 */
 	public $mapping = array(
 		WATSON_CATEGORY_TAXONOMY => 'CategoryTaxonomy',
@@ -41,7 +41,7 @@ class TaxonomyFactory {
 	/**
 	 * Previously created taxonomies instances.
 	 *
-	 * @var array $taxonomies Taxonomies instances.
+	 * @var array<mixed> $taxonomies Taxonomies instances.
 	 */
 	public $taxonomies = array();
 
@@ -50,6 +50,8 @@ class TaxonomyFactory {
 	 *
 	 * This is bound to the 'init' hook to allow both
 	 * frontend and backend to get these taxonomies.
+	 *
+	 * @return void
 	 */
 	public function build_all() {
 		$supported_post_types = ( new Classification() )->get_supported_post_types();
@@ -62,8 +64,8 @@ class TaxonomyFactory {
 	/**
 	 * Conditionally builds a taxonomy or returns the stored instance.
 	 *
-	 * @param string $taxonomy            The taxonomy name.
-	 * @param array  $supported_post_types The supported post types.
+	 * @param string       $taxonomy             The taxonomy name.
+	 * @param array<mixed> $supported_post_types The supported post types.
 	 * @return AbstractTaxonomy A base taxonomy subclass instance.
 	 */
 	public function build_if( string $taxonomy, array $supported_post_types = array() ) {
@@ -121,7 +123,7 @@ class TaxonomyFactory {
 	/**
 	 * The list of supported taxonomy instances for Taxonomy.
 	 *
-	 * @return array List of taxonomy names
+	 * @return array<mixed> List of taxonomy names
 	 */
 	public function get_supported_taxonomies(): array {
 		return array_keys( $this->mapping );

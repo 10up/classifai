@@ -60,6 +60,8 @@ class ExcerptGeneration extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -83,6 +85,8 @@ class ExcerptGeneration extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'enqueue_block_assets', array( $this, 'enqueue_editor_assets' ) );
@@ -97,6 +101,8 @@ class ExcerptGeneration extends Feature {
 
 	/**
 	 * Registers the script module that provides the edit control.
+	 *
+	 * @return void
 	 */
 	public function register_excerpt_field_module() {
 		wp_register_script_module(
@@ -109,6 +115,8 @@ class ExcerptGeneration extends Feature {
 
 	/**
 	 * Uses our edit control, which adds the generate excerpt button.
+	 *
+	 * @return void
 	 */
 	public function update_excerpt_entity_field() {
 		$post_types = get_post_types( array( 'show_in_rest' => true ) );
@@ -119,12 +127,12 @@ class ExcerptGeneration extends Feature {
 			}
 
 			// Only update the field when core registered it for this post type.
-			$registered = wp_list_pluck( wp_get_registered_entity_fields( 'postType', $post_type ), 'id' ); /** @phpstan-ignore function.notFound (added in WordPress 7.2, guarded by function_exists) */
+			$registered = wp_list_pluck( wp_get_registered_entity_fields( 'postType', $post_type ), 'id' );
 			if ( ! in_array( 'excerpt', $registered, true ) ) {
 				continue;
 			}
 
-			wp_update_entity_fields( /** @phpstan-ignore function.notFound (added in WordPress 7.2, guarded by function_exists) */
+			wp_update_entity_fields(
 				'classifai',
 				'postType',
 				$post_type,
@@ -136,6 +144,8 @@ class ExcerptGeneration extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -273,6 +283,8 @@ class ExcerptGeneration extends Feature {
 
 	/**
 	 * Enqueue the editor scripts.
+	 *
+	 * @return void
 	 */
 	public function enqueue_editor_assets() {
 		global $post;
@@ -306,6 +318,8 @@ class ExcerptGeneration extends Feature {
 	 * Enqueue the admin scripts.
 	 *
 	 * @param string $hook_suffix The current admin page.
+	 *
+	 * @return void
 	 */
 	public function enqueue_admin_assets( string $hook_suffix ) {
 		// Load asset in new post and edit post screens.
@@ -361,6 +375,8 @@ class ExcerptGeneration extends Feature {
 
 	/**
 	 * Add any needed custom fields.
+	 *
+	 * @return void
 	 */
 	public function add_custom_settings_fields() {
 		$settings          = $this->get_settings();
@@ -421,7 +437,7 @@ class ExcerptGeneration extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -465,8 +481,8 @@ class ExcerptGeneration extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$settings   = $this->get_settings();
@@ -495,7 +511,7 @@ class ExcerptGeneration extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_openai_chatgpt', array() );

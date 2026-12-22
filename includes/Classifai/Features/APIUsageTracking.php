@@ -77,7 +77,7 @@ class APIUsageTracking extends Feature {
 	/**
 	 * Usage data.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	public $usage_data = array(
 		'mtd'          => 0, // Current month to date usage.
@@ -110,7 +110,7 @@ class APIUsageTracking extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	protected function get_default_settings(): array {
 		$settings = parent::get_default_settings();
@@ -138,7 +138,7 @@ class APIUsageTracking extends Feature {
 	/**
 	 * Get the usage data.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_usage_data(): array {
 		return get_option( self::USAGE_DATA_KEY, array() );
@@ -147,7 +147,7 @@ class APIUsageTracking extends Feature {
 	/**
 	 * Set the usage data.
 	 *
-	 * @param array $usage_data Usage data.
+	 * @param array<mixed> $usage_data Usage data.
 	 * @return void
 	 */
 	public function set_usage_data( array $usage_data ): void {
@@ -158,7 +158,7 @@ class APIUsageTracking extends Feature {
 	/**
 	 * Returns the default settings for the Feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -170,6 +170,8 @@ class APIUsageTracking extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 
@@ -225,6 +227,8 @@ class APIUsageTracking extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function rest_api_init() {
 
@@ -521,8 +525,8 @@ class APIUsageTracking extends Feature {
 	/**
 	 * Returns the amount to compare for threshold based on scope.
 	 *
-	 * @param array  $usage_data Usage data.
-	 * @param string $scope   'current_month', 'year_to_date', 'all_time'.
+	 * @param array<mixed> $usage_data Usage data.
+	 * @param string       $scope      'current_month', 'year_to_date', 'all_time'.
 	 * @return float
 	 */
 	public function get_amount_for_scope( array $usage_data, string $scope ): float {
@@ -542,7 +546,7 @@ class APIUsageTracking extends Feature {
 	 * Parses a comma separated list into valid email addresses.
 	 *
 	 * @param string $input Raw input.
-	 * @return array List of email strings.
+	 * @return array<mixed> List of email strings.
 	 */
 	private function get_email_list( string $input ): array {
 		$input  = sanitize_textarea_field( $input );
@@ -558,9 +562,9 @@ class APIUsageTracking extends Feature {
 	/**
 	 * Checks soft threshold and sends email once per period.
 	 *
-	 * @param array                 $usage_data Usage data.
-	 * @param array                 $settings Settings.
-	 * @param UsageTrackingProvider $provider Provider instance.
+	 * @param array<mixed>          $usage_data Usage data.
+	 * @param array<mixed>          $settings   Settings.
+	 * @param UsageTrackingProvider $provider   Provider instance.
 	 */
 	private function check_soft_threshold( array $usage_data, array $settings, UsageTrackingProvider $provider ): void {
 		$is_hard_limit_reached = get_option( self::HARD_LIMIT_REACHED_KEY, false );
@@ -641,9 +645,9 @@ class APIUsageTracking extends Feature {
 	/**
 	 * Checks hard threshold, sets option to disable Features, sends email.
 	 *
-	 * @param array                 $usage_data Usage data.
-	 * @param array                 $settings Settings.
-	 * @param UsageTrackingProvider $provider Provider instance.
+	 * @param array<mixed>          $usage_data Usage data.
+	 * @param array<mixed>          $settings   Settings.
+	 * @param UsageTrackingProvider $provider   Provider instance.
 	 */
 	private function check_hard_threshold( array $usage_data, array $settings, UsageTrackingProvider $provider ): void {
 		$sent_key = 'hard_alert_sent_for_period';
@@ -725,7 +729,7 @@ class APIUsageTracking extends Feature {
 	 *
 	 * @param string $scope The scope to get the period data for.
 	 *
-	 * @return array The period data.
+	 * @return array<mixed> The period data.
 	 */
 	public function get_scope_period_data( string $scope ): array {
 		$period_key   = '';

@@ -71,8 +71,10 @@ if ( ! classifai_site_meets_php_requirements() ) {
  * been defined. This allows these constants to be
  * overridden.
  *
- * @param string $name The constant name.
+ * @param string $name  The constant name.
  * @param mixed  $value The constant value.
+ *
+ * @return void
  */
 function classifai_define( $name, $value ) {
 	if ( ! defined( $name ) ) {
@@ -129,6 +131,8 @@ function get_error_install_message() { // phpcs:ignore WordPress.NamingConventio
  *
  * If autoloading failed an admin notice is shown and logged to
  * the PHP error_log.
+ *
+ * @return void
  */
 function classifai_autorun() {
 	if ( classifai_autoload() ) {
@@ -153,6 +157,8 @@ function classifai_autorun() {
 
 /**
  * Generate a notice if autoload fails.
+ *
+ * @return void
  */
 function classifai_autoload_notice() {
 	printf( '<div class="%1$s"><p>%2$s</p></div>', 'notice notice-error', get_error_install_message() ); // @codingStandardsIgnoreLine Text is escaped in calling function already.
@@ -161,6 +167,8 @@ function classifai_autoload_notice() {
 
 /**
  * Run functionality on plugin activation.
+ *
+ * @return void
  */
 function classifai_activation() {
 	set_transient( 'classifai_activation_notice', 'classifai', HOUR_IN_SECONDS );
@@ -179,6 +187,8 @@ if ( file_exists( __DIR__ . '/vendor/yahnis-elsts/plugin-update-checker/plugin-u
 
 /**
  * Show dev version notice on ClassifAI pages if necessary.
+ *
+ * @return void
  */
 function classifai_dev_notice() {
 	if ( 0 === strpos( get_current_screen()->parent_base, 'classifai' ) ) {

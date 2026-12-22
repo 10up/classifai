@@ -51,7 +51,9 @@ function get_plugin() {
  *     ]
  * ]
  *
- * @param array $settings The settings we're saving.
+ * @param array<mixed> $settings The settings we're saving.
+ *
+ * @return void
  */
 function set_plugin_settings( array $settings ) {
 	update_option( 'classifai_settings', $settings );
@@ -59,6 +61,8 @@ function set_plugin_settings( array $settings ) {
 
 /**
  * Resets the plugin to factory defaults, keeping licensing information only.
+ *
+ * @return void
  */
 function reset_plugin_settings() {
 
@@ -99,7 +103,7 @@ function reset_plugin_settings() {
  *
  * @since 1.6.0
  *
- * @return array
+ * @return array<mixed>
  */
 function get_post_types_for_language_settings(): array {
 	$post_types = get_post_types( array( 'public' => true ), 'objects' );
@@ -126,7 +130,7 @@ function get_post_types_for_language_settings(): array {
  *
  * @since 1.7.1
  *
- * @return array
+ * @return array<mixed>
  */
 function get_post_statuses_for_language_settings(): array {
 	$post_statuses = get_all_post_statuses();
@@ -170,8 +174,8 @@ function computer_vision_max_filesize(): int {
  *
  * @since 1.5.0
  *
- * @param array $size_1 Associative array containing width and height values.
- * @param array $size_2 Associative array containing width and height values.
+ * @param array<mixed> $size_1 Associative array containing width and height values.
+ * @param array<mixed> $size_2 Associative array containing width and height values.
  * @return int Returns -1 if $size_1 is larger, 1 if $size_2 is larger, and 0 if they are equal.
  */
 function sort_images_by_size_cb( array $size_1, array $size_2 ): int {
@@ -190,10 +194,10 @@ function sort_images_by_size_cb( array $size_1, array $size_2 ): int {
  *
  * @since 1.4.0
  *
- * @param string $full_image The path to the full-sized image source file.
- * @param string $full_url   The URL of the full-sized image.
- * @param array  $sizes      Intermediate size data from attachment meta.
- * @param int    $max        The maximum acceptable size.
+ * @param string       $full_image The path to the full-sized image source file.
+ * @param string       $full_url   The URL of the full-sized image.
+ * @param array<mixed> $sizes      Intermediate size data from attachment meta.
+ * @param int          $max        The maximum acceptable size.
  * @return string|null The image URL, or null if no acceptable image found.
  */
 function get_largest_acceptable_image_url( string $full_image, string $full_url, array $sizes, int $max = MB_IN_BYTES ) {
@@ -223,12 +227,12 @@ function get_largest_acceptable_image_url( string $full_image, string $full_url,
  * if so, will then check the dimensions match our requirements as well. If
  * neither match, will move on to the next largest image size.
  *
- * @param string $full_image The path to the full-sized image source file.
- * @param string $full_url   The URL of the full-sized image.
- * @param array  $metadata   Attachment metadata, including intermediate sizes.
- * @param array  $width      Array of minimum and maximum width values. Default 0, 4200.
- * @param array  $height     Array of minimum and maximum height values. Default 0, 4200.
- * @param int    $max_size   The maximum acceptable filesize. Default 1MB.
+ * @param string       $full_image The path to the full-sized image source file.
+ * @param string       $full_url   The URL of the full-sized image.
+ * @param array<mixed> $metadata   Attachment metadata, including intermediate sizes.
+ * @param array<mixed> $width      Array of minimum and maximum width values. Default 0, 4200.
+ * @param array<mixed> $height     Array of minimum and maximum height values. Default 0, 4200.
+ * @param int          $max_size   The maximum acceptable filesize. Default 1MB.
  * @return string|null The image URL, or null if no acceptable image found.
  */
 function get_largest_size_and_dimensions_image_url( string $full_image, string $full_url, array $metadata, array $width = array( 0, 4200 ), array $height = array( 0, 4200 ), int $max_size = MB_IN_BYTES ) {
@@ -310,7 +314,7 @@ function attachment_is_pdf( $post ): bool {
  *
  * @param string $slug Asset slug as defined in build/webpack configuration.
  * @param string $attribute Optional attribute to get. Can be version or dependencies.
- * @return string|array|null
+ * @return string|array<mixed>|null
  */
 function get_asset_info( string $slug, ?string $attribute = null ) {
 	if ( file_exists( CLASSIFAI_PLUGIN_DIR . '/dist/' . $slug . '.asset.php' ) ) {
@@ -329,7 +333,7 @@ function get_asset_info( string $slug, ?string $attribute = null ) {
 /**
  * Get the list of registered services.
  *
- * @return array Array of services.
+ * @return array<mixed> Array of services.
  */
 function get_services_menu(): array {
 	$services = Plugin::$instance->services;
@@ -372,8 +376,8 @@ function clean_input( string $key = '', bool $is_get = false, string $sanitize_c
 /**
  * Find the provider class that a service belongs to.
  *
- * @param array  $provider_classes Provider classes to look in.
- * @param string $provider_id      ID of the provider.
+ * @param array<mixed> $provider_classes Provider classes to look in.
+ * @param string       $provider_id      ID of the provider.
  * @return Provider|WP_Error
  */
 function find_provider_class( array $provider_classes = array(), string $provider_id = '' ) {
@@ -395,7 +399,7 @@ function find_provider_class( array $provider_classes = array(), string $provide
 /**
  * Get core and custom post statuses.
  *
- * @return array
+ * @return array<mixed>
  */
 function get_all_post_statuses(): array {
 	$all_statuses = wp_list_pluck(
@@ -479,6 +483,8 @@ function check_term_permissions( string $tax = '' ) {
  * @since 2.5.0
  *
  * @param string $feature Feature key.
+ *
+ * @return void
  */
 function render_disable_feature_link( string $feature ) {
 	$user_profile     = new UserProfile();
@@ -500,9 +506,9 @@ function render_disable_feature_link( string $feature ) {
  *
  * @since 2.4.0
  *
- * @param string $prompt_key Prompt key.
- * @param array  $new_settings   Settings data.
- * @return array Sanitized prompt data.
+ * @param string       $prompt_key   Prompt key.
+ * @param array<mixed> $new_settings Settings data.
+ * @return array<mixed> Sanitized prompt data.
  */
 function sanitize_prompts( $prompt_key = '', array $new_settings = array() ): array {
 	if ( isset( $new_settings[ $prompt_key ] ) && is_array( $new_settings[ $prompt_key ] ) ) {
@@ -553,7 +559,7 @@ function sanitize_prompts( $prompt_key = '', array $new_settings = array() ): ar
  *
  * @since 2.4.0
  *
- * @param array $prompts Prompt data.
+ * @param array<mixed> $prompts Prompt data.
  * @return string|null Default prompt.
  */
 function get_default_prompt( array $prompts ): ?string {
@@ -581,9 +587,9 @@ function get_default_prompt( array $prompts ): ?string {
 /**
  * Sanitisation callback for number of responses.
  *
- * @param string $key The key of the value we are sanitizing.
- * @param array  $new_settings The settings array.
- * @param array  $settings     Current array.
+ * @param string       $key          The key of the value we are sanitizing.
+ * @param array<mixed> $new_settings The settings array.
+ * @param array<mixed> $settings     Current array.
  * @return int
  */
 function sanitize_number_of_responses_field( string $key, array $new_settings, array $settings ): int {
@@ -698,7 +704,7 @@ function should_use_legacy_settings_panel(): bool {
  * For instance, if the URL is `https://example.com/this/is/a/test/`,
  * this function will return: `[ 'this', 'is', 'a', 'test' ]`.
  *
- * @return array
+ * @return array<mixed>
  */
 function get_url_slugs(): array {
 	global $wp;
@@ -734,8 +740,8 @@ function is_elasticpress_installed(): bool {
 /**
  * Get the Smart 404 results.
  *
- * @param array $args Arguments to pass to the search.
- * @return array
+ * @param array<mixed> $args Arguments to pass to the search.
+ * @return array<mixed>
  */
 function get_smart_404_results( array $args = array() ): array {
 	// Run our query.
@@ -755,7 +761,9 @@ function get_smart_404_results( array $args = array() ): array {
 /**
  * Render the Smart 404 results.
  *
- * @param array $args Arguments to pass to the search.
+ * @param array<mixed> $args Arguments to pass to the search.
+ *
+ * @return void
  */
 function render_smart_404_results( array $args = array() ) {
 	// Get the results.
@@ -849,10 +857,10 @@ function is_local_path( string $resource_ref ): bool {
  *
  * @since 3.6.0
  *
- * @param string $method HTTP method.
- * @param string $url    Request URL.
- * @param array  $args   Request args.
- * @return array|\WP_Error
+ * @param string       $method HTTP method.
+ * @param string       $url    Request URL.
+ * @param array<mixed> $args   Request args.
+ * @return array<mixed>|\WP_Error
  */
 function safe_wp_remote_request( string $method, string $url, array $args = array() ) {
 	$method         = strtoupper( $method );
@@ -906,8 +914,8 @@ function safe_wp_remote_request( string $method, string $url, array $args = arra
  *
  * @since 3.6.0
  *
- * @param string $file_path Path or URL.
- * @param array  $args     Optional HTTP args (timeout, headers, etc.).
+ * @param string       $file_path Path or URL.
+ * @param array<mixed> $args      Optional HTTP args (timeout, headers, etc.).
  * @return string|false Raw contents on success; false on failure.
  */
 function safe_file_get_contents( string $file_path, array $args = array() ) {
@@ -947,9 +955,9 @@ function safe_file_get_contents( string $file_path, array $args = array() ) {
  *
  * @since 3.6.0
  *
- * @param string $url Request URL.
- * @param array  $args Request args.
- * @return array|\WP_Error
+ * @param string       $url  Request URL.
+ * @param array<mixed> $args Request args.
+ * @return array<mixed>|\WP_Error
  */
 function safe_wp_remote_get( string $url, array $args = array() ) {
 	return safe_wp_remote_request( 'GET', $url, $args );
@@ -965,9 +973,9 @@ function safe_wp_remote_get( string $url, array $args = array() ) {
  *
  * @since 3.6.0
  *
- * @param string $url Request URL.
- * @param array  $args Request args.
- * @return array|\WP_Error
+ * @param string       $url  Request URL.
+ * @param array<mixed> $args Request args.
+ * @return array<mixed>|\WP_Error
  */
 function safe_wp_remote_post( string $url, array $args = array() ) {
 	return safe_wp_remote_request( 'POST', $url, $args );

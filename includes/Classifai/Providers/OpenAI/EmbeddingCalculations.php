@@ -18,8 +18,8 @@ class EmbeddingCalculations {
 	 * This code is based on what OpenAI does in their Python SDK.
 	 * See https://github.com/openai/openai-python/blob/ede0882939656ce4289cb4f61142e7658bb2dec7/openai/embeddings_utils.py#L141
 	 *
-	 * @param array $source_embedding Embedding data of the source item.
-	 * @param array $compare_embedding Embedding data of the item to compare.
+	 * @param array<mixed> $source_embedding Embedding data of the source item.
+	 * @param array<mixed> $compare_embedding Embedding data of the item to compare.
 	 *
 	 * @return bool|float
 	 */

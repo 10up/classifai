@@ -60,6 +60,8 @@ class TitleGeneration extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -83,6 +85,8 @@ class TitleGeneration extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'enqueue_block_assets', array( $this, 'enqueue_editor_assets' ) );
@@ -92,6 +96,8 @@ class TitleGeneration extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -199,6 +205,8 @@ class TitleGeneration extends Feature {
 
 	/**
 	 * Enqueue the editor scripts.
+	 *
+	 * @return void
 	 */
 	public function enqueue_editor_assets() {
 		global $post;
@@ -229,6 +237,8 @@ class TitleGeneration extends Feature {
 	 * Enqueue the admin scripts.
 	 *
 	 * @param string $hook_suffix The current admin page.
+	 *
+	 * @return void
 	 */
 	public function enqueue_admin_assets( string $hook_suffix ) {
 		// Load asset in new post and edit post screens only.
@@ -279,6 +289,8 @@ class TitleGeneration extends Feature {
 
 	/**
 	 * HTML template for title generation result popup.
+	 *
+	 * @return void
 	 */
 	public function register_generated_titles_template() {
 		?>
@@ -296,6 +308,8 @@ class TitleGeneration extends Feature {
 
 	/**
 	 * Returns localised data for title generation.
+	 *
+	 * @return array<string, mixed>
 	 */
 	public function get_localised_vars() {
 		global $post;
@@ -325,6 +339,8 @@ class TitleGeneration extends Feature {
 
 	/**
 	 * Add any needed custom fields.
+	 *
+	 * @return void
 	 */
 	public function add_custom_settings_fields() {
 		$settings = $this->get_settings();
@@ -347,7 +363,7 @@ class TitleGeneration extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -387,8 +403,8 @@ class TitleGeneration extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$new_settings['generate_title_prompt'] = sanitize_prompts( 'generate_title_prompt', $new_settings );
@@ -400,7 +416,7 @@ class TitleGeneration extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_openai_chatgpt', array() );

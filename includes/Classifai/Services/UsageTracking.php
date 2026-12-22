@@ -26,7 +26,7 @@ class UsageTracking extends Service {
 	/**
 	 * Get service providers for Usage Tracking service.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public static function get_service_providers(): array {
 

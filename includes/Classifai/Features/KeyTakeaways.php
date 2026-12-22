@@ -57,6 +57,8 @@ class KeyTakeaways extends Feature {
 	 * This is always run so useful if we need to register
 	 * things even if the feature is not enabled, not configured
 	 * or the user does not have access.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -72,12 +74,16 @@ class KeyTakeaways extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * Only fires if the feature is enabled, configured and user has access.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 	}
 
 	/**
 	 * Register the block used for this feature.
+	 *
+	 * @return void
 	 */
 	public function register_block() {
 		register_block_type_from_metadata(
@@ -87,6 +93,8 @@ class KeyTakeaways extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -235,6 +243,8 @@ class KeyTakeaways extends Feature {
 
 	/**
 	 * Enqueue the editor scripts.
+	 *
+	 * @return void
 	 */
 	public function enqueue_editor_assets() {
 		global $post;
@@ -264,7 +274,7 @@ class KeyTakeaways extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -304,8 +314,8 @@ class KeyTakeaways extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$new_settings['key_takeaways_prompt'] = sanitize_prompts( 'key_takeaways_prompt', $new_settings );

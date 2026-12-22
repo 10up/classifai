@@ -37,11 +37,11 @@ class Linker {
 	 * Links the IBM Watson NLU classification results to the
 	 * corresponding taxonomies in WordPress.
 	 *
-	 * @param int   $post_id The post to link to.
-	 * @param array $output  The classification results from Watson NLU.
-	 * @param array $options Unused.
-	 * @param bool  $link_terms Whether to link the terms to the post or return the term ids.
-	 * @return array The terms that were linked.
+	 * @param int          $post_id    The post to link to.
+	 * @param array<mixed> $output     The classification results from Watson NLU.
+	 * @param array<mixed> $options    Unused.
+	 * @param bool         $link_terms Whether to link the terms to the post or return the term ids.
+	 * @return array<mixed> The terms that were linked.
 	 */
 	public function link( int $post_id, array $output, array $options = array(), bool $link_terms = true ): array {
 		$all_terms = array();
@@ -92,10 +92,10 @@ class Linker {
 	 *
 	 * Eg:- /animals/pets/cats
 	 *
-	 * @param int   $post_id The id of the post to link.
-	 * @param array $categories The list of categories to link.
-	 * @param bool  $link_categories Whether link categories to post or return array of term ids.
-	 * @return array|\WP_Error List of the terms to link. WP_Error class object on error.
+	 * @param int          $post_id         The id of the post to link.
+	 * @param array<mixed> $categories      The list of categories to link.
+	 * @param bool         $link_categories Whether link categories to post or return array of term ids.
+	 * @return array<mixed>|\WP_Error List of the terms to link. WP_Error class object on error.
 	 */
 	public function link_categories( int $post_id, array $categories, bool $link_categories = true ) {
 		$terms_to_link           = array();
@@ -160,10 +160,10 @@ class Linker {
 	 *   ...
 	 * ]
 	 *
-	 * @param int   $post_id The id of the post to link.
-	 * @param array $keywords NLU returned keywords.
-	 * @param bool  $link_keywords Whether link keywords to post or return array of term ids.
-	 * @return array|\WP_Error List of the terms to link. WP_Error class object on error.
+	 * @param int          $post_id       The id of the post to link.
+	 * @param array<mixed> $keywords      NLU returned keywords.
+	 * @param bool         $link_keywords Whether link keywords to post or return array of term ids.
+	 * @return array<mixed>|\WP_Error List of the terms to link. WP_Error class object on error.
 	 */
 	public function link_keywords( int $post_id, array $keywords, bool $link_keywords = true ) {
 		$terms_to_link           = array();
@@ -219,10 +219,10 @@ class Linker {
 	 *   ...
 	 * ]
 	 *
-	 * @param int   $post_id The id of the post to link.
-	 * @param array $concepts The NLU returned concepts.
-	 * @param bool  $link_concepts Whether link concepts to post or return array of term ids.
-	 * @return array|\WP_Error List of the terms to link. WP_Error class object on error.
+	 * @param int          $post_id       The id of the post to link.
+	 * @param array<mixed> $concepts      The NLU returned concepts.
+	 * @param bool         $link_concepts Whether link concepts to post or return array of term ids.
+	 * @return array<mixed>|\WP_Error List of the terms to link. WP_Error class object on error.
 	 */
 	public function link_concepts( int $post_id, array $concepts, bool $link_concepts = true ) {
 		$terms_to_link           = array();
@@ -285,10 +285,10 @@ class Linker {
 	 *   ...
 	 * ]
 	 *
-	 * @param int   $post_id The id of the post to link.
-	 * @param array $entities The entities returned by the NLU api.
-	 * @param bool  $link_entities Whether link entities to post or return array of term ids.
-	 * @return array|\WP_Error List of the terms to link. WP_Error class object on error.
+	 * @param int          $post_id       The id of the post to link.
+	 * @param array<mixed> $entities      The entities returned by the NLU api.
+	 * @param bool         $link_entities Whether link entities to post or return array of term ids.
+	 * @return array<mixed>|\WP_Error List of the terms to link. WP_Error class object on error.
 	 */
 	public function link_entities( int $post_id, array $entities, bool $link_entities = true ) {
 		$terms_to_link           = array();
@@ -355,7 +355,7 @@ class Linker {
 	/**
 	 * Checks whether an NLU category can be linked based on its score.
 	 *
-	 * @param array $category The category to check.
+	 * @param array<mixed> $category The category to check.
 	 * @return bool
 	 */
 	public function can_link_category( array $category ): bool {
@@ -375,7 +375,7 @@ class Linker {
 	/**
 	 * Checks whether an NLU keyword can be linked based on its relevance.
 	 *
-	 * @param array $keyword The keyword to check.
+	 * @param array<mixed> $keyword The keyword to check.
 	 * @return bool
 	 */
 	public function can_link_keyword( $keyword ): bool {
@@ -391,7 +391,7 @@ class Linker {
 	/**
 	 * Checks whether an NLU concept can be linked based on its relevance.
 	 *
-	 * @param array $concept The concept to check.
+	 * @param array<mixed> $concept The concept to check.
 	 * @return bool
 	 */
 	public function can_link_concept( $concept ): bool {
@@ -407,7 +407,7 @@ class Linker {
 	/**
 	 * Checks whether an NLU entity can be linked based in its relevance.
 	 *
-	 * @param array $entity The entity to check.
+	 * @param array<mixed> $entity The entity to check.
 	 * @return bool
 	 */
 	public function can_link_entity( $entity ): bool {

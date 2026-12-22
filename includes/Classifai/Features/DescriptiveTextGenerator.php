@@ -57,6 +57,8 @@ class DescriptiveTextGenerator extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -67,6 +69,8 @@ class DescriptiveTextGenerator extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'add_meta_boxes_attachment', array( $this, 'setup_attachment_meta_box' ) );
@@ -78,6 +82,8 @@ class DescriptiveTextGenerator extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -151,9 +157,9 @@ class DescriptiveTextGenerator extends Feature {
 	/**
 	 * Generate the alt tags for the image being uploaded.
 	 *
-	 * @param array $metadata      The metadata for the image.
-	 * @param int   $attachment_id Post ID for the attachment.
-	 * @return array
+	 * @param array<mixed> $metadata      The metadata for the image.
+	 * @param int          $attachment_id Post ID for the attachment.
+	 * @return array<mixed>
 	 */
 	public function generate_image_alt_tags( array $metadata, int $attachment_id ): array {
 		$mode = $this->get_processing_mode();
@@ -178,8 +184,10 @@ class DescriptiveTextGenerator extends Feature {
 	/**
 	 * Save the returned result based on our settings.
 	 *
-	 * @param string $result The result to save.
+	 * @param string $result        The result to save.
 	 * @param int    $attachment_id The attachment ID.
+	 *
+	 * @return void
 	 */
 	public function save( string $result, int $attachment_id ) {
 		$enabled_fields = $this->get_alt_text_settings();
@@ -215,6 +223,8 @@ class DescriptiveTextGenerator extends Feature {
 	 * Adds a meta box for rescanning options if the settings are configured.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function setup_attachment_meta_box( \WP_Post $post ) {
 		global $wp_meta_boxes;
@@ -246,6 +256,8 @@ class DescriptiveTextGenerator extends Feature {
 	 * Render the meta box.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function attachment_data_meta_box( \WP_Post $post ) {
 		/**
@@ -264,6 +276,8 @@ class DescriptiveTextGenerator extends Feature {
 	 * Display meta data.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function attachment_data_meta_box_content( \WP_Post $post ) {
 		$captions = get_post_meta( $post->ID, '_wp_attachment_image_alt', true ) ? __( 'No descriptive text? Rescan image', 'classifai' ) : __( 'Generate descriptive text', 'classifai' );
@@ -284,6 +298,8 @@ class DescriptiveTextGenerator extends Feature {
 	 * Determine if we need to rescan the image.
 	 *
 	 * @param int $attachment_id Attachment ID.
+	 *
+	 * @return void
 	 */
 	public function maybe_rescan_image( int $attachment_id ) {
 		if ( clean_input( 'rescan-captions' ) ) {
@@ -300,9 +316,9 @@ class DescriptiveTextGenerator extends Feature {
 	/**
 	 * Adds the rescan buttons to the media modal.
 	 *
-	 * @param array         $form_fields Array of fields.
+	 * @param array<mixed>  $form_fields Array of fields.
 	 * @param \WP_Post|null $post        Post object for the attachment being viewed.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function add_rescan_button_to_media_modal( array $form_fields, ?\WP_Post $post ): array {
 		if (
@@ -329,7 +345,7 @@ class DescriptiveTextGenerator extends Feature {
 	/**
 	 * Returns an array of fields enabled to be set to store image captions.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_alt_text_settings(): array {
 		$settings       = $this->get_settings();
@@ -379,6 +395,8 @@ class DescriptiveTextGenerator extends Feature {
 
 	/**
 	 * Add any needed custom fields.
+	 *
+	 * @return void
 	 */
 	public function add_custom_settings_fields() {
 		$settings         = $this->get_settings();
@@ -406,7 +424,7 @@ class DescriptiveTextGenerator extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -463,8 +481,8 @@ class DescriptiveTextGenerator extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$settings = $this->get_settings();
@@ -480,7 +498,7 @@ class DescriptiveTextGenerator extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_computer_vision', array() );

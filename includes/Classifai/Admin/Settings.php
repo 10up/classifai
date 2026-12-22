@@ -37,6 +37,8 @@ class Settings {
 
 	/**
 	 * Initialize the class and register the actions needed.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		add_action( 'admin_menu', array( $this, 'register_settings_page' ) );
@@ -47,6 +49,8 @@ class Settings {
 
 	/**
 	 * Register the settings page.
+	 *
+	 * @return void
 	 */
 	public function register_settings_page() {
 		$registration_settings = get_option( 'classifai_settings' );
@@ -72,6 +76,8 @@ class Settings {
 
 	/**
 	 * Renders the ClassifAI settings page.
+	 *
+	 * @return void
 	 */
 	public function render_settings_page() {
 		?>
@@ -86,6 +92,8 @@ class Settings {
 	 * Enqueue the scripts and styles needed for the settings page.
 	 *
 	 * @param string $hook_suffix The current admin page.
+	 *
+	 * @return void
 	 */
 	public function admin_enqueue_scripts( $hook_suffix ) {
 		if ( ! in_array( $hook_suffix, array( 'tools_page_classifai' ), true ) ) {
@@ -147,7 +155,7 @@ class Settings {
 	 * Get features for the settings page.
 	 *
 	 * @param bool $with_instance Whether to include the instance of the feature.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_features( bool $with_instance = false ): array {
 		$services = get_plugin()->services;
@@ -203,7 +211,7 @@ class Settings {
 	/**
 	 * Return the list of NLU taxonomies for the Classification feature settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_nlu_taxonomies(): array {
 		$taxonomies       = array();
@@ -238,7 +246,7 @@ class Settings {
 	 * Obfuscates sensitive credentials before returning to prevent
 	 * exposure of API keys in the frontend.
 	 *
-	 * @return array The settings with credentials obfuscated.
+	 * @return array<mixed> The settings with credentials obfuscated.
 	 */
 	public function get_settings(): array {
 		$features = $this->get_features( true );
@@ -254,6 +262,8 @@ class Settings {
 
 	/**
 	 * Register the REST API routes for the settings.
+	 *
+	 * @return void
 	 */
 	public function register_routes() {
 		register_rest_route(
@@ -637,6 +647,8 @@ class Settings {
 
 	/**
 	 * Add a link to the ClassifAI registration page in the plugin row.
+	 *
+	 * @return void
 	 */
 	public function update_notice() {
 

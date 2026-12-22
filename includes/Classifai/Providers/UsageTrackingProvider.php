@@ -42,16 +42,16 @@ abstract class UsageTrackingProvider extends Provider {
 	 *
 	 * This is used to check if the API request is allowed for the Providers.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	abstract public static function get_provider_ids(): array;
 
 	/**
 	 * Process the data from the API.
 	 *
-	 * @param array $data The data from the API.
+	 * @param array<mixed> $data The data from the API.
 	 *
-	 * @return array {
+	 * @return array<mixed> {
 	 *     @type bool $is_null_range Whether the data is null.
 	 *     @type float $total_amount The total amount.
 	 *     @type string $currency The currency.
@@ -64,7 +64,7 @@ abstract class UsageTrackingProvider extends Provider {
 	/**
 	 * Returns the default settings for the provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		return array(
@@ -87,10 +87,10 @@ abstract class UsageTrackingProvider extends Provider {
 	 * Get the API args for the usage API.
 	 *
 	 * @param int    $start_ts The start timestamp.
-	 * @param int    $end_ts The end timestamp.
-	 * @param string $page The page number.
+	 * @param int    $end_ts   The end timestamp.
+	 * @param string $page     The page number.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function usage_api_args( int $start_ts, int $end_ts, string $page = '1' ): array {
 		return array(
@@ -107,7 +107,7 @@ abstract class UsageTrackingProvider extends Provider {
 	 * @param int $start_ts The start timestamp.
 	 * @param int $end_ts The end timestamp.
 	 *
-	 * @return array|WP_Error Array with 'amount', 'currency', 'is_null_range' keys, or WP_Error.
+	 * @return array<mixed>|WP_Error Array with 'amount', 'currency', 'is_null_range' keys, or WP_Error.
 	 */
 	public function fetch_period( int $start_ts, int $end_ts ) {
 
@@ -351,7 +351,7 @@ abstract class UsageTrackingProvider extends Provider {
 	 * @param bool $force_ytd Whether to force the fetch for the year to date.
 	 * @param bool $force_all_time Whether to force the fetch for all time.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_all_usage_data( bool $force_mtd = false, bool $force_ytd = false, bool $force_all_time = false ): array {
 		$current_mtd_costs         = $this->fetch_current_month_to_date_costs( $force_mtd );

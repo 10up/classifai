@@ -130,7 +130,7 @@ class Grok extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -168,8 +168,8 @@ class Grok extends Provider {
 	/**
 	 * Sanitize the settings for this provider.
 	 *
-	 * @param array $new_settings The settings array.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings array.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings         = $this->feature_instance->get_settings();
@@ -198,9 +198,9 @@ class Grok extends Provider {
 	/**
 	 * Sanitize the API key, showing an error message if needed.
 	 *
-	 * @param array $new_settings Incoming settings, if any.
-	 * @param array $settings     Current settings, if any.
-	 * @return array
+	 * @param array<mixed> $new_settings Incoming settings, if any.
+	 * @param array<mixed> $settings     Current settings, if any.
+	 * @return array<mixed>
 	 */
 	public function sanitize_api_key_settings( array $new_settings = array(), array $settings = array() ): array {
 		$models = $this->authenticate_credentials( $new_settings );
@@ -256,8 +256,8 @@ class Grok extends Provider {
 	/**
 	 * Authenticate our credentials and get the models.
 	 *
-	 * @param array $settings Settings being saved.
-	 * @return array|WP_Error
+	 * @param array<mixed> $settings Settings being saved.
+	 * @return array<mixed>|WP_Error
 	 */
 	protected function authenticate_credentials( array $settings = array() ) {
 		// Make request to ensure credentials work.
@@ -286,10 +286,10 @@ class Grok extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id The Post ID we're processing.
-	 * @param string $route_to_call The route we are processing.
-	 * @param array  $args Optional arguments to pass to the route.
-	 * @return string|array|WP_Error
+	 * @param int          $post_id       The Post ID we're processing.
+	 * @param string       $route_to_call The route we are processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return string|array<mixed>|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id = 0, string $route_to_call = '', array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -321,8 +321,8 @@ class Grok extends Provider {
 	/**
 	 * Generate descriptive text of an image.
 	 *
-	 * @param int   $post_id The attachment ID we're processing.
-	 * @param array $args Optional arguments.
+	 * @param int          $post_id The attachment ID we're processing.
+	 * @param array<mixed> $args    Optional arguments.
 	 * @return string|WP_Error
 	 */
 	public function generate_descriptive_text( int $post_id = 0, array $args = array() ) {
@@ -444,8 +444,8 @@ class Grok extends Provider {
 	/**
 	 * Generate an excerpt using Grok.
 	 *
-	 * @param int   $post_id The Post ID we're processing.
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
 	public function generate_excerpt( int $post_id = 0, array $args = array() ) {
@@ -556,8 +556,8 @@ class Grok extends Provider {
 	/**
 	 * Generate titles using xAI Grok.
 	 *
-	 * @param int   $post_id The Post Id we're processing.
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post Id we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
 	public function generate_titles( int $post_id = 0, array $args = array() ) {
@@ -668,8 +668,8 @@ class Grok extends Provider {
 	/**
 	 * Resizes content.
 	 *
-	 * @param int   $post_id The Post Id we're processing.
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post Id we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
 	public function resize_content( int $post_id, array $args = array() ) {
@@ -837,7 +837,7 @@ class Grok extends Provider {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$settings          = $this->feature_instance->get_settings();

@@ -49,6 +49,8 @@ class Speech extends Provider {
 
 	/**
 	 * Render the provider fields.
+	 *
+	 * @return void
 	 */
 	public function render_provider_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -111,7 +113,7 @@ class Speech extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -133,8 +135,8 @@ class Speech extends Provider {
 	/**
 	 * Sanitization callback for settings.
 	 *
-	 * @param array $new_settings The settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings      = $this->feature_instance->get_settings();
@@ -181,7 +183,7 @@ class Speech extends Provider {
 	/**
 	 * Authenticates our credentials.
 	 *
-	 * @param array $settings Settings being saved.
+	 * @param array<mixed> $settings Settings being saved.
 	 * @return bool|WP_Error
 	 */
 	public function authenticate_credentials( array $settings = array() ) {
@@ -211,8 +213,8 @@ class Speech extends Provider {
 	/**
 	 * Connects to Azure's Text to Speech service.
 	 *
-	 * @param array $args Overridable args.
-	 * @return array
+	 * @param array<mixed> $args Overridable args.
+	 * @return array<mixed>
 	 */
 	public function connect_to_service( array $args = array() ): array {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -294,7 +296,7 @@ class Speech extends Provider {
 	/**
 	 * Returns HTML select dropdown options for voices.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_voices_select_options(): array {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -432,10 +434,10 @@ class Speech extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id       The post ID we're processing.
-	 * @param string $route_to_call The name of the route we're going to be processing.
-	 * @param array  $args          Optional arguments to pass to the route.
-	 * @return array|string|WP_Error
+	 * @param int          $post_id       The post ID we're processing.
+	 * @param string       $route_to_call The name of the route we're going to be processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return array<mixed>|string|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id, string $route_to_call = '', array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -458,7 +460,7 @@ class Speech extends Provider {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$settings          = $this->feature_instance->get_settings();

@@ -40,7 +40,7 @@ class ComputerVision extends Provider {
 	/**
 	 * Image types to process.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	private $image_types_to_process = array(
 		'bmp',
@@ -64,6 +64,8 @@ class ComputerVision extends Provider {
 
 	/**
 	 * Renders the provider fields.
+	 *
+	 * @return void
 	 */
 	public function render_provider_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -124,6 +126,8 @@ class ComputerVision extends Provider {
 
 	/**
 	 * Renders fields for the Descriptive Text Feature.
+	 *
+	 * @return void
 	 */
 	public function add_descriptive_text_generation_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -150,6 +154,8 @@ class ComputerVision extends Provider {
 
 	/**
 	 * Renders fields for the Image Tags Feature.
+	 *
+	 * @return void
 	 */
 	public function add_image_tags_generation_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -178,7 +184,7 @@ class ComputerVision extends Provider {
 	 * Returns the default settings for the current provider
 	 * and the settings needed for the feature which uses this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -211,8 +217,8 @@ class ComputerVision extends Provider {
 	/**
 	 * Sanitize the settings for this Provider.
 	 *
-	 * @param array $new_settings The settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings      = $this->feature_instance->get_settings();
@@ -247,6 +253,8 @@ class ComputerVision extends Provider {
 
 	/**
 	 * Register the functionality.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		add_action( 'classifai_retry_get_read_result', array( $this, 'do_read_cron' ), 10, 2 );
@@ -257,6 +265,8 @@ class ComputerVision extends Provider {
 
 	/**
 	 * Callback to get the status of the PDF read with AJAX support.
+	 *
+	 * @return void
 	 */
 	public static function get_read_status_ajax() {
 		if ( ! wp_doing_ajax() ) {
@@ -288,9 +298,9 @@ class ComputerVision extends Provider {
 	/**
 	 * Callback to get the status of the PDF read.
 	 *
-	 * @param array $status Current status.
-	 * @param int   $attachment_id The attachment ID.
-	 * @return array Read and running status.
+	 * @param array<mixed> $status        Current status.
+	 * @param int          $attachment_id The attachment ID.
+	 * @return array<mixed> Read and running status.
 	 */
 	public static function get_read_status( array $status = array(), $attachment_id = null ) {
 		if ( empty( $attachment_id ) || ! is_numeric( $attachment_id ) ) {
@@ -316,6 +326,8 @@ class ComputerVision extends Provider {
 	 *
 	 * @param string $operation_url Operation URL for checking the read status.
 	 * @param int    $attachment_id Attachment ID.
+	 *
+	 * @return void
 	 */
 	public function do_read_cron( string $operation_url, int $attachment_id ) {
 		$feature     = new PDFTextExtraction();
@@ -329,9 +341,9 @@ class ComputerVision extends Provider {
 	 *
 	 * @since 1.5.0
 	 *
-	 * @param array $metadata Attachment metadata.
-	 * @param int   $attachment_id Attachment ID.
-	 * @return array|WP_Error
+	 * @param array<mixed> $metadata      Attachment metadata.
+	 * @param int          $attachment_id Attachment ID.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function smart_crop_image( array $metadata, int $attachment_id ) {
 		if ( ! wp_attachment_is_image( $attachment_id ) ) {
@@ -556,9 +568,9 @@ class ComputerVision extends Provider {
 	/**
 	 * Generate the image tags for the passed in image.
 	 *
-	 * @param string $image_url URL of image to process.
+	 * @param string $image_url     URL of image to process.
 	 * @param int    $attachment_id Post ID for the attachment.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function generate_image_tags( string $image_url, int $attachment_id ) {
 		if ( ! wp_attachment_is_image( $attachment_id ) ) {
@@ -728,7 +740,7 @@ class ComputerVision extends Provider {
 	/**
 	 * Authenticates our credentials.
 	 *
-	 * @param array $settings Settings being saved.
+	 * @param array<mixed> $settings Settings being saved.
 	 * @return bool|WP_Error
 	 */
 	protected function authenticate_credentials( array $settings = array() ) {
@@ -763,10 +775,10 @@ class ComputerVision extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $attachment_id The attachment ID we're processing.
-	 * @param string $route_to_call The name of the route we're going to be processing.
-	 * @param array  $args          Optional arguments to pass to the route.
-	 * @return array|string|WP_Error|null
+	 * @param int          $attachment_id The attachment ID we're processing.
+	 * @param string       $route_to_call The name of the route we're going to be processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return array<mixed>|string|WP_Error|null
 	 */
 	public function rest_endpoint_callback( $attachment_id, string $route_to_call = '', array $args = array() ) {
 		// Check to be sure the post both exists and is an attachment.
@@ -843,9 +855,9 @@ class ComputerVision extends Provider {
 	/**
 	 * Filter the SQL clauses of an attachment query to include tags and alt text.
 	 *
-	 * @param array $clauses An array including WHERE, GROUP BY, JOIN, ORDER BY,
+	 * @param array<mixed> $clauses An array including WHERE, GROUP BY, JOIN, ORDER BY,
 	 *                       DISTINCT, fields (SELECT), and LIMITS clauses.
-	 * @return array The modified clauses.
+	 * @return array<mixed> The modified clauses.
 	 */
 	public function filter_attachment_query_keywords( array $clauses ): array {
 		global $wpdb;
@@ -872,7 +884,7 @@ class ComputerVision extends Provider {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$settings          = array();

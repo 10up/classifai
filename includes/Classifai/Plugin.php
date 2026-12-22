@@ -17,22 +17,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Plugin {
 
 	/**
-	 * @var $instance Plugin Singleton plugin instance
+	 * @var Plugin|null Singleton plugin instance
 	 */
 	public static $instance = null;
 
 	/**
-	 * @var array $services The known list of services.
+	 * @var array<mixed> $services The known list of services.
 	 */
 	public $services = array();
 
 	/**
-	 * @var array $admin_helpers Class instances providing features in the admin UI.
+	 * @var array<mixed> $admin_helpers Class instances providing features in the admin UI.
 	 */
 	public $admin_helpers = array();
 
 	/**
 	 * Lazy initialize the plugin
+	 *
+	 * @return Plugin
 	 */
 	public static function get_instance() {
 		if ( is_null( self::$instance ) ) {
@@ -44,6 +46,8 @@ class Plugin {
 
 	/**
 	 * Setup WP hooks
+	 *
+	 * @return void
 	 */
 	public function enable() {
 		add_action( 'init', array( $this, 'init' ), 20 );
@@ -58,6 +62,8 @@ class Plugin {
 
 	/**
 	 * Initializes the ClassifAI plugin modules and support objects.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		/**
@@ -92,6 +98,8 @@ class Plugin {
 
 	/**
 	 * Initialize the Services.
+	 *
+	 * @return void
 	 */
 	public function init_services() {
 		/**
@@ -127,6 +135,8 @@ class Plugin {
 	 * Initiates classes providing admin features.
 	 *
 	 * @since 1.4.0
+	 *
+	 * @return void
 	 */
 	public function init_admin_helpers() {
 		if ( ! empty( $this->admin_helpers ) ) {
@@ -149,6 +159,8 @@ class Plugin {
 
 	/**
 	 * Adds information to the privacy policy.
+	 *
+	 * @return void
 	 */
 	public function add_privacy_policy_content() {
 		$content  = '<p class="privacy-policy-tutorial">' . esc_html__( 'ClassifAI integrates with various AI service providers. We recommend that you are transparent with your users that these AI integrations are in use.', 'classifai' ) . '</p>';
@@ -162,6 +174,8 @@ class Plugin {
 	 * Enqueue the admin scripts.
 	 *
 	 * @since 2.4.0 Use get_asset_info to get the asset version and dependencies.
+	 *
+	 * @return void
 	 */
 	public function enqueue_admin_assets() {
 		$user_profile     = new Admin\UserProfile();
@@ -220,8 +234,8 @@ class Plugin {
 	/**
 	 * Add the action links to the plugin page.
 	 *
-	 * @param array $links The Action links for the plugin.
-	 * @return array
+	 * @param array<mixed> $links The Action links for the plugin.
+	 * @return array<mixed>
 	 */
 	public function filter_plugin_action_links( $links ): array {
 
@@ -301,6 +315,8 @@ Disallow: /
 
 	/**
 	 * Load the Action Scheduler library.
+	 *
+	 * @return void
 	 */
 	public function load_action_scheduler() {
 		$features                 = array(
@@ -371,6 +387,8 @@ Disallow: /
 	 * Migrate the existing settings to v3 if necessary.
 	 *
 	 * @since 3.0.0
+	 *
+	 * @return void
 	 */
 	public function maybe_migrate_to_v3() {
 		$is_migrated = get_option( 'classifai_v3_migration_completed', false );

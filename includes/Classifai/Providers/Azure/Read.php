@@ -33,7 +33,7 @@ class Read {
 	/**
 	 * ComputerVision settings.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	private $settings;
 
@@ -54,9 +54,9 @@ class Read {
 	/**
 	 * Constructor
 	 *
-	 * @param array                                 $settings Computer Vision settings.
+	 * @param array<mixed>                          $settings      Computer Vision settings.
 	 * @param int                                   $attachment_id Attachment ID to process.
-	 * @param \Classifai\Features\PDFTextExtraction $feature Feature instance.
+	 * @param \Classifai\Features\PDFTextExtraction $feature       Feature instance.
 	 */
 	public function __construct( array $settings, int $attachment_id, $feature ) {
 		$this->settings      = $settings;
@@ -219,7 +219,7 @@ class Read {
 	 * Use WP Cron to periodically check the status of the read operation.
 	 *
 	 * @param string $operation_url Operation URL for checking the read status.
-	 * @return WP_Error|null|array
+	 * @return WP_Error|null|array<mixed>
 	 */
 	public function check_read_result( string $operation_url ) {
 		$response = safe_wp_remote_get(
@@ -276,8 +276,8 @@ class Read {
 	/**
 	 * Update document description using text received from Read API.
 	 *
-	 * @param array $data Read result.
-	 * @return WP_Error|array|null
+	 * @param array<mixed> $data Read result.
+	 * @return WP_Error|array<mixed>|null
 	 */
 	public function update_document_description( array $data ) {
 		if ( empty( $data['analyzeResult'] ) || empty( $data['analyzeResult']['readResults'] ) ) {
@@ -333,6 +333,8 @@ class Read {
 	 * Log error to metadata for troubleshooting.
 	 *
 	 * @param WP_Error $error WP_Error object.
+	 *
+	 * @return WP_Error
 	 */
 	private function log_error( WP_Error $error ) {
 		update_post_meta( $this->attachment_id, '_classifai_azure_read_error', $error->get_error_message() );
@@ -345,8 +347,8 @@ class Read {
 	 *
 	 * @see https://centraluseuap.dev.cognitive.microsoft.com/docs/services/computer-vision-v3-2/operations/5d9869604be85dee480c8750
 	 *
-	 * @param array $data Response body of the read result.
-	 * @return array
+	 * @param array<mixed> $data Response body of the read result.
+	 * @return array<mixed>
 	 */
 	private function update_status( array $data ): array {
 		update_post_meta( $this->attachment_id, '_classifai_azure_read_status', $data );

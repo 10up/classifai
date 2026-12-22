@@ -65,7 +65,7 @@ class ChatGPT extends Provider {
 	/**
 	 * Image types to process.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	private $image_types_to_process = array(
 		'gif',
@@ -85,6 +85,8 @@ class ChatGPT extends Provider {
 
 	/**
 	 * Render the provider fields.
+	 *
+	 * @return void
 	 */
 	public function render_provider_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -148,7 +150,7 @@ class ChatGPT extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -185,8 +187,8 @@ class ChatGPT extends Provider {
 	/**
 	 * Sanitize the settings for this provider.
 	 *
-	 * @param array $new_settings The settings array.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings array.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings         = $this->feature_instance->get_settings();
@@ -208,7 +210,7 @@ class ChatGPT extends Provider {
 	/**
 	 * Sanitize the API key.
 	 *
-	 * @param array $new_settings The settings array.
+	 * @param array<mixed> $new_settings The settings array.
 	 * @return string
 	 */
 	public function sanitize_api_key( array $new_settings ): string {
@@ -219,10 +221,10 @@ class ChatGPT extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id The Post ID we're processing.
-	 * @param string $route_to_call The route we are processing.
-	 * @param array  $args Optional arguments to pass to the route.
-	 * @return string|array|WP_Error
+	 * @param int          $post_id       The Post ID we're processing.
+	 * @param string       $route_to_call The route we are processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return string|array<mixed>|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id = 0, string $route_to_call = '', array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -264,8 +266,8 @@ class ChatGPT extends Provider {
 	/**
 	 * Generate descriptive text of an image.
 	 *
-	 * @param int   $post_id The attachment ID we're processing.
-	 * @param array $args Optional arguments.
+	 * @param int          $post_id The attachment ID we're processing.
+	 * @param array<mixed> $args    Optional arguments.
 	 * @return string|WP_Error
 	 */
 	public function generate_descriptive_text( int $post_id = 0, array $args = array() ) {
@@ -365,8 +367,8 @@ class ChatGPT extends Provider {
 	/**
 	 * Extract text out of an image.
 	 *
-	 * @param int   $post_id Post ID for the attachment.
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id Post ID for the attachment.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
 	public function ocr_processing( int $post_id = 0, array $args = array() ) {
@@ -476,8 +478,8 @@ class ChatGPT extends Provider {
 	/**
 	 * Generate tags for an image.
 	 *
-	 * @param int   $post_id Post ID for the attachment.
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id Post ID for the attachment.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
 	public function generate_image_tags( int $post_id = 0, array $args = array() ) {
@@ -619,8 +621,8 @@ class ChatGPT extends Provider {
 	/**
 	 * Generate an excerpt using ChatGPT.
 	 *
-	 * @param int   $post_id The Post ID we're processing.
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
 	public function generate_excerpt( int $post_id = 0, array $args = array() ) {
@@ -731,8 +733,8 @@ class ChatGPT extends Provider {
 	/**
 	 * Generate titles using ChatGPT.
 	 *
-	 * @param int   $post_id The Post Id we're processing.
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post Id we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
 	public function generate_titles( int $post_id = 0, array $args = array() ) {
@@ -843,8 +845,8 @@ class ChatGPT extends Provider {
 	/**
 	 * Resizes content.
 	 *
-	 * @param int   $post_id The Post Id we're processing.
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post Id we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
 	public function resize_content( int $post_id, array $args = array() ) {
@@ -949,8 +951,8 @@ class ChatGPT extends Provider {
 	/**
 	 * Generate key takeaways from content.
 	 *
-	 * @param int   $post_id The Post ID we're processing.
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
 	public function generate_key_takeaways( int $post_id = 0, array $args = array() ) {
@@ -1120,8 +1122,8 @@ class ChatGPT extends Provider {
 	/**
 	 * Generate content.
 	 *
-	 * @param int   $post_id The Post ID we're processing.
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
 	public function generate_content( int $post_id = 0, array $args = array() ) {
@@ -1318,8 +1320,8 @@ class ChatGPT extends Provider {
 	/**
 	 * Get the proper sized image URL for the attachment ID.
 	 *
-	 * @param int   $attachment_id The attachment ID.
-	 * @param array $args Arguments passed in.
+	 * @param int          $attachment_id The attachment ID.
+	 * @param array<mixed> $args          Arguments passed in.
 	 * @return string|WP_Error
 	 */
 	public function get_image_url( int $attachment_id, array $args = array() ) {
@@ -1393,7 +1395,7 @@ class ChatGPT extends Provider {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$settings          = $this->feature_instance->get_settings();

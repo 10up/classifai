@@ -52,7 +52,7 @@ abstract class Feature {
 	/**
 	 * User role array.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	public $roles = array();
 
@@ -76,6 +76,8 @@ abstract class Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		add_action( 'admin_init', array( $this, 'setup_roles' ) );
@@ -96,12 +98,16 @@ abstract class Feature {
 	 * Setup any hooks the feature needs.
 	 *
 	 * Only fires if the feature is enabled, configured and user has access.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 	}
 
 	/**
 	 * Assigns user roles to the $roles array.
+	 *
+	 * @return void
 	 */
 	public function setup_roles() {
 		if ( ! function_exists( 'get_editable_roles' ) ) {
@@ -140,7 +146,7 @@ abstract class Feature {
 	/**
 	 * Returns the roles for the feature.
 	 *
-	 * @return array Array of roles.
+	 * @return array<mixed> Array of roles.
 	 */
 	public function get_roles(): array {
 		return $this->roles;
@@ -170,6 +176,8 @@ abstract class Feature {
 
 	/**
 	 * Registers the plugin area script.
+	 *
+	 * @return void
 	 */
 	public function register_plugin_area_script() {
 		wp_register_script(
@@ -185,6 +193,8 @@ abstract class Feature {
 	 * Set up the fields for each section.
 	 *
 	 * @internal
+	 *
+	 * @return void
 	 */
 	public function setup_fields_sections() {
 		$settings = $this->get_settings();
@@ -232,6 +242,8 @@ abstract class Feature {
 
 	/**
 	 * Add any needed custom fields.
+	 *
+	 * @return void
 	 */
 	public function add_custom_settings_fields() {
 	}
@@ -243,7 +255,7 @@ abstract class Feature {
 	 * Provider specific settings should be nested under the provider key.
 	 *
 	 * @internal
-	 * @return array
+	 * @return array<mixed>
 	 */
 	protected function get_default_settings(): array {
 		$shared_defaults   = array(
@@ -281,8 +293,8 @@ abstract class Feature {
 	 * Sanitizes the settings before saving.
 	 *
 	 * @internal
-	 * @param array $settings The settings to be sanitized on save.
-	 * @return array
+	 * @param array<mixed> $settings The settings to be sanitized on save.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $settings ): array {
 		$new_settings     = $settings;
@@ -355,8 +367,8 @@ abstract class Feature {
 	/**
 	 * Sanitize the default feature settings.
 	 *
-	 * @param array $settings Settings to sanitize.
-	 * @return array
+	 * @param array<mixed> $settings Settings to sanitize.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $settings ): array {
 		return $settings;
@@ -364,6 +376,8 @@ abstract class Feature {
 
 	/**
 	 * Registers the settings for the feature.
+	 *
+	 * @return void
 	 */
 	public function register_setting() {
 		register_setting(
@@ -410,7 +424,7 @@ abstract class Feature {
 	/**
 	 * Returns the default settings for the provider selected for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_provider_default_settings(): array {
 		$provider_settings = array();
@@ -429,7 +443,7 @@ abstract class Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	abstract public function get_feature_default_settings(): array;
 
@@ -438,6 +452,8 @@ abstract class Feature {
 	 *
 	 * Will add a field to choose the provider and any
 	 * fields the selected provider has registered.
+	 *
+	 * @return void
 	 */
 	public function add_provider_fields() {
 		$settings = $this->get_settings();
@@ -469,9 +485,9 @@ abstract class Feature {
 	 *
 	 * @internal
 	 *
-	 * @param array $settings  Settings data from the database.
-	 * @param array $defaults  Default feature and providers settings data.
-	 * @return array
+	 * @param array<mixed> $settings Settings data from the database.
+	 * @param array<mixed> $defaults Default feature and providers settings data.
+	 * @return array<mixed>
 	 */
 	protected function merge_settings( array $settings = array(), array $defaults = array() ): array {
 		foreach ( $defaults as $key => $value ) {
@@ -492,7 +508,7 @@ abstract class Feature {
 	/**
 	 * Returns the providers supported by the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_providers(): array {
 		/**
@@ -513,6 +529,8 @@ abstract class Feature {
 
 	/**
 	 * Resets settings for the provider.
+	 *
+	 * @return void
 	 */
 	public function reset_settings() {
 		update_option( $this->get_option_name(), $this->get_default_settings() );
@@ -521,7 +539,9 @@ abstract class Feature {
 	/**
 	 * Updates the settings for the feature.
 	 *
-	 * @param array $new_settings New settings to update.
+	 * @param array<mixed> $new_settings New settings to update.
+	 *
+	 * @return void
 	 */
 	public function update_settings( array $new_settings ) {
 		$settings = $this->get_settings();
@@ -536,6 +556,8 @@ abstract class Feature {
 
 	/**
 	 * Add settings fields for Role/User based access.
+	 *
+	 * @return void
 	 */
 	protected function add_access_control_fields() {
 		$settings = $this->get_settings();
@@ -588,7 +610,9 @@ abstract class Feature {
 	/**
 	 * Generic text input field callback
 	 *
-	 * @param array $args The args passed to add_settings_field.
+	 * @param array<mixed> $args The args passed to add_settings_field.
+	 *
+	 * @return void
 	 */
 	public function render_input( array $args ) {
 		$option_index  = isset( $args['option_index'] ) ? $args['option_index'] : false;
@@ -661,8 +685,8 @@ abstract class Feature {
 	 *
 	 * @since 3.9.0
 	 *
-	 * @param string $name The prompt file name without extension. Default 'default'.
-	 * @param array  $data Optional. Variables exposed to the prompt file.
+	 * @param string       $name The prompt file name without extension. Default 'default'.
+	 * @param array<mixed> $data Optional. Variables exposed to the prompt file.
 	 * @return string The prompt text, or an empty string if the file is missing.
 	 */
 	public function get_prompt( string $name = 'default', array $data = array() ): string {
@@ -712,7 +736,9 @@ abstract class Feature {
 	 *
 	 * @since 2.4.0
 	 *
-	 * @param array $args The args passed to add_settings_field.
+	 * @param array<mixed> $args The args passed to add_settings_field.
+	 *
+	 * @return void
 	 */
 	public function render_prompt_repeater_field( array $args ) {
 		$option_index      = $args['option_index'] ?? false;
@@ -814,7 +840,9 @@ abstract class Feature {
 	/**
 	 * Renders a select menu
 	 *
-	 * @param array $args The args passed to add_settings_field.
+	 * @param array<mixed> $args The args passed to add_settings_field.
+	 *
+	 * @return void
 	 */
 	public function render_select( array $args ) {
 		$option_index  = isset( $args['option_index'] ) ? $args['option_index'] : false;
@@ -847,7 +875,9 @@ abstract class Feature {
 	/**
 	 * Render a group of checkboxes.
 	 *
-	 * @param array $args The args passed to add_settings_field.
+	 * @param array<mixed> $args The args passed to add_settings_field.
+	 *
+	 * @return void
 	 */
 	public function render_checkbox_group( array $args = array() ) {
 		$option_index  = isset( $args['option_index'] ) ? $args['option_index'] : false;
@@ -898,7 +928,9 @@ abstract class Feature {
 	/**
 	 * Renders the checkbox group for 'Generate descriptive text' setting.
 	 *
-	 * @param array $args The args passed to add_settings_field.
+	 * @param array<mixed> $args The args passed to add_settings_field.
+	 *
+	 * @return void
 	 */
 	public function render_auto_caption_fields( array $args ) {
 		$setting_index = $this->get_settings();
@@ -957,7 +989,9 @@ abstract class Feature {
 	/**
 	 * Render a group of radio.
 	 *
-	 * @param array $args The args passed to add_settings_field.
+	 * @param array<mixed> $args The args passed to add_settings_field.
+	 *
+	 * @return void
 	 */
 	public function render_radio_group( array $args = array() ) {
 		$option_index  = isset( $args['option_index'] ) ? $args['option_index'] : false;
@@ -1000,7 +1034,9 @@ abstract class Feature {
 	/**
 	 * Render allowed users input field.
 	 *
-	 * @param array $args The args passed to add_settings_field.
+	 * @param array<mixed> $args The args passed to add_settings_field.
+	 *
+	 * @return void
 	 */
 	public function render_allowed_users( array $args = array() ) {
 		$setting_index = $this->get_settings();
@@ -1156,7 +1192,7 @@ abstract class Feature {
 	/**
 	 * The list of post types that are supported.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_supported_post_types(): array {
 		$settings   = $this->get_settings();
@@ -1188,7 +1224,7 @@ abstract class Feature {
 	/**
 	 * The list of post statuses that are supported.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_supported_post_statuses(): array {
 		$settings      = $this->get_settings();
@@ -1220,8 +1256,8 @@ abstract class Feature {
 	/**
 	 * Return the list of taxonomies for the feature settings.
 	 *
-	 * @param array $post_types Array of post types to filter taxonomies by, leave empty to get all taxonomies.
-	 * @return array
+	 * @param array<mixed> $post_types Array of post types to filter taxonomies by, leave empty to get all taxonomies.
+	 * @return array<mixed>
 	 */
 	public function get_taxonomies( array $post_types = array() ): array {
 		$taxonomies = get_taxonomies( array(), 'objects' );
@@ -1262,8 +1298,8 @@ abstract class Feature {
 	 *
 	 * @internal
 	 *
-	 * @param array $services Array of provider classes.
-	 * @return array
+	 * @param array<mixed> $services Array of provider classes.
+	 * @return array<mixed>
 	 */
 	protected function get_provider_instances( array $services ): array {
 		$provider_instances = array();
@@ -1377,7 +1413,7 @@ abstract class Feature {
 	/**
 	 * Returns an array of feature-level debug info.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$feature_settings = $this->get_settings();
@@ -1429,7 +1465,7 @@ abstract class Feature {
 	/**
 	 * Returns the data attribute string for an input.
 	 *
-	 * @param array $args The args passed to add_settings_field.
+	 * @param array<mixed> $args The args passed to add_settings_field.
 	 * @return string
 	 */
 	protected function get_data_attribute( array $args ): string {
@@ -1449,6 +1485,8 @@ abstract class Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {}
 

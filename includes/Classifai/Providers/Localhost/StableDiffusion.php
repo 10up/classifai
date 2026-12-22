@@ -44,6 +44,8 @@ class StableDiffusion extends Provider {
 
 	/**
 	 * Register what we need for the provider.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		$feature = new ImageGeneration();
@@ -62,7 +64,7 @@ class StableDiffusion extends Provider {
 	/**
 	 * Returns the image size options.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public static function get_image_size_options(): array {
 		$options = array(
@@ -90,7 +92,7 @@ class StableDiffusion extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		return array(
@@ -107,8 +109,8 @@ class StableDiffusion extends Provider {
 	/**
 	 * Sanitize the settings for this Provider.
 	 *
-	 * @param array $new_settings The settings array.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings array.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings = $this->feature_instance->get_settings();
@@ -164,8 +166,8 @@ class StableDiffusion extends Provider {
 	/**
 	 * Register additional REST arguments for the provider.
 	 *
-	 * @param array $args Existing REST arguments.
-	 * @return array
+	 * @param array<mixed> $args Existing REST arguments.
+	 * @return array<mixed>
 	 */
 	public function register_rest_args( array $args = array() ): array {
 		$provider_args = array(
@@ -208,8 +210,8 @@ class StableDiffusion extends Provider {
 	/**
 	 * Connects to Stable Diffusion and retrieves supported models.
 	 *
-	 * @param array $args Overridable args.
-	 * @return array
+	 * @param array<mixed> $args Overridable args.
+	 * @return array<mixed>
 	 */
 	public function get_models( array $args = array() ): array {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -264,9 +266,9 @@ class StableDiffusion extends Provider {
 	/**
 	 * Entry point for the generate-image REST endpoint.
 	 *
-	 * @param string $prompt The prompt used to generate an image.
-	 * @param array  $args Optional arguments passed to endpoint.
-	 * @return array|WP_Error
+	 * @param string       $prompt The prompt used to generate an image.
+	 * @param array<mixed> $args   Optional arguments passed to endpoint.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function generate_image( string $prompt = '', array $args = array() ) {
 		if ( ! $prompt ) {
@@ -363,10 +365,10 @@ class StableDiffusion extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param string $prompt The prompt used to generate an image.
-	 * @param string $route_to_call The name of the route we're going to be processing.
-	 * @param array  $args          Optional arguments to pass to the route.
-	 * @return string|array|WP_Error
+	 * @param string       $prompt        The prompt used to generate an image.
+	 * @param string       $route_to_call The name of the route we're going to be processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return string|array<mixed>|WP_Error
 	 */
 	public function rest_endpoint_callback( $prompt = '', string $route_to_call = '', array $args = array() ) {
 		$route_to_call = strtolower( $route_to_call );
@@ -406,7 +408,7 @@ class StableDiffusion extends Provider {
 	 * Get the dimensions from the size.
 	 *
 	 * @param string $size The size.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_dimensions_from_size( string $size ): array {
 		$dimensions = explode( 'x', $size );

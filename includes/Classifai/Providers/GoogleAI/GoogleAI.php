@@ -22,9 +22,9 @@ trait GoogleAI {
 	/**
 	 * Sanitize the API key, showing an error message if needed.
 	 *
-	 * @param array $new_settings Incoming settings, if any.
-	 * @param array $settings     Current settings, if any.
-	 * @return array
+	 * @param array<mixed> $new_settings Incoming settings, if any.
+	 * @param array<mixed> $settings     Current settings, if any.
+	 * @return array<mixed>
 	 */
 	public function sanitize_api_key_settings( array $new_settings = array(), array $settings = array() ): array {
 		$authenticated = $this->authenticate_credentials( $new_settings );
@@ -54,7 +54,7 @@ trait GoogleAI {
 	/**
 	 * Authenticate our credentials.
 	 *
-	 * @param array $settings Settings being saved.
+	 * @param array<mixed> $settings Settings being saved.
 	 * @return bool|WP_Error
 	 */
 	public function authenticate_credentials( array $settings = array() ) {
@@ -68,8 +68,8 @@ trait GoogleAI {
 	/**
 	 * Get the available models.
 	 *
-	 * @param array $settings Settings being saved.
-	 * @return array|WP_Error
+	 * @param array<mixed> $settings Settings being saved.
+	 * @return array<mixed>|WP_Error
 	 */
 	protected function get_models( array $settings = array() ) {
 		// Make request to ensure credentials work.

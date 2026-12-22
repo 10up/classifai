@@ -41,7 +41,7 @@ class ImageProcessing extends Service {
 	/**
 	 * Map of Feature ID => run type for the async-capable image features.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	const ASYNC_FEATURES = array(
 		DescriptiveTextGenerator::ID => 'descriptive_text',
@@ -63,6 +63,8 @@ class ImageProcessing extends Service {
 
 	/**
 	 * Register the Image Tags taxonomy along with
+	 *
+	 * @return void
 	 */
 	public function init() {
 		parent::init();
@@ -80,6 +82,8 @@ class ImageProcessing extends Service {
 	 * Powers the media-modal polling that updates fields without a page reload.
 	 * Returns, per run type, the current status plus the canonical saved values
 	 * so the UI can populate fields when a job completes.
+	 *
+	 * @return void
 	 */
 	public function get_image_process_status_ajax() {
 		if ( ! wp_doing_ajax() ) {
@@ -138,7 +142,7 @@ class ImageProcessing extends Service {
 	/**
 	 * Get service providers for Image Processing.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public static function get_service_providers(): array {
 		/**
@@ -170,6 +174,8 @@ class ImageProcessing extends Service {
 	 * Enqueue the script for the media modal.
 	 *
 	 * @since 2.4.0 Use get_asset_info to get the asset version and dependencies.
+	 *
+	 * @return void
 	 */
 	public function enqueue_media_scripts() {
 		wp_enqueue_script(
@@ -196,6 +202,8 @@ class ImageProcessing extends Service {
 
 	/**
 	 * Register a common image tag taxonomy
+	 *
+	 * @return void
 	 */
 	protected function register_image_tags_taxonomy() {
 		$tax = new ImageTagTaxonomy();
@@ -206,8 +214,8 @@ class ImageProcessing extends Service {
 	/**
 	 * Removes the UI on attachment modals for all taxonomies introduced by this plugin.
 	 *
-	 * @param array $form_fields The forms fields being rendered on the modal.
-	 * @return array
+	 * @param array<mixed> $form_fields The forms fields being rendered on the modal.
+	 * @return array<mixed>
 	 */
 	public function custom_fields_edit( array $form_fields ): array {
 		unset( $form_fields['classifai-image-tags'] );

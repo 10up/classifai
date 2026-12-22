@@ -28,7 +28,7 @@ class ProviderProfiles {
 	 * Grouped profiles (OpenAI, Ollama, ElevenLabs, Google AI) share credentials.
 	 * Ungrouped (e.g. Azure, AWS) use distinct endpoint/key per capability.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	private static $profiles = array(
 		'openai'                  => array(
@@ -133,7 +133,7 @@ class ProviderProfiles {
 	/**
 	 * Get all profile definitions.
 	 *
-	 * @return array Associative array of profile_id =>
+	 * @return array<mixed> Associative array of profile_id =>
 	 * [ 'provider_ids', 'credential_fields' ].
 	 */
 	public static function get_all_profiles(): array {
@@ -171,7 +171,7 @@ class ProviderProfiles {
 	 * Get Provider IDs that belong to a profile.
 	 *
 	 * @param string $profile_id Profile ID.
-	 * @return array List of Provider IDs.
+	 * @return array<mixed> List of Provider IDs.
 	 */
 	public static function get_provider_ids_for_profile( string $profile_id ): array {
 		$profiles = self::get_all_profiles();
@@ -182,7 +182,7 @@ class ProviderProfiles {
 	 * Get credential field names for a profile (keys to store/merge).
 	 *
 	 * @param string $profile_id Profile ID.
-	 * @return array List of field names.
+	 * @return array<mixed> List of field names.
 	 */
 	public static function get_credential_fields( string $profile_id ): array {
 		$profiles = self::get_all_profiles();
@@ -193,7 +193,7 @@ class ProviderProfiles {
 	 * Get sensitive field names for a profile.
 	 *
 	 * @param string $profile_id Profile ID.
-	 * @return array List of field names.
+	 * @return array<mixed> List of field names.
 	 */
 	public static function get_sensitive_fields( string $profile_id ): array {
 		$profiles = self::get_all_profiles();

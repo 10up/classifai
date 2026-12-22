@@ -34,7 +34,7 @@ class SmartCropping {
 	 *
 	 * @since 1.5.0
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	private $settings;
 
@@ -43,7 +43,7 @@ class SmartCropping {
 	 *
 	 * @since 1.5.0
 	 *
-	 * @param array $settings Computer Vision settings.
+	 * @param array<mixed> $settings Computer Vision settings.
 	 */
 	public function __construct( array $settings ) {
 		$this->settings = $settings;
@@ -121,9 +121,9 @@ class SmartCropping {
 	/**
 	 * Generate cropped image sizes.
 	 *
-	 * @param array $metadata Image attachment metadata.
-	 * @param int   $attachment_id Attachment ID.
-	 * @return array|\WP_Error
+	 * @param array<mixed> $metadata      Image attachment metadata.
+	 * @param int          $attachment_id Attachment ID.
+	 * @return array<mixed>|\WP_Error
 	 */
 	public function generate_cropped_images( array $metadata, int $attachment_id ) {
 		$cropped_images = array();
@@ -163,8 +163,8 @@ class SmartCropping {
 	 *
 	 * @since 1.5.0.
 	 *
-	 * @param int   $attachment_id Attachment ID.
-	 * @param array $size_data Attachment metadata size data.
+	 * @param int          $attachment_id Attachment ID.
+	 * @param array<mixed> $size_data     Attachment metadata size data.
 	 * @return string|\WP_Error
 	 */
 	public function get_cropped_thumbnail( int $attachment_id, array $size_data ) {
@@ -225,7 +225,7 @@ class SmartCropping {
 	 *
 	 * @since 1.5.0
 	 *
-	 * @param array $data Data for an attachment image size.
+	 * @param array<mixed> $data Data for an attachment image size.
 	 * @return string|\WP_Error
 	 */
 	public function request_cropped_thumbnail( array $data ) {

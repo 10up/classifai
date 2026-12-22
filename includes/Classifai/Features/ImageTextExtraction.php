@@ -57,6 +57,8 @@ class ImageTextExtraction extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -98,6 +100,8 @@ class ImageTextExtraction extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'rest_api_init', array( $this, 'add_ocr_data_to_api_response' ) );
@@ -112,6 +116,8 @@ class ImageTextExtraction extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -185,9 +191,9 @@ class ImageTextExtraction extends Feature {
 	/**
 	 * Generate the tags for the image being uploaded.
 	 *
-	 * @param array $metadata      The metadata for the image.
-	 * @param int   $attachment_id Post ID for the attachment.
-	 * @return array
+	 * @param array<mixed> $metadata      The metadata for the image.
+	 * @param int          $attachment_id Post ID for the attachment.
+	 * @return array<mixed>
 	 */
 	public function generate_ocr_text( array $metadata, int $attachment_id ): array {
 		$mode = $this->get_processing_mode();
@@ -212,8 +218,10 @@ class ImageTextExtraction extends Feature {
 	/**
 	 * Save the OCR text.
 	 *
-	 * @param string $result The result to save.
+	 * @param string $result        The result to save.
 	 * @param int    $attachment_id The attachment ID.
+	 *
+	 * @return void
 	 */
 	public function save( string $result, int $attachment_id ) {
 		$content = get_the_content( null, false, $attachment_id );
@@ -247,6 +255,8 @@ class ImageTextExtraction extends Feature {
 
 	/**
 	 * Include classifai_computer_vision_ocr in API response.
+	 *
+	 * @return void
 	 */
 	public function add_ocr_data_to_api_response() {
 		register_rest_field(
@@ -266,6 +276,8 @@ class ImageTextExtraction extends Feature {
 
 	/**
 	 * Enqueue the editor scripts.
+	 *
+	 * @return void
 	 */
 	public function enqueue_editor_assets() {
 		wp_enqueue_script(
@@ -281,6 +293,8 @@ class ImageTextExtraction extends Feature {
 	 * Adds a meta box for rescanning options if the settings are configured.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function setup_attachment_meta_box( \WP_Post $post ) {
 		global $wp_meta_boxes;
@@ -312,6 +326,8 @@ class ImageTextExtraction extends Feature {
 	 * Render the meta box.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function attachment_data_meta_box( \WP_Post $post ) {
 		/**
@@ -330,6 +346,8 @@ class ImageTextExtraction extends Feature {
 	 * Display meta data.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function attachment_data_meta_box_content( \WP_Post $post ) {
 		$ocr = get_post_meta( $post->ID, 'classifai_computer_vision_ocr', true ) ? __( 'Rescan for text', 'classifai' ) : __( 'Scan image for text', 'classifai' );
@@ -350,6 +368,8 @@ class ImageTextExtraction extends Feature {
 	 * Determine if we need to rescan the image.
 	 *
 	 * @param int $attachment_id Attachment ID.
+	 *
+	 * @return void
 	 */
 	public function maybe_rescan_image( int $attachment_id ) {
 		if ( clean_input( 'rescan-ocr' ) ) {
@@ -421,9 +441,9 @@ class ImageTextExtraction extends Feature {
 	/**
 	 * Adds the rescan buttons to the media modal.
 	 *
-	 * @param array         $form_fields Array of fields.
+	 * @param array<mixed>  $form_fields Array of fields.
 	 * @param \WP_Post|null $post        Post object for the attachment being viewed.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function add_rescan_button_to_media_modal( array $form_fields, ?\WP_Post $post ): array {
 		if ( null === $post || ! $this->is_feature_enabled() || ! wp_attachment_is_image( $post ) ) {
@@ -454,7 +474,7 @@ class ImageTextExtraction extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -466,8 +486,8 @@ class ImageTextExtraction extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$settings = $this->get_settings();
@@ -493,7 +513,7 @@ class ImageTextExtraction extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_computer_vision', array() );

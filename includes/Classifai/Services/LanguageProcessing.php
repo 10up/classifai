@@ -26,7 +26,7 @@ class LanguageProcessing extends Service {
 	/**
 	 * Get service providers for Language Processing.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public static function get_service_providers(): array {
 		/**

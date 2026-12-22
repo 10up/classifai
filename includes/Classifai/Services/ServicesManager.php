@@ -20,12 +20,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 class ServicesManager {
 
 	/**
-	 * @var array List of registered services
+	 * @var array<mixed> List of registered services
 	 */
 	public $services = array();
 
 	/**
-	 * @var array List of class instances being managed.
+	 * @var array<mixed> List of class instances being managed.
 	 */
 	public $service_classes;
 
@@ -42,7 +42,7 @@ class ServicesManager {
 	/**
 	 * ServicesManager constructor.
 	 *
-	 * @param array $services The list of services available.
+	 * @param array<mixed> $services The list of services available.
 	 */
 	public function __construct( array $services = array() ) {
 		$this->services        = $services;
@@ -52,6 +52,8 @@ class ServicesManager {
 
 	/**
 	 * Register the actions required for the settings page.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		add_filter( 'language_processing_features', array( $this, 'register_language_processing_features' ) );
@@ -79,8 +81,8 @@ class ServicesManager {
 	/**
 	 * Registers features under the Language Processing Service.
 	 *
-	 * @param array $features The list of features to be registered.
-	 * @return array
+	 * @param array<mixed> $features The list of features to be registered.
+	 * @return array<mixed>
 	 */
 	public function register_language_processing_features( array $features ): array {
 		$core_features = array(
@@ -107,8 +109,8 @@ class ServicesManager {
 	/**
 	 * Registers features under the Image Processing Service.
 	 *
-	 * @param array $features The list of features to be registered.
-	 * @return array
+	 * @param array<mixed> $features The list of features to be registered.
+	 * @return array<mixed>
 	 */
 	public function register_image_processing_features( array $features ): array {
 		$core_features = array(
@@ -130,8 +132,8 @@ class ServicesManager {
 	/**
 	 * Registers features under the Recommendation Service.
 	 *
-	 * @param array $features The list of features to be registered.
-	 * @return array
+	 * @param array<mixed> $features The list of features to be registered.
+	 * @return array<mixed>
 	 */
 	public function register_recommendation_service_features( array $features ): array {
 		$core_features = array(
@@ -148,8 +150,8 @@ class ServicesManager {
 	/**
 	 * Registers Features under the Usage Tracking Service.
 	 *
-	 * @param array $features The list of Features to be registered.
-	 * @return array
+	 * @param array<mixed> $features The list of Features to be registered.
+	 * @return array<mixed>
 	 */
 	public function register_usage_tracking_features( array $features ): array {
 		$core_features = array(
@@ -192,6 +194,8 @@ class ServicesManager {
 
 	/**
 	 * Create the settings pages.
+	 *
+	 * @return void
 	 */
 	public function do_settings() {
 		add_action( 'admin_menu', array( $this, 'register_admin_menu_item' ) );
@@ -201,6 +205,8 @@ class ServicesManager {
 
 	/**
 	 * Register the settings and sanitization callback method.
+	 *
+	 * @return void
 	 */
 	public function register_settings() {
 		register_setting( 'classifai_settings', 'classifai_settings', array( $this, 'sanitize_settings' ) );
@@ -210,7 +216,7 @@ class ServicesManager {
 	 * Sanitize settings.
 	 *
 	 * @param mixed $settings The settings to be sanitized.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( $settings ): array {
 		$new_settings = array();
@@ -244,6 +250,8 @@ class ServicesManager {
 
 	/**
 	 * Setup fields
+	 *
+	 * @return void
 	 */
 	public function setup_fields_sections() {
 		add_settings_section( 'classifai_settings', 'ClassifAI Settings', '__return_null', 'classifai_settings' );
@@ -278,6 +286,8 @@ class ServicesManager {
 
 	/**
 	 * Render the email field
+	 *
+	 * @return void
 	 */
 	public function render_email_field() {
 		$email = $this->get_settings( 'email' );
@@ -288,6 +298,8 @@ class ServicesManager {
 
 	/**
 	 * Render the password field
+	 *
+	 * @return void
 	 */
 	public function render_password_field() {
 		$license_key = $this->get_settings( 'license_key' );
@@ -304,6 +316,8 @@ class ServicesManager {
 
 	/**
 	 * Initialize the services.
+	 *
+	 * @return void
 	 */
 	protected function register_services() {
 		foreach ( $this->service_classes as $service_class ) {
@@ -313,6 +327,8 @@ class ServicesManager {
 
 	/**
 	 * Helper to return the $menu title
+	 *
+	 * @return void
 	 */
 	protected function get_menu_title() {
 		$registration_settings = get_option( 'classifai_settings' );
@@ -330,7 +346,7 @@ class ServicesManager {
 	/**
 	 * Return the list of registered services.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_services(): array {
 		return $this->services;
@@ -338,6 +354,8 @@ class ServicesManager {
 
 	/**
 	 * Register a sub page.
+	 *
+	 * @return void
 	 */
 	public function register_admin_menu_item() {
 		add_submenu_page(
@@ -352,6 +370,8 @@ class ServicesManager {
 
 	/**
 	 * Render the main settings page for the Classifai plugin.
+	 *
+	 * @return void
 	 */
 	public function render_settings_page() {
 
@@ -426,9 +446,9 @@ class ServicesManager {
 	 *
 	 * @since 1.4.0
 	 *
-	 * @param array      $debug_information Array of lines representing debug information.
-	 * @param array|null $settings Settings array. If empty, will be fetched.
-	 * @return array Array with lines added.
+	 * @param array<mixed>      $debug_information Array of lines representing debug information.
+	 * @param array<mixed>|null $settings          Settings array. If empty, will be fetched.
+	 * @return array<mixed> Array with lines added.
 	 */
 	public function add_debug_information( array $debug_information, $settings = null ): array {
 		if ( is_null( $settings ) ) {

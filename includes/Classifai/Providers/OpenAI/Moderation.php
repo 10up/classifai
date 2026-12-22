@@ -67,12 +67,16 @@ class Moderation extends Provider {
 
 	/**
 	 * Register what we need for the provider.
+	 *
+	 * @return void
 	 */
 	public function register() {
 	}
 
 	/**
 	 * Render the provider fields.
+	 *
+	 * @return void
 	 */
 	public function render_provider_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -113,7 +117,7 @@ class Moderation extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -127,8 +131,8 @@ class Moderation extends Provider {
 	/**
 	 * Sanitize the settings for this provider.
 	 *
-	 * @param array $new_settings The settings array.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings array.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings         = $this->feature_instance->get_settings();
@@ -143,7 +147,7 @@ class Moderation extends Provider {
 	/**
 	 * Sanitize the API key.
 	 *
-	 * @param array $new_settings The settings array.
+	 * @param array<mixed> $new_settings The settings array.
 	 * @return string
 	 */
 	public function sanitize_api_key( array $new_settings ): string {
@@ -154,10 +158,10 @@ class Moderation extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $item_id The item ID we're processing.
-	 * @param string $route_to_call The route we are processing.
-	 * @param array  $args Optional arguments to pass to the route.
-	 * @return array|WP_Error
+	 * @param int          $item_id       The item ID we're processing.
+	 * @param string       $route_to_call The route we are processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function rest_endpoint_callback( $item_id = 0, string $route_to_call = '', array $args = array() ) {
 		$route_to_call = strtolower( $route_to_call );
@@ -180,7 +184,7 @@ class Moderation extends Provider {
 	 * Send comment to remote service for moderation.
 	 *
 	 * @param int $comment_id Attachment ID to process.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function moderate_comment( int $comment_id = 0 ) {
 		// Ensure we have a valid comment.
@@ -249,7 +253,7 @@ class Moderation extends Provider {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information() {
 		$settings          = $this->feature_instance->get_settings();

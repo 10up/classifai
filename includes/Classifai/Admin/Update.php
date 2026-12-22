@@ -44,6 +44,8 @@ class Update {
 
 	/**
 	 * Prepare the updater and register hooks.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		$this->init();

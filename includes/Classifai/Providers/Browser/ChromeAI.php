@@ -47,6 +47,8 @@ class ChromeAI extends Provider {
 
 	/**
 	 * Render the provider fields.
+	 *
+	 * @return void
 	 */
 	public function render_provider_fields() {
 		do_action( 'classifai_' . static::ID . '_render_provider_fields', $this );
@@ -55,7 +57,7 @@ class ChromeAI extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -68,8 +70,8 @@ class ChromeAI extends Provider {
 	/**
 	 * Sanitize the settings for this provider.
 	 *
-	 * @param array $new_settings The settings array.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings array.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		return $new_settings;
@@ -78,10 +80,10 @@ class ChromeAI extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id The Post ID we're processing.
-	 * @param string $route_to_call The route we are processing.
-	 * @param array  $args Optional arguments to pass to the route.
-	 * @return string|array|WP_Error
+	 * @param int          $post_id       The Post ID we're processing.
+	 * @param string       $route_to_call The route we are processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return string|array<mixed>|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id = 0, string $route_to_call = '', array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -110,9 +112,9 @@ class ChromeAI extends Provider {
 	/**
 	 * Generate an excerpt.
 	 *
-	 * @param int   $post_id The Post ID we're processing.
-	 * @param array $args    Arguments passed in.
-	 * @return array|WP_Error
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function generate_excerpt( int $post_id = 0, array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -199,9 +201,9 @@ class ChromeAI extends Provider {
 	/**
 	 * Generate a title using Chrome AI.
 	 *
-	 * @param int   $post_id The Post Id we're processing.
-	 * @param array $args Arguments passed in.
-	 * @return array|WP_Error
+	 * @param int          $post_id The Post Id we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function generate_title( int $post_id = 0, array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -279,9 +281,9 @@ class ChromeAI extends Provider {
 	/**
 	 * Resizes content.
 	 *
-	 * @param int   $post_id The Post ID we're processing.
-	 * @param array $args Arguments passed in.
-	 * @return array|WP_Error
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function resize_content( int $post_id, array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {

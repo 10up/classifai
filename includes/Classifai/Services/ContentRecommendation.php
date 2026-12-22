@@ -26,7 +26,7 @@ class ContentRecommendation extends Service {
 	/**
 	 * Get service providers for Content Recommendation service.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public static function get_service_providers(): array {
 		/**

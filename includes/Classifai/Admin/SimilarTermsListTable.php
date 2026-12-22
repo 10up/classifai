@@ -68,6 +68,8 @@ class SimilarTermsListTable extends WP_List_Table {
 
 	/**
 	 * Prepares the list of items for displaying.
+	 *
+	 * @return void
 	 */
 	public function prepare_items() {
 		$per_page = $this->get_items_per_page( 'edit_post_per_page' );
@@ -194,7 +196,9 @@ class SimilarTermsListTable extends WP_List_Table {
 	/**
 	 * Handles the term column output.
 	 *
-	 * @param array $item The current term item.
+	 * @param array<mixed> $item The current term item.
+	 *
+	 * @return string
 	 */
 	public function column_term( $item ) {
 		$term               = $item['term'];
@@ -207,7 +211,9 @@ class SimilarTermsListTable extends WP_List_Table {
 	/**
 	 * Handles the similar term column output.
 	 *
-	 * @param array $item The current term item.
+	 * @param array<mixed> $item The current term item.
+	 *
+	 * @return string
 	 */
 	public function column_similar_term( $item ) {
 		$term         = $item['term'];
@@ -219,7 +225,9 @@ class SimilarTermsListTable extends WP_List_Table {
 	/**
 	 * Handles the term actions output.
 	 *
-	 * @param array $item The current term item.
+	 * @param array<mixed> $item The current term item.
+	 *
+	 * @return string
 	 */
 	public function column_actions( $item ) {
 		$term         = $item['term'];
@@ -245,8 +253,10 @@ class SimilarTermsListTable extends WP_List_Table {
 	/**
 	 * Generates content for a single row of the table
 	 *
-	 * @param array  $item        The current item.
-	 * @param string $column_name The current column name.
+	 * @param array<mixed> $item        The current item.
+	 * @param string       $column_name The current column name.
+	 *
+	 * @return string
 	 */
 	protected function column_default( $item, $column_name ) {
 		return esc_html( $item[ $column_name ] );
@@ -284,7 +294,9 @@ class SimilarTermsListTable extends WP_List_Table {
 	/**
 	 * Generates content for a single row of the table.
 	 *
-	 * @param object|array $item The current item.
+	 * @param object|array<mixed> $item The current item.
+	 *
+	 * @return void
 	 */
 	public function single_row( $item ) {
 		$term  = $item['term'];

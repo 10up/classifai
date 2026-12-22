@@ -55,6 +55,8 @@ class AudioTranscriptsGeneration extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -63,6 +65,8 @@ class AudioTranscriptsGeneration extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
@@ -75,6 +79,8 @@ class AudioTranscriptsGeneration extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -151,6 +157,8 @@ class AudioTranscriptsGeneration extends Feature {
 
 	/**
 	 * Enqueue assets.
+	 *
+	 * @return void
 	 */
 	public function enqueue_admin_assets() {
 		wp_enqueue_script(
@@ -165,9 +173,9 @@ class AudioTranscriptsGeneration extends Feature {
 	/**
 	 * Add new buttons to the media modal.
 	 *
-	 * @param array         $form_fields Existing form fields.
+	 * @param array<mixed>  $form_fields Existing form fields.
 	 * @param \WP_Post|null $attachment  Attachment object.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function add_buttons_to_media_modal( array $form_fields, ?\WP_Post $attachment ): array {
 		if ( null === $attachment || ! $this->should_process( $attachment->ID ) ) {
@@ -190,6 +198,8 @@ class AudioTranscriptsGeneration extends Feature {
 	 * Add metabox on single attachment view to allow for transcription.
 	 *
 	 * @param \WP_Post $post Post object.
+	 *
+	 * @return void
 	 */
 	public function setup_attachment_meta_box( \WP_Post $post ) {
 		if ( ! $this->should_process( $post->ID ) ) {
@@ -210,6 +220,8 @@ class AudioTranscriptsGeneration extends Feature {
 	 * Display the attachment meta box.
 	 *
 	 * @param \WP_Post $post Post object.
+	 *
+	 * @return void
 	 */
 	public function attachment_meta_box( \WP_Post $post ) {
 		$text = empty( get_the_content( null, false, $post ) ) ? __( 'Transcribe', 'classifai' ) : __( 'Re-transcribe', 'classifai' );
@@ -282,7 +294,7 @@ class AudioTranscriptsGeneration extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -500,8 +512,8 @@ class AudioTranscriptsGeneration extends Feature {
 	 * ensures the feature is enabled, and checks whether the attachment
 	 * meets the processing criteria (e.g., correct file type and size).
 	 *
-	 * @param int   $attachment_id Attachment post ID.
-	 * @param array $args          Optional arguments to pass to the route.
+	 * @param int          $attachment_id Attachment post ID.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
 	 * @return string|WP_Error Transcription result on success, or WP_Error on failure.
 	 */
 	public function transcribe_from_attachment( int $attachment_id = 0, array $args = array() ) {
@@ -538,8 +550,8 @@ class AudioTranscriptsGeneration extends Feature {
 	 * location and deleted after processing. If it's a local path
 	 * and the file exists, it is processed directly.
 	 *
-	 * @param string $path Absolute local path or remote URL to an audio file.
-	 * @param array  $args  Optional arguments to pass to the route.
+	 * @param string       $path Absolute local path or remote URL to an audio file.
+	 * @param array<mixed> $args Optional arguments to pass to the route.
 	 * @return string|WP_Error Transcription result on success, or WP_Error on failure.
 	 */
 	public function transcribe_from_path( string $path, array $args = array() ) {
@@ -577,7 +589,7 @@ class AudioTranscriptsGeneration extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_openai_whisper', array() );

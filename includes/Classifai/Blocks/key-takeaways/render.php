@@ -2,7 +2,7 @@
 /**
  * Render callback for the Key Takeaways block.
  *
- * @var array    $attributes Block attributes.
+ * @var array<string, mixed> $attributes Block attributes.
  * @var string   $content    Block content.
  * @var WP_Block $block      Block instance.
  *

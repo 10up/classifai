@@ -50,9 +50,9 @@ trait TogetherAI {
 	/**
 	 * Sanitize the API key, showing an error message if needed.
 	 *
-	 * @param array $new_settings Incoming settings, if any.
-	 * @param array $settings     Current settings, if any.
-	 * @return array
+	 * @param array<mixed> $new_settings Incoming settings, if any.
+	 * @param array<mixed> $settings     Current settings, if any.
+	 * @return array<mixed>
 	 */
 	public function sanitize_api_key_settings( array $new_settings = array(), array $settings = array() ): array {
 		$models = $this->authenticate_credentials( $new_settings );
@@ -90,8 +90,8 @@ trait TogetherAI {
 	/**
 	 * Get the available models and authenticate credentials.
 	 *
-	 * @param array $settings Settings being saved.
-	 * @return array|WP_Error
+	 * @param array<mixed> $settings Settings being saved.
+	 * @return array<mixed>|WP_Error
 	 */
 	protected function authenticate_credentials( array $settings = array() ) {
 		$request  = new APIRequest( '', $this->feature_instance::ID, $this, $settings );

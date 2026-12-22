@@ -24,7 +24,7 @@ class CredentialReuse {
 	 *
 	 * @since 3.6.0
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	private static $provider_groups = array(
 		'openai' => array(
@@ -52,7 +52,7 @@ class CredentialReuse {
 	 *
 	 * @since 3.6.0
 	 *
-	 * @return array Array of configured providers with their credentials.
+	 * @return array<mixed> Array of configured providers with their credentials.
 	 */
 	public static function get_configured_providers(): array {
 		$configured_providers = array();
@@ -98,7 +98,7 @@ class CredentialReuse {
 	 * @since 3.6.0
 	 *
 	 * @param string $provider_id The provider ID.
-	 * @return array Array of provider IDs in the same group.
+	 * @return array<mixed> Array of provider IDs in the same group.
 	 */
 	private static function get_providers_in_same_group( string $provider_id ): array {
 		$group = self::get_provider_group( $provider_id );
@@ -182,7 +182,7 @@ class CredentialReuse {
 	 * @since 3.6.0
 	 *
 	 * @param string $feature_id The feature ID to get credentials for.
-	 * @return array Array of compatible providers with existing credentials.
+	 * @return array<mixed> Array of compatible providers with existing credentials.
 	 */
 	public static function get_reusable_credentials( string $feature_id ): array {
 		$configured_providers = self::get_configured_providers();
@@ -297,7 +297,7 @@ class CredentialReuse {
 	 *
 	 * @since 3.6.0
 	 *
-	 * @return array Array of feature instances.
+	 * @return array<mixed> Array of feature instances.
 	 */
 	private static function get_all_features(): array {
 		$services = get_plugin()->services;
@@ -355,7 +355,7 @@ class CredentialReuse {
 	 *
 	 * @since 3.6.0
 	 *
-	 * @return array Array of provider groups.
+	 * @return array<mixed> Array of provider groups.
 	 */
 	public static function get_provider_groups(): array {
 		return self::$provider_groups;

@@ -30,9 +30,9 @@ class CredentialResolver {
 	 * TODO: This will be updated in the future to support getting
 	 * credentials from the global Provider scope.
 	 *
-	 * @param string $provider_id Capability-specific Provider ID (e.g. openai_chatgpt).
-	 * @param array  $feature_provider_settings The Provider specific Feature settings.
-	 * @return array Effective credentials for the Provider.
+	 * @param string       $provider_id               Capability-specific Provider ID (e.g. openai_chatgpt).
+	 * @param array<mixed> $feature_provider_settings The Provider specific Feature settings.
+	 * @return array<mixed> Effective credentials for the Provider.
 	 */
 	public static function resolve( string $provider_id, array $feature_provider_settings = array() ): array {
 		$profile_id = ProviderProfiles::get_profile_for_provider( $provider_id );
