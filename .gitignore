@@ -1,62 +1,42 @@
-release
-/vendor/*
-/vendor-prefixed/*
-phpunit.xml
-.phpunit.result.cache
-/dist
-coverage
-/docs
-languages
+# Dependencies
+/node_modules/
+/vendor/
+/vendor-prefixed/
+/bin/strauss.phar
 
-debug.log
+# Build output
+/dist/
+/languages/
 
-# Sass
-.sass-cache
-.sass-cache/
-.sass-cache/*
-*.map
+# Built hook docs
+/docs/
+/wp-hooks-docs/docs/01.get-started/05.CHANGELOG.md
 
-# NPM
-node_modules/
-npm-debug.log
+# Release packages
+/release/
+/classifai.zip
 
-# Editors
-.idea
-*.esproj
-*.tmproj
-*.tmproject
-tmtags
-.*.sw[a-z]
-*.un~
-Session.vim
-*.swp
-.~lock*
-.vscode
-.cursor
-.claude
-CLAUDE.md
-
-# Mac OSX
-.DS_Store
-._*
-.Spotlight-V100
-.Trashes
-
-# Windows
-Thumbs.db
-Desktop.ini
-
-config.local.php
-
-# Tests.
+# Test output
+/artifacts/
 /tests/_output/*
 !/tests/_output/.gitkeep
+.phpunit.result.cache
+
+# Local overrides
 .wp-env.override.json
 .wp-env.test.override.json
-/artifacts
+config.local.php
+phpunit.xml
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.cursor/
 
-# Strauss
-bin/strauss.phar
+# Editors
+.idea/
+.vscode/
+*.sw[a-z]
 
-# docs
-wp-hooks-docs/docs/01.get-started/05.CHANGELOG.md
+# OS files
+.DS_Store
+Thumbs.db
