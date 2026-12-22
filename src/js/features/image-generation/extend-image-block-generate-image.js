@@ -2,7 +2,7 @@
  * WordPress dependencies
  */
 import { Button } from '@wordpress/components';
-import { _nx } from '@wordpress/i18n';
+import { _x } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
 
 const allowedCoreBlocks = [
@@ -36,12 +36,6 @@ function addImageGenerationLink( Component ) {
 			return <Component { ...props } />;
 		}
 
-		let isSingle = 1;
-
-		if ( blockName && 'core/gallery' === blockName ) {
-			isSingle = Infinity;
-		}
-
 		return (
 			<>
 				<Component
@@ -49,13 +43,17 @@ function addImageGenerationLink( Component ) {
 					mode="generate"
 					render={ ( { open } ) => (
 						<Button variant="secondary" onClick={ open }>
-							{ _nx(
-								'Generate image',
-								'Generate images',
-								isSingle,
-								'Image or gallery upload',
-								'classifai'
-							) }
+							{ 'core/gallery' === blockName
+								? _x(
+										'Generate images',
+										'Image or gallery upload',
+										'classifai'
+									)
+								: _x(
+										'Generate image',
+										'Image or gallery upload',
+										'classifai'
+									) }
 						</Button>
 					) }
 				/>
