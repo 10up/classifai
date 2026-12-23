@@ -4,6 +4,7 @@
 import { useSelect, useDispatch } from '@wordpress/data';
 import { CheckboxControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+import { decodeEntities } from '@wordpress/html-entities';
 
 /**
  * Internal dependencies
@@ -23,9 +24,40 @@ export const TextToSpeechSettings = () => {
 		select( STORE_NAME ).getFeatureSettings()
 	);
 	const { setFeatureSettings } = useDispatch( STORE_NAME );
-	const { postTypes } = window.classifAISettings;
+	const { postTypes, postStatuses } = window.classifAISettings;
 
 	return (
+		<>
+		<SettingsRow
+			label={ __( 'Post statuses', 'classifai' ) }
+			description={ __(
+				'Choose which post statuses are allowed to use this feature. Uncheck Draft to stop audio being generated for drafts.',
+				'classifai'
+			) }
+			className="settings-allowed-post-statuses"
+		>
+			{ Object.keys( postStatuses || {} ).map( ( key ) => {
+				return (
+					<CheckboxControl
+						id={ `post_status_${ key }` }
+						key={ key }
+						checked={
+							featureSettings.post_statuses?.[ key ] === key
+						}
+						label={ decodeEntities( postStatuses?.[ key ] ) }
+						onChange={ ( value ) => {
+							setFeatureSettings( {
+								post_statuses: {
+									...featureSettings.post_statuses,
+									[ key ]: value ? key : '0',
+								},
+							} );
+						} }
+						__nextHasNoMarginBottom
+					/>
+				);
+			} ) }
+		</SettingsRow>
 		<SettingsRow
 			label={ __( 'Allowed post types', 'classifai' ) }
 			description={ __(
@@ -54,5 +86,6 @@ export const TextToSpeechSettings = () => {
 				);
 			} ) }
 		</SettingsRow>
+		</>
 	);
 };
