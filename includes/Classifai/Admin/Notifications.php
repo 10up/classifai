@@ -1,4 +1,10 @@
 <?php
+/**
+ * Admin notices shown by the plugin.
+ *
+ * @package Classifai
+ */
+
 /* phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage */
 
 namespace Classifai\Admin;
@@ -13,6 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Admin notices shown by the plugin.
+ */
 class Notifications {
 
 	/**
@@ -31,6 +40,8 @@ class Notifications {
 
 	/**
 	 * Register the actions needed.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		add_action( 'admin_notices', array( $this, 'maybe_render_notices' ), 0 );
@@ -40,6 +51,8 @@ class Notifications {
 
 	/**
 	 * Render any needed admin notices.
+	 *
+	 * @return void
 	 */
 	public function maybe_render_notices() {
 		// Only show these notices to admins.
@@ -59,6 +72,8 @@ class Notifications {
 
 	/**
 	 * Render a registration notice, if needed.
+	 *
+	 * @return void
 	 */
 	public function render_registration_notice() {
 		$registration_settings = get_option( 'classifai_settings' );
@@ -83,6 +98,8 @@ class Notifications {
 
 	/**
 	 * Render an activation notice, if needed.
+	 *
+	 * @return void
 	 */
 	public function render_activation_notice() {
 		$needs_setup = get_transient( 'classifai_activation_notice' );
@@ -119,6 +136,8 @@ class Notifications {
 	 *
 	 * We used to recommend thresholds between 50-55% but in the latest
 	 * version of the AI Vision API, seems 70% is a better threshold.
+	 *
+	 * @return void
 	 */
 	public function thresholds_update_notice() {
 		$features = array(
@@ -183,6 +202,8 @@ class Notifications {
 	 * of the settings.
 	 *
 	 * @since 3.0.0
+	 *
+	 * @return void
 	 */
 	public function v3_migration_completed_notice() {
 		// Bail if no need to show the notice.
@@ -220,6 +241,8 @@ class Notifications {
 
 	/**
 	 * Render a notice about needing to regenerate embeddings.
+	 *
+	 * @return void
 	 */
 	public function render_embeddings_notice() {
 		// Bail if no need to show the notice.
@@ -274,6 +297,8 @@ class Notifications {
 	 * Render a deprecation notice when the legacy settings filter is active.
 	 *
 	 * @since 3.8.0
+	 *
+	 * @return void
 	 */
 	public function render_legacy_settings_deprecation_notice() {
 		// Only show if the legacy settings filter is active.
@@ -316,6 +341,8 @@ class Notifications {
 	 * This allows us to save that a user has dismissed a notice.
 	 *
 	 * Influenced by https://github.com/WPTT/admin-notices/blob/af52f563398b42cff82d38eefa55c8121d698ebe/src/Dismiss.php#L77
+	 *
+	 * @return void
 	 */
 	public function add_dismiss_script() {
 		$nonce          = wp_create_nonce( 'classifai_dismissible_notice' );
@@ -365,6 +392,8 @@ EOD;
 	 * Verify ajax request and dismiss the notice.
 	 *
 	 * Influenced by https://github.com/WPTT/admin-notices/blob/af52f563398b42cff82d38eefa55c8121d698ebe/src/Dismiss.php#L133
+	 *
+	 * @return void
 	 */
 	public function ajax_maybe_dismiss_notice() {
 		if ( ! isset( $_POST['action'] ) || 'classifai_dismiss_notice' !== $_POST['action'] ) {
@@ -384,6 +413,8 @@ EOD;
 
 	/**
 	 * Render a notice when AI usage exceeds the soft or hard threshold limit.
+	 *
+	 * @return void
 	 */
 	public function render_api_threshold_notice() {
 
@@ -462,6 +493,8 @@ EOD;
 
 	/**
 	 * Render any saved notices to display.
+	 *
+	 * @return void
 	 */
 	public function render_notices() {
 		$notices = $this->get_notices();
@@ -500,6 +533,8 @@ EOD;
 	 *
 	 * @param string $message The notice message.
 	 * @param string $type    The notice type.
+	 *
+	 * @return void
 	 */
 	public function set_notice( string $message, string $type = 'info' ) {
 		$notices = get_transient( 'classifai_notices' );

@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class ContentGeneration.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -50,6 +55,8 @@ class ContentGeneration extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -58,6 +65,8 @@ class ContentGeneration extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'enqueue_block_assets', array( $this, 'enqueue_editor_assets' ) );
@@ -68,6 +77,8 @@ class ContentGeneration extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -178,6 +189,8 @@ class ContentGeneration extends Feature {
 
 	/**
 	 * Enqueue the editor scripts.
+	 *
+	 * @return void
 	 */
 	public function enqueue_editor_assets() {
 		global $post;
@@ -207,7 +220,7 @@ class ContentGeneration extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -251,8 +264,8 @@ class ContentGeneration extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$post_types = \Classifai\get_post_types_for_language_settings();

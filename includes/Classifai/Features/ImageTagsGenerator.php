@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class ImageTagsGenerator.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -51,6 +56,8 @@ class ImageTagsGenerator extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -92,6 +99,8 @@ class ImageTagsGenerator extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'add_meta_boxes_attachment', array( $this, 'setup_attachment_meta_box' ) );
@@ -103,6 +112,8 @@ class ImageTagsGenerator extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -187,9 +198,9 @@ class ImageTagsGenerator extends Feature {
 	/**
 	 * Generate the tags for the image being uploaded.
 	 *
-	 * @param array $metadata      The metadata for the image.
-	 * @param int   $attachment_id Post ID for the attachment.
-	 * @return array
+	 * @param array<mixed> $metadata      The metadata for the image.
+	 * @param int          $attachment_id Post ID for the attachment.
+	 * @return array<mixed>
 	 */
 	public function generate_image_tags( array $metadata, int $attachment_id ): array {
 		$mode = $this->get_processing_mode();
@@ -214,8 +225,10 @@ class ImageTagsGenerator extends Feature {
 	/**
 	 * Save the returned result based on our settings.
 	 *
-	 * @param array $result The results to save.
-	 * @param int   $attachment_id The attachment ID.
+	 * @param array<mixed> $result        The results to save.
+	 * @param int          $attachment_id The attachment ID.
+	 *
+	 * @return void
 	 */
 	public function save( array $result, int $attachment_id ) {
 		$settings = $this->get_settings();
@@ -232,6 +245,8 @@ class ImageTagsGenerator extends Feature {
 	 * Adds a meta box for rescanning options if the settings are configured.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function setup_attachment_meta_box( \WP_Post $post ) {
 		global $wp_meta_boxes;
@@ -263,6 +278,8 @@ class ImageTagsGenerator extends Feature {
 	 * Render the meta box.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function attachment_data_meta_box( \WP_Post $post ) {
 		/**
@@ -281,6 +298,8 @@ class ImageTagsGenerator extends Feature {
 	 * Display meta data
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function attachment_data_meta_box_content( \WP_Post $post ) {
 		$tags = ! empty( wp_get_object_terms( $post->ID, 'classifai-image-tags' ) ) ? __( 'Rescan image for new tags', 'classifai' ) : __( 'Generate image tags', 'classifai' );
@@ -301,6 +320,8 @@ class ImageTagsGenerator extends Feature {
 	 * Determine if we need to rescan the image.
 	 *
 	 * @param int $attachment_id Attachment ID.
+	 *
+	 * @return void
 	 */
 	public function maybe_rescan_image( int $attachment_id ) {
 		if ( clean_input( 'rescan-tags' ) ) {
@@ -315,9 +336,9 @@ class ImageTagsGenerator extends Feature {
 	/**
 	 * Adds the rescan buttons to the media modal.
 	 *
-	 * @param array         $form_fields Array of fields
+	 * @param array<mixed>  $form_fields Array of fields.
 	 * @param \WP_Post|null $post        Post object for the attachment being viewed.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function add_rescan_button_to_media_modal( array $form_fields, ?\WP_Post $post ): array {
 		if ( null === $post || ! $this->is_feature_enabled() || ! wp_attachment_is_image( $post ) ) {
@@ -347,6 +368,8 @@ class ImageTagsGenerator extends Feature {
 
 	/**
 	 * Add any needed custom fields.
+	 *
+	 * @return void
 	 */
 	public function add_custom_settings_fields() {
 		$settings              = $this->get_settings();
@@ -374,7 +397,7 @@ class ImageTagsGenerator extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		$attachment_taxonomies = get_object_taxonomies( 'attachment', 'objects' );
@@ -394,8 +417,8 @@ class ImageTagsGenerator extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$settings = $this->get_settings();
@@ -410,8 +433,8 @@ class ImageTagsGenerator extends Feature {
 	/**
 	 * Return the list of Attachment taxonomies for the feature settings.
 	 *
-	 * @param array $object_types Array of object types to filter taxonomies by, not in use.
-	 * @return array
+	 * @param array<mixed> $object_types Array of object types to filter taxonomies by, not in use.
+	 * @return array<mixed>
 	 */
 	public function get_taxonomies( array $object_types = array() ): array {
 		$attachment_taxonomies = get_object_taxonomies( 'attachment', 'objects' );
@@ -451,7 +474,7 @@ class ImageTagsGenerator extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_computer_vision', array() );

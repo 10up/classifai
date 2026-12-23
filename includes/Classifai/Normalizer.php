@@ -1,4 +1,9 @@
 <?php
+/**
+ * Normalize takes the post_content within a post and cleans it up for.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai;
 
@@ -18,8 +23,8 @@ class Normalizer {
 	 * The post title is also included in the content to improve
 	 * accuracy.
 	 *
-	 * @param int    $post_id The post to normalize
-	 * @param string $post_content The post content to normalize
+	 * @param int    $post_id The post to normalize.
+	 * @param string $post_content The post content to normalize.
 	 * @return string
 	 */
 	public function normalize( $post_id, $post_content = '' ) {
@@ -38,8 +43,8 @@ class Normalizer {
 			$post_content = serialize_blocks( $blocks );
 		}
 
-		$post_content = empty( $post_content ) ? apply_filters( 'the_content', $post->post_content ) : $post_content;
-		$post_title   = apply_filters( 'the_title', $post->post_title );
+		$post_content = empty( $post_content ) ? apply_filters( 'the_content', $post->post_content ) : $post_content; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
+		$post_title   = apply_filters( 'the_title', $post->post_title ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 
 		/* Strip shortcodes but keep internal caption text */
 		$post_content = preg_replace( '#\[.+\](.+)\[/.+\]#', '$1', $post_content );
@@ -55,6 +60,8 @@ class Normalizer {
 	 * @param string    $post_content The post content.
 	 * @param string    $post_title   The post title. Optional: append to content to improve accuracy.
 	 * @param int|false $post_id   The post id. Optional.
+	 *
+	 * @return string
 	 */
 	public function normalize_content( $post_content, $post_title = '', $post_id = false ) {
 

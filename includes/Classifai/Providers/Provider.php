@@ -1,12 +1,17 @@
 <?php
 /**
  *  Abstract class that defines the providers for a service.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers;
 
 use Classifai\Providers\CredentialResolver;
 
+/**
+ * Base class for all Providers.
+ */
 abstract class Provider {
 
 	/**
@@ -40,7 +45,7 @@ abstract class Provider {
 	/**
 	 * Format the result of most recent request.
 	 *
-	 * @param array|\WP_Error $data Response data to format.
+	 * @param array<mixed>|\WP_Error $data Response data to format.
 	 *
 	 * @return string
 	 */
@@ -106,7 +111,7 @@ abstract class Provider {
 	 * @param int    $post_id         The post ID.
 	 * @param string $prompt          The prompt message.
 	 * @param string $message_content The message content.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_request_messages( int $post_id, string $prompt, string $message_content = '' ): array {
 		$messages = array();
@@ -147,7 +152,9 @@ abstract class Provider {
 	/**
 	 * Adds an API key field.
 	 *
-	 * @param array $args API key field arguments.
+	 * @param array<mixed> $args API key field arguments.
+	 *
+	 * @return void
 	 */
 	public function add_api_key_field( array $args = array() ) {
 		$default_settings = $this->feature_instance->get_settings();
@@ -175,8 +182,8 @@ abstract class Provider {
 	 *
 	 * @since 3.8.0
 	 *
-	 * @param array $settings Feature settings. Optional, will default to using saved settings.
-	 * @return array
+	 * @param array<mixed> $settings Feature settings. Optional, will default to using saved settings.
+	 * @return array<mixed>
 	 */
 	public function get_credentials( array $settings = array() ): array {
 		$provider_id = static::ID;
@@ -262,8 +269,8 @@ abstract class Provider {
 	/**
 	 * Get a credential field value for the Provider.
 	 *
-	 * @param string $credential_key The credential field name.
-	 * @param array  $settings       Feature settings. Optional, will default to using saved settings.
+	 * @param string       $credential_key The credential field name.
+	 * @param array<mixed> $settings       Feature settings. Optional, will default to using saved settings.
 	 * @return mixed The credential value, or null if not set.
 	 */
 	public function get_credential( string $credential_key, array $settings = array() ) {
@@ -274,8 +281,8 @@ abstract class Provider {
 	/**
 	 * Sanitize the provider-specific settings prior to saving.
 	 *
-	 * @param array $new_settings The settings being saved.
-	 * @return array The sanitized settings.
+	 * @param array<mixed> $new_settings The settings being saved.
+	 * @return array<mixed> The sanitized settings.
 	 */
 	abstract public function sanitize_settings( array $new_settings ): array;
 }

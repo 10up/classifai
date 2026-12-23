@@ -1,4 +1,9 @@
 <?php
+/**
+ * Schedules the generation of term embeddings.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai;
 
@@ -10,6 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Schedules the generation of term embeddings.
+ */
 class EmbeddingsScheduler {
 
 	/**
@@ -39,6 +47,8 @@ class EmbeddingsScheduler {
 
 	/**
 	 * Initialize the class.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		add_filter( 'heartbeat_send', array( $this, 'check_embedding_generation_status' ) );
@@ -71,6 +81,8 @@ class EmbeddingsScheduler {
 
 	/**
 	 * Render the embeddings generation status notice.
+	 *
+	 * @return void
 	 */
 	public function render_embeddings_generation_status() {
 		if ( ! $this->is_embeddings_generation_in_progress() ) {
@@ -96,8 +108,8 @@ class EmbeddingsScheduler {
 	/**
 	 * AJAX callback to check the status of embeddings generation.
 	 *
-	 * @param array $response The heartbeat response.
-	 * @return array
+	 * @param array<mixed> $response The heartbeat response.
+	 * @return array<mixed>
 	 */
 	public function check_embedding_generation_status( $response ) {
 		$response['classifaiEmbedInProgress'] = $this->is_embeddings_generation_in_progress();
@@ -110,6 +122,8 @@ class EmbeddingsScheduler {
 	 *
 	 * @param int                    $action_id The action ID.
 	 * @param ActionScheduler_Action $action    The action object.
+	 *
+	 * @return void
 	 */
 	public function log_failed_embeddings( $action_id, $action ) {
 		if ( ! class_exists( 'ActionScheduler_DBLogger' ) ) {

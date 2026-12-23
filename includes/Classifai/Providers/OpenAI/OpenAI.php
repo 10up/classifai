@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI shared functionality
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
@@ -22,9 +24,9 @@ trait OpenAI {
 	/**
 	 * Sanitize the API key, showing an error message if needed.
 	 *
-	 * @param array $new_settings Incoming settings, if any.
-	 * @param array $settings     Current settings, if any.
-	 * @return array
+	 * @param array<mixed> $new_settings Incoming settings, if any.
+	 * @param array<mixed> $settings     Current settings, if any.
+	 * @return array<mixed>
 	 */
 	public function sanitize_api_key_settings( array $new_settings = array(), array $settings = array() ): array {
 		$authenticated = $this->authenticate_credentials( $new_settings );
@@ -59,7 +61,7 @@ trait OpenAI {
 	/**
 	 * Authenticate our credentials.
 	 *
-	 * @param array $settings Settings being saved.
+	 * @param array<mixed> $settings Settings being saved.
 	 * @return bool|WP_Error
 	 */
 	protected function authenticate_credentials( array $settings = array() ) {
@@ -73,7 +75,7 @@ trait OpenAI {
 	/**
 	 * Get available post types to use in settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_post_types_for_settings(): array {
 		$post_types     = array();
@@ -102,7 +104,7 @@ trait OpenAI {
 	/**
 	 * Get available post statuses to use in settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_post_statuses_for_settings(): array {
 		$post_statuses = get_all_post_statuses();
@@ -124,7 +126,7 @@ trait OpenAI {
 	/**
 	 * Get available taxonomies to use in settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_taxonomies_for_settings(): array {
 		$taxonomies = get_taxonomies( array(), 'objects' );
@@ -153,7 +155,7 @@ trait OpenAI {
 	 * The list of supported taxonomies.
 	 *
 	 * @param \Classifai\Features\Feature $feature Feature to check.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_supported_taxonomies( \Classifai\Features\Feature $feature ): array {
 		$provider   = $feature->get_feature_provider_instance();

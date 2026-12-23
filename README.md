@@ -2,9 +2,9 @@
 
 ![ClassifAI](https://github.com/10up/classifai/blob/develop/assets/img/banner-1544x500.png)
 
-[![Support Level](https://img.shields.io/badge/support-active-green.svg)](#support-level) [![Release Version](https://img.shields.io/github/release/10up/classifai.svg)](https://github.com/10up/classifai/releases/latest) ![WordPress tested up to version](https://img.shields.io/badge/WordPress-v7.2%20tested-success.svg) [![GPLv2 License](https://img.shields.io/github/license/10up/classifai.svg)](https://github.com/10up/classifai/blob/develop/LICENSE.md) [![WordPress Playground Demo](https://img.shields.io/badge/Playground_Demo-8A2BE2?logo=wordpress&logoColor=FFFFFF&labelColor=3858E9&color=3858E9)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/10up/classifai/develop/.github/blueprints/blueprint.json)
+[![Support Level](https://img.shields.io/badge/support-active-green.svg)](#support-level) [![Release Version](https://img.shields.io/github/release/10up/classifai.svg)](https://github.com/10up/classifai/releases/latest) ![WordPress tested up to version](https://img.shields.io/badge/WordPress-v7.2%20tested-success.svg) [![GPLv2 License](https://img.shields.io/github/license/10up/classifai.svg)](https://github.com/10up/classifai/blob/develop/LICENSE.md) [![WordPress Playground Demo](https://img.shields.io/badge/Playground_Demo-8A2BE2?logo=wordpress&logoColor=FFFFFF&labelColor=3858E9&color=3858E9)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/10up/classifai/develop/.wordpress-org/blueprints/blueprint.json)
 
-[![Test](https://github.com/10up/classifai/actions/workflows/test.yml/badge.svg)](https://github.com/10up/classifai/actions/workflows/test.yml) [![CodeQL](https://github.com/10up/classifai/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/10up/classifai/actions/workflows/codeql-analysis.yml) [![WordPress Plugin Checks](https://github.com/10up/classifai/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/10up/classifai/actions/workflows/plugin-check.yml)
+[![Test](https://github.com/10up/classifai/actions/workflows/test.yml/badge.svg)](https://github.com/10up/classifai/actions/workflows/test.yml) [![CodeQL](https://github.com/10up/classifai/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/10up/classifai/actions/workflows/github-code-scanning/codeql) [![Plugin Check](https://github.com/10up/classifai/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/10up/classifai/actions/workflows/plugin-check.yml)
 
 > Supercharge WordPress Content Workflows and Engagement with Artificial Intelligence.
 
@@ -154,9 +154,10 @@ npm run build
 npm run wp-env:test start
 ```
 
-Run the PHPUnit integration tests:
+Run the PHPUnit integration tests (single site and multisite):
 ```bash
 npm run test:php
+npm run test:php:multisite
 ```
 
 Run the Playwright end-to-end tests:

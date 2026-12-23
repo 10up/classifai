@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class Classification.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -56,6 +61,8 @@ class Classification extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -64,6 +71,8 @@ class Classification extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		$post_types = $this->get_supported_post_types();
@@ -90,6 +99,8 @@ class Classification extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		$post_types = $this->get_supported_post_types();
@@ -229,10 +240,10 @@ class Classification extends Feature {
 	 * it is false, we just return the terms that need linked
 	 * so they can show in the UI.
 	 *
-	 * @param int   $post_id The post ID.
-	 * @param array $results Term results
-	 * @param bool  $link Whether to link the terms or not.
-	 * @return array|WP_Error
+	 * @param int          $post_id The post ID.
+	 * @param array<mixed> $results Term results.
+	 * @param bool         $link    Whether to link the terms or not.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function save( int $post_id, array $results, bool $link = true ) {
 		$provider_instance = $this->get_feature_provider_instance();
@@ -269,6 +280,8 @@ class Classification extends Feature {
 	 * Run classification after an item has been inserted via REST.
 	 *
 	 * @param \WP_Post $post Post object.
+	 *
+	 * @return void
 	 */
 	public function rest_after_insert( \WP_Post $post ) {
 		$supported_post_types = $this->get_supported_post_types();
@@ -308,6 +321,8 @@ class Classification extends Feature {
 
 	/**
 	 * Enqueue the admin scripts.
+	 *
+	 * @return void
 	 */
 	public function enqueue_admin_assets() {
 		wp_enqueue_script(
@@ -329,6 +344,8 @@ class Classification extends Feature {
 
 	/**
 	 * Enqueue editor assets.
+	 *
+	 * @return void
 	 */
 	public function enqueue_editor_assets() {
 		global $post;
@@ -382,6 +399,8 @@ class Classification extends Feature {
 
 	/**
 	 * Add `classifai_process_content` to the REST API for view/edit.
+	 *
+	 * @return void
 	 */
 	public function add_process_content_meta_to_rest_api() {
 		$supported_post_types = $this->get_supported_post_types();
@@ -408,6 +427,8 @@ class Classification extends Feature {
 
 	/**
 	 * Searches and returns posts.
+	 *
+	 * @return void
 	 */
 	public function get_post_search_results() {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : false;
@@ -451,7 +472,9 @@ class Classification extends Feature {
 	 * Add metabox to enable/disable language processing.
 	 *
 	 * @param string   $post_type Post type.
-	 * @param \WP_Post $post WP_Post object.
+	 * @param \WP_Post $post      WP_Post object.
+	 *
+	 * @return void
 	 */
 	public function add_meta_box( string $post_type, $post ) {
 		$supported_post_types = $this->get_supported_post_types();
@@ -478,6 +501,8 @@ class Classification extends Feature {
 	 * Render metabox content.
 	 *
 	 * @param \WP_Post $post WP_Post object.
+	 *
+	 * @return void
 	 */
 	public function render_meta_box( \WP_Post $post ) {
 		wp_nonce_field( 'classifai_language_processing_meta_action', 'classifai_language_processing_meta' );
@@ -504,6 +529,8 @@ class Classification extends Feature {
 	 * Handles saving the metabox.
 	 *
 	 * @param int $post_id Current post ID.
+	 *
+	 * @return void
 	 */
 	public function save_meta_box( int $post_id ) {
 		if (
@@ -553,6 +580,8 @@ class Classification extends Feature {
 	 *
 	 * Fires when the Classify button is clicked
 	 * in the Classic Editor.
+	 *
+	 * @return void
 	 */
 	public function classifai_classify_post() {
 		if (
@@ -611,6 +640,8 @@ class Classification extends Feature {
 
 	/**
 	 * Outputs an admin notice with the error message if needed.
+	 *
+	 * @return void
 	 */
 	public function show_error_if() {
 		global $post;
@@ -696,8 +727,8 @@ class Classification extends Feature {
 	/**
 	 * Add "classifai_classify" in list of query variable names to remove.
 	 *
-	 * @param array $removable_query_args An array of query variable names to remove from a URL.
-	 * @return array
+	 * @param array<mixed> $removable_query_args An array of query variable names to remove from a URL.
+	 * @return array<mixed>
 	 */
 	public function removable_query_args( array $removable_query_args ): array {
 		$removable_query_args[] = 'classifai_classify';
@@ -708,6 +739,8 @@ class Classification extends Feature {
 	 * Renders the previewer window for the feature.
 	 *
 	 * @param string $active_feature The active feature.
+	 *
+	 * @return void
 	 */
 	public function render_previewer( string $active_feature ) {
 		if ( self::ID !== $active_feature || ! $this->is_feature_enabled() ) {
@@ -781,6 +814,8 @@ class Classification extends Feature {
 
 	/**
 	 * Add any needed custom fields.
+	 *
+	 * @return void
 	 */
 	public function add_custom_settings_fields() {
 		$settings          = $this->get_settings();
@@ -886,7 +921,7 @@ class Classification extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -905,8 +940,8 @@ class Classification extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$settings          = $this->get_settings();
@@ -939,7 +974,7 @@ class Classification extends Feature {
 	/**
 	 * Get all feature taxonomies.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_all_feature_taxonomies(): array {
 		$feature_taxonomies = array();
@@ -978,7 +1013,9 @@ class Classification extends Feature {
 	/**
 	 * Render the NLU features settings.
 	 *
-	 * @param array $args Settings for the inputs
+	 * @param array<mixed> $args Settings for the inputs.
+	 *
+	 * @return void
 	 */
 	public function render_nlu_feature_settings( array $args ) {
 		$feature = $args['feature'];
@@ -988,7 +1025,7 @@ class Classification extends Feature {
 		$features   = $this->get_settings();
 		$taxonomy   = isset( $features[ "{$feature}_taxonomy" ] ) ? $features[ "{$feature}_taxonomy" ] : $labels['taxonomy_default'];
 
-		// Enable classification type
+		// Enable classification type.
 		$feature_args = array(
 			'label_for'  => $feature,
 			'input_type' => 'checkbox',
@@ -1042,8 +1079,8 @@ class Classification extends Feature {
 	/**
 	 * Return the list of supported taxonomies
 	 *
-	 * @param array $post_types Array of supported post types.
-	 * @return array
+	 * @param array<mixed> $post_types Array of supported post types.
+	 * @return array<mixed>
 	 */
 	public function get_supported_taxonomies( array $post_types = array() ): array {
 		$supported_post_types = array();
@@ -1063,7 +1100,7 @@ class Classification extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_watson_nlu', array() );
@@ -1072,12 +1109,12 @@ class Classification extends Feature {
 		if ( isset( $old_settings['authenticated'] ) && $old_settings['authenticated'] ) {
 			$new_settings['provider'] = 'ibm_watson_nlu';
 
-			// Status
+			// Status.
 			if ( isset( $old_settings['enable_content_classification'] ) ) {
 				$new_settings['status'] = $old_settings['enable_content_classification'];
 			}
 
-			// Post types
+			// Post types.
 			if ( isset( $old_settings['post_types'] ) ) {
 				if ( is_array( $old_settings['post_types'] ) ) {
 					foreach ( $old_settings['post_types'] as $post_type => $value ) {
@@ -1095,7 +1132,7 @@ class Classification extends Feature {
 				unset( $new_settings['post_types']['attachment'] );
 			}
 
-			// Post statuses
+			// Post statuses.
 			if ( isset( $old_settings['post_statuses'] ) ) {
 				if ( is_array( $old_settings['post_statuses'] ) ) {
 					foreach ( $old_settings['post_statuses'] as $post_status => $value ) {
@@ -1111,12 +1148,12 @@ class Classification extends Feature {
 				}
 			}
 
-			// Roles
+			// Roles.
 			if ( isset( $old_settings['content_classification_roles'] ) ) {
 				$new_settings['roles'] = $old_settings['content_classification_roles'];
 			}
 
-			// Users
+			// Users.
 			if ( isset( $old_settings['content_classification_users'] ) ) {
 				$new_settings['users'] = $old_settings['content_classification_users'];
 			}

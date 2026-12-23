@@ -1,0 +1,38 @@
+# Directories
+/.git
+/.github
+/.wordpress-org
+/artifacts
+/bin
+/docs
+/node_modules
+/release
+/src
+/tests
+/wp-hooks-docs
+
+# Files
+.*
+/CHANGELOG.md
+/classifai.zip
+/CLAUDE.md
+/CLAUDE.local.md
+/CODE_OF_CONDUCT.md
+/composer.json
+/composer.lock
+/CONTRIBUTING.md
+/CREDITS.md
+/eslint.config.mjs
+/LICENSE.md
+/package-lock.json
+/package.json
+/phpcs.xml.dist
+/phpstan.neon.dist
+/phpunit.xml.dist
+/README.md
+/tsconfig.json
+/webpack.config.js
+/wp-hooks-doc.json
+
+# TypeScript's cache, from `npm run typecheck`.
+/dist/tsconfig.tsbuildinfo

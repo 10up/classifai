@@ -115,9 +115,9 @@ class CredentialObfuscator {
 	 *
 	 * @since 3.8.0
 	 *
-	 * @param string $provider_id The Provider ID (e.g., 'openai_chatgpt').
-	 * @param array  $settings    The Provider settings array.
-	 * @return array The settings with credentials obfuscated.
+	 * @param string       $provider_id The Provider ID (e.g., 'openai_chatgpt').
+	 * @param array<mixed> $settings    The Provider settings array.
+	 * @return array<mixed> The settings with credentials obfuscated.
 	 */
 	public static function obfuscate_provider_settings( string $provider_id, array $settings ): array {
 		$profile_id = ProviderProfiles::get_profile_for_provider( $provider_id );
@@ -149,8 +149,8 @@ class CredentialObfuscator {
 	 *
 	 * @since 3.8.0
 	 *
-	 * @param array $settings The complete Feature settings array.
-	 * @return array The settings with all Provider credentials obfuscated.
+	 * @param array<mixed> $settings The complete Feature settings array.
+	 * @return array<mixed> The settings with all Provider credentials obfuscated.
 	 */
 	public static function obfuscate_feature_settings( array $settings ): array {
 		$profiles = ProviderProfiles::get_all_profiles();
@@ -179,10 +179,10 @@ class CredentialObfuscator {
 	 *
 	 * @since 3.8.0
 	 *
-	 * @param array  $new_settings      The new settings being saved.
-	 * @param array  $existing_settings The current saved settings.
-	 * @param string $provider_id       The Provider ID.
-	 * @return array The merged settings.
+	 * @param array<mixed> $new_settings      The new settings being saved.
+	 * @param array<mixed> $existing_settings The current saved settings.
+	 * @param string       $provider_id       The Provider ID.
+	 * @return array<mixed> The merged settings.
 	 */
 	public static function merge_credentials( array $new_settings, array $existing_settings, string $provider_id ): array {
 		$profile_id = ProviderProfiles::get_profile_for_provider( $provider_id );
@@ -222,9 +222,9 @@ class CredentialObfuscator {
 	 *
 	 * @since 3.8.0
 	 *
-	 * @param array $new_settings      The new Feature settings being saved.
-	 * @param array $existing_settings The current saved Feature settings.
-	 * @return array The settings with all Provider credentials properly merged.
+	 * @param array<mixed> $new_settings      The new Feature settings being saved.
+	 * @param array<mixed> $existing_settings The current saved Feature settings.
+	 * @return array<mixed> The settings with all Provider credentials properly merged.
 	 */
 	public static function merge_all_provider_credentials( array $new_settings, array $existing_settings ): array {
 		$profiles = ProviderProfiles::get_all_profiles();

@@ -1,6 +1,8 @@
 <?php
 /**
  * Integration with ElasticPress for the Term Cleanup Feature.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Features;
@@ -47,6 +49,8 @@ class TermCleanupEPIntegration {
 
 	/**
 	 * Initialize the class and register the needed hooks.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		// Vector support was added in Elasticsearch 7.0.
@@ -62,10 +66,10 @@ class TermCleanupEPIntegration {
 	/**
 	 * Add our vector field mapping to the Elasticsearch term index.
 	 *
-	 * @param array $mapping Current mapping.
-	 * @param int   $dimensions Number of dimensions for the vector field. Default 512.
-	 * @param bool  $quantization Whether to use quantization for the vector field. Default false.
-	 * @return array
+	 * @param array<mixed> $mapping      Current mapping.
+	 * @param int          $dimensions   Number of dimensions for the vector field. Default 512.
+	 * @param bool         $quantization Whether to use quantization for the vector field. Default false.
+	 * @return array<mixed>
 	 */
 	public function add_term_vector_field_mapping( array $mapping, int $dimensions = 512, bool $quantization = true ): array {
 		// Don't add the field if it already exists.
@@ -116,8 +120,8 @@ class TermCleanupEPIntegration {
 	/**
 	 * Exclude our vector meta from being synced.
 	 *
-	 * @param array $excluded_keys Current excluded keys.
-	 * @return array
+	 * @param array<mixed> $excluded_keys Current excluded keys.
+	 * @return array<mixed>
 	 */
 	public function exclude_vector_meta( array $excluded_keys ): array {
 		$excluded_keys[] = $this->term_cleanup->get_embeddings_meta_key();
@@ -128,9 +132,9 @@ class TermCleanupEPIntegration {
 	/**
 	 * Add the embedding data to the term vector sync args.
 	 *
-	 * @param array $args Current sync args.
-	 * @param int   $term_id Term ID being synced.
-	 * @return array
+	 * @param array<mixed> $args    Current sync args.
+	 * @param int          $term_id Term ID being synced.
+	 * @return array<mixed>
 	 */
 	public function add_vector_field_to_term_sync( array $args, int $term_id ): array {
 		// Try to use the stored embeddings first.
@@ -170,9 +174,9 @@ class TermCleanupEPIntegration {
 	/**
 	 * Add the score field to the document.
 	 *
-	 * @param array $document Document retrieved from Elasticsearch.
-	 * @param array $hit Raw Elasticsearch hit.
-	 * @return array
+	 * @param array<mixed> $document Document retrieved from Elasticsearch.
+	 * @param array<mixed> $hit Raw Elasticsearch hit.
+	 * @return array<mixed>
 	 */
 	public function add_score_field_to_document( array $document, array $hit ): array {
 		// Add the score to the document if it exists.
@@ -186,11 +190,11 @@ class TermCleanupEPIntegration {
 	/**
 	 * Run an exact k-nearest neighbor (kNN) search.
 	 *
-	 * @param int    $term_id Term ID to search for.
-	 * @param string $index Indexable to run the query against. Default term.
-	 * @param int    $num Number of items to return.
+	 * @param int    $term_id   Term ID to search for.
+	 * @param string $index     Indexable to run the query against. Default term.
+	 * @param int    $num       Number of items to return.
 	 * @param float  $threshold Threshold for the minimum score.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function exact_knn_search( int $term_id, string $index = 'term', int $num = 1000, $threshold = 75 ) {
 		$provider = $this->term_cleanup->get_feature_provider_instance();

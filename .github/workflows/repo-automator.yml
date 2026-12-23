@@ -21,16 +21,22 @@ on:
 # Any needed permissions should be configured at the job level.
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.event.issue.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
-  Validate:
+  validate:
+    name: Validate
     runs-on: ubuntu-latest
     if: "${{ github.event_name == 'push' || github.event_name == 'issues' || ( github.event_name == 'pull_request' && ! github.event.pull_request.head.repo.fork ) }}"
     permissions:
       contents: read
       pull-requests: write
+    timeout-minutes: 10
 
     steps:
-      - uses: 10up/action-repo-automator@ffe5293adff3ebf042156b2290d63f22bef5d7d4 # v2.2.0
+      - uses: 10up/action-repo-automator@f0ff58439399d51249154b351f411d77966dcdc8 # 2.3.0
         with:
           fail-label: needs:feedback
           pass-label: needs:code-review

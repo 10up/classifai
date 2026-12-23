@@ -1,6 +1,8 @@
 <?php
 /**
  * Helper class for credential reuse functionality.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Helpers;
@@ -22,7 +24,7 @@ class CredentialReuse {
 	 *
 	 * @since 3.6.0
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	private static $provider_groups = array(
 		'openai' => array(
@@ -50,7 +52,7 @@ class CredentialReuse {
 	 *
 	 * @since 3.6.0
 	 *
-	 * @return array Array of configured providers with their credentials.
+	 * @return array<mixed> Array of configured providers with their credentials.
 	 */
 	public static function get_configured_providers(): array {
 		$configured_providers = array();
@@ -96,7 +98,7 @@ class CredentialReuse {
 	 * @since 3.6.0
 	 *
 	 * @param string $provider_id The provider ID.
-	 * @return array Array of provider IDs in the same group.
+	 * @return array<mixed> Array of provider IDs in the same group.
 	 */
 	private static function get_providers_in_same_group( string $provider_id ): array {
 		$group = self::get_provider_group( $provider_id );
@@ -159,12 +161,12 @@ class CredentialReuse {
 	private static function get_best_matching_provider( string $source_provider_id, string $feature_id ): ?string {
 		$providers_in_group = self::get_providers_in_same_group( $source_provider_id );
 
-		// First, try to find an exact match
+		// First, try to find an exact match.
 		if ( self::is_provider_compatible( $source_provider_id, $feature_id ) ) {
 			return $source_provider_id;
 		}
 
-		// Then, try to find any compatible provider in the same group
+		// Then, try to find any compatible provider in the same group.
 		foreach ( $providers_in_group as $group_provider_id ) {
 			if ( self::is_provider_compatible( $group_provider_id, $feature_id ) ) {
 				return $group_provider_id;
@@ -180,7 +182,7 @@ class CredentialReuse {
 	 * @since 3.6.0
 	 *
 	 * @param string $feature_id The feature ID to get credentials for.
-	 * @return array Array of compatible providers with existing credentials.
+	 * @return array<mixed> Array of compatible providers with existing credentials.
 	 */
 	public static function get_reusable_credentials( string $feature_id ): array {
 		$configured_providers = self::get_configured_providers();
@@ -202,7 +204,7 @@ class CredentialReuse {
 			if ( self::is_provider_group_compatible( $provider_id, $feature_id ) ) {
 				$best_match = self::get_best_matching_provider( $provider_id, $feature_id );
 				if ( $best_match ) {
-					// Create a modified provider data entry with the best matching provider ID
+					// Create a modified provider data entry with the best matching provider ID.
 					$reusable[ $best_match ] = array(
 						'feature_id'         => $provider_data['feature_id'],
 						'feature_label'      => $provider_data['feature_label'],
@@ -247,14 +249,14 @@ class CredentialReuse {
 		$source_settings = $features[ $source_feature_id ]->get_settings();
 		$target_settings = $features[ $target_feature_id ]->get_settings();
 
-		// Find the source provider credentials
+		// Find the source provider credentials.
 		$source_credentials = null;
 
-		// First, try to find the exact provider
+		// First, try to find the exact provider.
 		if ( ! empty( $source_settings[ $provider_id ] ) ) {
 			$source_credentials = $source_settings[ $provider_id ];
 		} else {
-			// If not found, look for any provider in the same group
+			// If not found, look for any provider in the same group.
 			$providers_in_group = self::get_providers_in_same_group( $provider_id );
 			foreach ( $providers_in_group as $group_provider_id ) {
 				if ( ! empty( $source_settings[ $group_provider_id ] ) ) {
@@ -268,7 +270,7 @@ class CredentialReuse {
 			return false;
 		}
 
-		// Copy the provider credentials to the target provider
+		// Copy the provider credentials to the target provider.
 		$target_settings[ $provider_id ] = $source_credentials;
 		$target_settings['provider']     = $provider_id;
 
@@ -295,7 +297,7 @@ class CredentialReuse {
 	 *
 	 * @since 3.6.0
 	 *
-	 * @return array Array of feature instances.
+	 * @return array<mixed> Array of feature instances.
 	 */
 	private static function get_all_features(): array {
 		$services = get_plugin()->services;
@@ -353,7 +355,7 @@ class CredentialReuse {
 	 *
 	 * @since 3.6.0
 	 *
-	 * @return array Array of provider groups.
+	 * @return array<mixed> Array of provider groups.
 	 */
 	public static function get_provider_groups(): array {
 		return self::$provider_groups;

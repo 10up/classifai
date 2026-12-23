@@ -1,6 +1,8 @@
 <?php
 /**
  * IBM Watson NLU
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Watson;
@@ -18,19 +20,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * IBM Watson Natural Language Understanding provider for classification.
+ */
 class NLU extends Provider {
 
 	const ID = 'ibm_watson_nlu';
 
 	/**
-	 * @var $taxonomy_factory TaxonomyFactory Watson taxonomy factory
+	 * @var TaxonomyFactory Watson taxonomy factory
 	 */
 	public $taxonomy_factory;
 
 	/**
 	 * NLU features that are supported by this provider
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	public $nlu_features = array();
 
@@ -76,6 +81,8 @@ class NLU extends Provider {
 
 	/**
 	 * Renders settings fields for this provider.
+	 *
+	 * @return void
 	 */
 	public function render_provider_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -169,9 +176,9 @@ class NLU extends Provider {
 	/**
 	 * Modify the default settings for the classification feature.
 	 *
-	 * @param array   $settings Current settings.
-	 * @param Feature $feature_instance The feature instance.
-	 * @return array
+	 * @param array<mixed> $settings         Current settings.
+	 * @param Feature      $feature_instance The feature instance.
+	 * @return array<mixed>
 	 */
 	public function modify_default_feature_settings( array $settings, $feature_instance ): array {
 		remove_filter( 'classifai_feature_classification_get_default_settings', array( $this, 'modify_default_feature_settings' ), 10 );
@@ -207,7 +214,7 @@ class NLU extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -222,6 +229,8 @@ class NLU extends Provider {
 
 	/**
 	 * Register what we need for the plugin.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		add_filter( 'classifai_feature_classification_get_default_settings', array( $this, 'modify_default_feature_settings' ), 10, 2 );
@@ -241,6 +250,8 @@ class NLU extends Provider {
 
 	/**
 	 * Returns classifier data for previewing.
+	 *
+	 * @return void
 	 */
 	public function get_post_classifier_preview_data() {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : false;
@@ -276,8 +287,8 @@ class NLU extends Provider {
 	/**
 	 * Filter classifier preview based on the feature settings.
 	 *
-	 * @param array|WP_Error $classified_data The classified data.
-	 * @return array|WP_Error
+	 * @param array<mixed>|WP_Error $classified_data The classified data.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function filter_classify_preview_data( $classified_data ) {
 		if ( is_wp_error( $classified_data ) ) {
@@ -371,7 +382,7 @@ class NLU extends Provider {
 	/**
 	 * Authenticate our credentials.
 	 *
-	 * @param array $settings The list of settings to be saved
+	 * @param array<mixed> $settings The list of settings to be saved.
 	 * @return bool|WP_Error
 	 */
 	protected function authenticate_credentials( array $settings = array() ) {
@@ -411,8 +422,8 @@ class NLU extends Provider {
 	/**
 	 * Sanitization for the options being saved.
 	 *
-	 * @param array $new_settings Array of settings about to be saved.
-	 * @return array The sanitized settings to be saved.
+	 * @param array<mixed> $new_settings Array of settings about to be saved.
+	 * @return array<mixed> The sanitized settings to be saved.
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings      = $this->feature_instance->get_settings();
@@ -440,9 +451,9 @@ class NLU extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id The Post Id we're processing.
-	 * @param string $route_to_call The route we are processing.
-	 * @param array  $args Optional arguments to pass to the route.
+	 * @param int          $post_id       The Post Id we're processing.
+	 * @param string       $route_to_call The route we are processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
 	 * @return string|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id = 0, string $route_to_call = '', array $args = array() ) {
@@ -468,8 +479,8 @@ class NLU extends Provider {
 	 *
 	 * Existing terms relationships are removed during classification.
 	 *
-	 * @param int $post_id the post to classify & link
-	 * @return array|WP_Error
+	 * @param int $post_id the post to classify & link.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function classify( int $post_id ) {
 		/**
@@ -501,10 +512,10 @@ class NLU extends Provider {
 	/**
 	 * Links the Watson NLU response output to taxonomy terms.
 	 *
-	 * @param int   $post_id The post ID.
-	 * @param array $terms The classification results from Watson NLU.
-	 * @param bool  $link Whether to link the terms or not.
-	 * @return array|WP_Error
+	 * @param int          $post_id The post ID.
+	 * @param array<mixed> $terms   The classification results from Watson NLU.
+	 * @param bool         $link    Whether to link the terms or not.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function link( int $post_id, array $terms, bool $link = true ) {
 		if ( empty( $terms ) ) {
@@ -521,7 +532,7 @@ class NLU extends Provider {
 	/**
 	 * Format the result of most recent request.
 	 *
-	 * @param array|WP_Error $data Response data to format.
+	 * @param array<mixed>|WP_Error $data Response data to format.
 	 * @return string
 	 */
 	protected function get_formatted_latest_response( $data ): string {
@@ -551,7 +562,7 @@ class NLU extends Provider {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$settings   = $this->feature_instance->get_settings();

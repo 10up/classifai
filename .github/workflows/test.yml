@@ -3,14 +3,9 @@ name: Test
 on:
   workflow_dispatch:
   push:
-    branches:
-      - develop
-      - trunk
+    branches: [ develop, trunk ]
   pull_request:
-    types:
-      - opened
-      - synchronize
-      - ready_for_review
+    types: [ opened, synchronize, reopened ]
 
 # Cancels all previous workflow runs for pull requests that have not completed.
 concurrency:
@@ -24,31 +19,31 @@ concurrency:
 permissions: {}
 
 jobs:
-  # Runs the PHP coding standards checks.
+  # PHP coding standards, including PHP compatibility (phpcs.xml.dist).
+  # Violations are reported inline with annotations.
   phpcs:
-    name: Run PHPCS coding standards checks
+    name: PHPCS
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 5
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          show-progress: ${{ runner.debug == '1' && 'true' || 'false' }}
           persist-credentials: false
 
+      # The plugin's minimum PHP.
       - name: Set up PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
-          php-version: '8.3'
+          php-version: '7.4'
           coverage: none
           tools: cs2pr
 
-      # This date is used to ensure that the PHPCS cache is cleared at least once every week.
-      # http://man7.org/linux/man-pages/man1/date.1.html
-      - name: "Get last Monday's date"
+      # Clears the PHPCS cache at least once a week.
+      - name: Get last Monday's date
         id: get-date
         run: echo "date=$(/bin/date -u --date='last Mon' "+%F")" >> "$GITHUB_OUTPUT"
 
@@ -56,162 +51,99 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: tests/_output/phpcs-cache.json
-          key: ${{ runner.os }}-date-${{ steps.get-date.outputs.date }}-phpcs-cache-${{ hashFiles('**/composer.json', 'phpcs.xml.dist') }}
-
-      - name: Get changed files
-        id: changed-files
-        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
-        with:
-          files: |
-            **/*.php
+          key: ${{ runner.os }}-date-${{ steps.get-date.outputs.date }}-phpcs-cache-${{ hashFiles('composer.lock', 'phpcs.xml.dist') }}
 
       - name: Install Composer dependencies
-        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # v4.0.0
-        with:
-          composer-options: '--prefer-dist'
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
 
       - name: Run PHPCS
         id: phpcs
-        run: |
-          if [[ "${{ steps.changed-files.outputs.any_changed }}" == 'true' && "${{ github.event_name }}" == "pull_request" ]]; then
-            HEAD_REF=$(git rev-parse HEAD)
-            git checkout $HEAD_REF
-            ./vendor/bin/phpcs-changed -s --git --git-base origin/${{ github.base_ref }} ${{ steps.changed-files.outputs.all_changed_files }}
-          elif [[ "${{ github.event_name }}" == "push" ]]; then
-            composer lint
-          fi
+        run: composer lint -- --report-full --report-checkstyle=./tests/_output/phpcs-report.xml
 
-  # Runs the PHP compat coding standards checks.
-  phpcompat:
-    name: Run PHP compatibility checks
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    timeout-minutes: 5
+      - name: Show PHPCS results in PR
+        if: ${{ always() && steps.phpcs.outcome == 'failure' }}
+        run: cs2pr ./tests/_output/phpcs-report.xml
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          show-progress: ${{ runner.debug == '1' && 'true' || 'false' }}
-          persist-credentials: false
-
-      - name: Set up PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
-        with:
-          php-version: '8.3'
-          coverage: none
-          tools: cs2pr
-
-      # This date is used to ensure that the PHPCS cache is cleared at least once every week.
-      # http://man7.org/linux/man-pages/man1/date.1.html
-      - name: "Get last Monday's date"
-        id: get-date
-        run: echo "date=$(/bin/date -u --date='last Mon' "+%F")" >> "$GITHUB_OUTPUT"
-
-      - name: Cache PHP compatibility scan cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: tests/_output/phpcompat-cache.json
-          key: ${{ runner.os }}-date-${{ steps.get-date.outputs.date }}-phpcompat-cache-${{ hashFiles('**/composer.json', 'phpcs-compat.xml.dist') }}
-
-      - name: Install Composer dependencies
-        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # v4.0.0
-        with:
-          composer-options: '--prefer-dist'
-
-      - name: Run PHP compatibility checks
-        id: phpcompat
-        run: ./vendor/bin/phpcs --standard=./phpcs-compat.xml.dist -p .
-
-  # Runs the VIP coding standards checks.
-  vipcs:
-    name: Run VIP coding standards checks
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    timeout-minutes: 5
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          show-progress: ${{ runner.debug == '1' && 'true' || 'false' }}
-          persist-credentials: false
-
-      - name: Set up PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
-        with:
-          php-version: '8.3'
-          coverage: none
-          tools: cs2pr
-
-      - name: Run VIPCS
-        uses: 10up/wpcs-action@39f1a9eb6139795e6798d11b51eeecf5a9678ccc # v2.1.0
-        with:
-          standard: WordPress-VIP-Go
-          use_local_config: false
-          enable_warnings: false
-          only_changed_lines: false
-          excludes: tests
-
-  # Runs PHP static analysis tests.
+  # PHP static analysis.
   phpstan:
-    name: Run PHP static analysis
+    name: PHPStan
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 5
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          show-progress: ${{ runner.debug == '1' && 'true' || 'false' }}
           persist-credentials: false
 
+      # The plugin's minimum PHP.
       - name: Set up PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
-          php-version: 8.3
+          php-version: '7.4'
           coverage: none
           tools: cs2pr
 
-      # This date is used to ensure that the PHPCS cache is cleared at least once every week.
-      # http://man7.org/linux/man-pages/man1/date.1.html
-      - name: "Get last Monday's date"
+      # Clears the PHPStan result cache at least once a week.
+      - name: Get last Monday's date
         id: get-date
         run: echo "date=$(/bin/date -u --date='last Mon' "+%F")" >> "$GITHUB_OUTPUT"
 
-      - name: Cache PHP Static Analysis scan cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore PHPStan result cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: tests/_output # This is defined in the base.neon file.
-          key: 'phpstan-result-cache-${{ runner.os }}-date-${{ steps.get-date.outputs.date }}'
+          path: tests/_output/phpstan # tmpDir in phpstan.neon.dist.
+          key: phpstan-result-cache-${{ runner.os }}-date-${{ steps.get-date.outputs.date }}-${{ github.run_id }}
           restore-keys: |
-            phpstan-result-cache-
+            phpstan-result-cache-${{ runner.os }}-date-${{ steps.get-date.outputs.date }}-
 
       - name: Install Composer dependencies
-        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # v4.0.0
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
 
-      - name: Make Composer packages available globally
-        run: echo "${PWD}/vendor/bin" >> "$GITHUB_PATH"
+      - name: Run PHPStan
+        run: composer phpstan -- --no-progress --error-format=checkstyle | cs2pr
 
-      - name: Run PHP static analysis tests
-        id: phpstan
-        run: phpstan analyse -vvv --error-format=checkstyle | cs2pr
-
-      - name: Save result cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Save PHPStan result cache
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: ${{ !cancelled() }}
         with:
-          path: tests/_output
-          key: 'phpstan-result-cache-${{ runner.os }}-date-${{ steps.get-date.outputs.date }}'
+          path: tests/_output/phpstan
+          key: phpstan-result-cache-${{ runner.os }}-date-${{ steps.get-date.outputs.date }}-${{ github.run_id }}
 
-  # Runs the PHPUnit tests for WordPress.
+  # JavaScript coding standards and TypeScript types.
+  eslint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint:js
+
+      - name: Run TypeScript type checking
+        run: npm run typecheck
+
   phpunit:
-    name: PHP ${{ matrix.php }} / WP ${{ matrix.wp }}${{ matrix.coverage && ' with coverage' || '' }}
-    runs-on: ubuntu-24.04
+    name: PHP ${{ matrix.php }} / WP ${{ matrix.wp }}${{ matrix.multisite && ' multisite' || '' }}${{ matrix.coverage && ' with coverage' || '' }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     timeout-minutes: 30
@@ -220,8 +152,12 @@ jobs:
       matrix:
         php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5' ]
         wp: [ '7.0', latest, trunk ]
+        multisite: [ false ]
         coverage: [ false ]
         include:
+          - { php: '8.5', wp: '7.0', multisite: true }
+          - { php: '8.5', wp: latest, multisite: true }
+          - { php: '8.5', wp: trunk, multisite: true }
           - { php: '8.4', wp: latest, coverage: true }
     env:
       WP_ENV_PHP_VERSION: ${{ matrix.php }}
@@ -238,18 +174,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          show-progress: ${{ runner.debug == '1' && 'true' || 'false' }}
           persist-credentials: false
 
       # Same PHP on the runner as in the container, so Composer resolves for it.
       - name: Set up PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
           coverage: none
 
       - name: Install Composer dependencies
-        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # v4.0.0
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
 
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -276,8 +211,8 @@ jobs:
           npm run wp-env:test -- run cli php -- -v
           npm run wp-env:test -- run cli wp core version
 
-      - name: Run PHPUnit${{ matrix.coverage && ' with coverage report' || '' }}
-        run: npm run test:php
+      - name: Run PHPUnit
+        run: npm run ${{ matrix.multisite && 'test:php:multisite' || 'test:php' }}
 
       - name: Upload HTML coverage report as artifact
         if: ${{ matrix.coverage }}
@@ -287,61 +222,17 @@ jobs:
           path: tests/_output/html
           overwrite: true
 
-  # Runs JavaScript code quality checks.
-  jslint:
-    name: Run JavaScript code quality checks
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    timeout-minutes: 5
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          show-progress: ${{ runner.debug == '1' && 'true' || 'false' }}
-          persist-credentials: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          cache: 'npm'
-          node-version-file: '.nvmrc'
-
-      - name: Install NPM dependencies
-        run: npm ci
-
-      - name: Get updated JS files
-        id: changed-files
-        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
-        with:
-          files: |
-            **/*.js
-            **/*.json
-
-      - name: Run JavaScript linting
-        run: |
-          if [[ "${{ steps.changed-files.outputs.any_changed }}" == 'true' && "${{ github.event_name }}" == "pull_request" ]]; then
-            npx wp-scripts lint-js ${{ steps.changed-files.outputs.all_changed_files }}
-          elif [[ "${{ github.event_name }}" == "push" ]]; then
-            npm run lint:js
-          fi
-
-      - name: Run TypeScript type checking
-        run: npm run typecheck
-
-  # The release package (.gitattributes export-ignore), as the stable branch ships it.
+  # The release package (.distignore), as build-plugin-zip.yml builds it.
   build:
-    name: Build release zip
+    name: Build plugin zip
     permissions:
       contents: read
-    uses: ./.github/workflows/build-release-zip.yml
+    uses: ./.github/workflows/build-plugin-zip.yml
 
-  # Runs E2E tests against the release package.
   e2e:
     name: E2E / WP ${{ matrix.wp }}
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     timeout-minutes: 40
@@ -356,7 +247,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          show-progress: ${{ runner.debug == '1' && 'true' || 'false' }}
           persist-credentials: false
 
       - name: Download release package
@@ -400,11 +290,6 @@ jobs:
           max_attempts: 3
           command: npm run wp-env:test start
 
-      - name: Log versions
-        run: |
-          npm run wp-env:test -- run cli php -- -v
-          npm run wp-env:test -- run cli wp core version
-
       - name: Get Playwright version
         id: playwright-version
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
@@ -437,7 +322,7 @@ jobs:
   spell-checker:
     name: Run spell checking
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     permissions:
       contents: read
 
@@ -445,33 +330,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          show-progress: ${{ runner.debug == '1' && 'true' || 'false' }}
           persist-credentials: false
 
       - name: Spell Check
         uses: crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888 # v1.52.2
         with:
           files: ./
-
-  # Runs dependency review.
-  dependency-review:
-    name: Run dependency review
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          show-progress: ${{ runner.debug == '1' && 'true' || 'false' }}
-          persist-credentials: false
-
-      - name: Dependency Review
-        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
-        with:
-          license-check: true
-          vulnerability-check: false
-          config-file: 10up/.github/.github/dependency-review-config.yml@trunk

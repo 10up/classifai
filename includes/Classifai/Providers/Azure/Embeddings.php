@@ -1,6 +1,8 @@
 <?php
 /**
  * Azure OpenAI Embeddings integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Azure;
@@ -19,6 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Azure OpenAI provider for embeddings.
+ */
 class Embeddings extends OpenAI {
 	const ID = 'azure_openai_embeddings';
 
@@ -60,7 +65,7 @@ class Embeddings extends OpenAI {
 	/**
 	 * NLU features that are supported by this provider.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	public $nlu_features = array();
 
@@ -170,6 +175,8 @@ class Embeddings extends OpenAI {
 	 * Register what we need for the plugin.
 	 *
 	 * This only fires if can_register returns true.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		add_filter( 'classifai_feature_classification_get_default_settings', array( $this, 'modify_default_feature_settings' ), 10, 2 );
@@ -198,9 +205,9 @@ class Embeddings extends OpenAI {
 	/**
 	 * Modify the default settings for the classification feature.
 	 *
-	 * @param array          $settings Current settings.
+	 * @param array<mixed>   $settings         Current settings.
 	 * @param Classification $feature_instance The feature instance.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function modify_default_feature_settings( array $settings, $feature_instance ): array {
 		remove_filter( 'classifai_feature_classification_get_default_settings', array( $this, 'modify_default_feature_settings' ), 10 );
@@ -227,8 +234,8 @@ class Embeddings extends OpenAI {
 	/**
 	 * Sanitization for the options being saved.
 	 *
-	 * @param array $new_settings Array of settings about to be saved.
-	 * @return array The sanitized settings to be saved.
+	 * @param array<mixed> $new_settings Array of settings about to be saved.
+	 * @return array<mixed> The sanitized settings to be saved.
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$new_settings = parent::sanitize_settings( $new_settings );
@@ -248,7 +255,7 @@ class Embeddings extends OpenAI {
 	/**
 	 * Build and return the API endpoint based on settings.
 	 *
-	 * @param Feature $feature Feature instance
+	 * @param Feature $feature Feature instance.
 	 * @return string
 	 */
 	protected function prep_api_url( ?Feature $feature = null ): string {
@@ -271,7 +278,7 @@ class Embeddings extends OpenAI {
 	/**
 	 * Authenticates our credentials.
 	 *
-	 * @param array $settings Settings being saved
+	 * @param array<mixed> $settings Settings being saved.
 	 * @return bool|WP_Error
 	 */
 	protected function authenticate_credentials( array $settings = array() ) {
@@ -347,6 +354,8 @@ class Embeddings extends OpenAI {
 
 	/**
 	 * Get the data to preview terms.
+	 *
+	 * @return void
 	 */
 	public function get_post_classifier_embeddings_preview_data() {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : false;
@@ -382,7 +391,7 @@ class Embeddings extends OpenAI {
 	 *
 	 * @param int  $post_id ID of post.
 	 * @param bool $force Whether to force generation of embeddings even if they already exist. Default false.
-	 * @return array[]|WP_Error Array of embedding vectors on success, WP_Error on failure.
+	 * @return array<array<mixed>>|WP_Error Array of embedding vectors on success, WP_Error on failure.
 	 */
 	public function generate_embeddings_for_post( int $post_id, bool $force = false ) {
 		// Don't run on autosaves.
@@ -471,10 +480,10 @@ class Embeddings extends OpenAI {
 	/**
 	 * Add terms to a post based on embeddings.
 	 *
-	 * @param int   $post_id ID of post to set terms on.
-	 * @param array $embeddings Embeddings data.
-	 * @param bool  $link Whether to link the terms or not.
-	 * @return array|WP_Error
+	 * @param int          $post_id    ID of post to set terms on.
+	 * @param array<mixed> $embeddings Embeddings data.
+	 * @param bool         $link       Whether to link the terms or not.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function set_terms( int $post_id = 0, array $embeddings = array(), bool $link = true ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -576,8 +585,8 @@ class Embeddings extends OpenAI {
 	/**
 	 * Determine which terms best match a post based on embeddings.
 	 *
-	 * @param array $embeddings An array of embeddings data.
-	 * @return array|WP_Error
+	 * @param array<mixed> $embeddings An array of embeddings data.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function get_terms( array $embeddings = array() ) {
 		if ( empty( $embeddings ) ) {
@@ -647,9 +656,9 @@ class Embeddings extends OpenAI {
 	/**
 	 * Get the similarity between an embedding and all terms.
 	 *
-	 * @param array $embedding Embedding data.
-	 * @param bool  $consider_threshold Whether to consider the threshold setting.
-	 * @return array
+	 * @param array<mixed> $embedding          Embedding data.
+	 * @param bool         $consider_threshold Whether to consider the threshold setting.
+	 * @return array<mixed>
 	 */
 	private function get_embeddings_similarity( array $embedding, bool $consider_threshold = true ): array {
 		$feature              = new Classification();
@@ -744,10 +753,12 @@ class Embeddings extends OpenAI {
 	/**
 	 * Schedules the job to generate embedding data for all terms within a taxonomy.
 	 *
-	 * @param string $taxonomy Taxonomy slug.
-	 * @param bool   $all Whether to generate embeddings for all terms or just those without embeddings.
-	 * @param array  $args     Overridable query args for get_terms()
-	 * @param int    $user_id  The user ID to run this as.
+	 * @param string       $taxonomy Taxonomy slug.
+	 * @param bool         $all      Whether to generate embeddings for all terms or just those without embeddings.
+	 * @param array<mixed> $args     Overridable query args for get_terms().
+	 * @param int          $user_id  The user ID to run this as.
+	 *
+	 * @return void
 	 */
 	private function trigger_taxonomy_update( string $taxonomy = '', bool $all = false, array $args = array(), int $user_id = 0 ) {
 		$feature = new Classification();
@@ -831,10 +842,12 @@ class Embeddings extends OpenAI {
 	/**
 	 * Job to generate embedding data for all terms within a taxonomy.
 	 *
-	 * @param string $taxonomy Taxonomy slug.
-	 * @param bool   $all      Whether to generate embeddings for all terms or just those without embeddings.
-	 * @param array  $args     Overridable query args for get_terms()
-	 * @param int    $user_id  The user ID to run this as.
+	 * @param string       $taxonomy Taxonomy slug.
+	 * @param bool         $all      Whether to generate embeddings for all terms or just those without embeddings.
+	 * @param array<mixed> $args     Overridable query args for get_terms().
+	 * @param int          $user_id  The user ID to run this as.
+	 *
+	 * @return void
 	 */
 	public function generate_embedding_job( string $taxonomy = '', bool $all = false, array $args = array(), int $user_id = 0 ) {
 
@@ -880,7 +893,7 @@ class Embeddings extends OpenAI {
 	 * @param int                                                                     $term_id ID of term being saved.
 	 * @param bool                                                                    $force   Whether to force generation of embeddings even if they already exist. Default false.
 	 * @param \Classifai\Features\Classification|\Classifai\Features\TermCleanup|null $feature The feature instance.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function generate_embeddings_for_term( int $term_id, bool $force = false, ?Feature $feature = null ) {
 		// Ensure the user has permissions to edit.
@@ -969,7 +982,7 @@ class Embeddings extends OpenAI {
 	 *
 	 * @param string       $text    Text to generate the embedding for.
 	 * @param Feature|null $feature Feature instance.
-	 * @return array|boolean|WP_Error
+	 * @return array<mixed>|boolean|WP_Error
 	 */
 	public function generate_embedding( string $text = '', $feature = null ) {
 		if ( ! $feature ) {
@@ -1051,9 +1064,9 @@ class Embeddings extends OpenAI {
 	/**
 	 * Generate embeddings for an array of text.
 	 *
-	 * @param array        $strings Array of text to generate embeddings for.
+	 * @param array<mixed> $strings Array of text to generate embeddings for.
 	 * @param Feature|null $feature Feature instance.
-	 * @return array|boolean|WP_Error
+	 * @return array<mixed>|boolean|WP_Error
 	 */
 	public function generate_embeddings( array $strings = array(), $feature = null ) {
 		if ( ! $feature ) {
@@ -1131,10 +1144,10 @@ class Embeddings extends OpenAI {
 	/**
 	 * Chunk content into smaller pieces with an overlap.
 	 *
-	 * @param string $content Content to chunk.
-	 * @param int    $chunk_size Size of each chunk, in words.
+	 * @param string $content      Content to chunk.
+	 * @param int    $chunk_size   Size of each chunk, in words.
 	 * @param int    $overlap_size Overlap size for each chunk, in words.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function chunk_content( string $content = '', int $chunk_size = 150, $overlap_size = 25 ): array {
 		// Remove multiple whitespaces.
@@ -1210,9 +1223,9 @@ class Embeddings extends OpenAI {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id The Post Id we're processing.
-	 * @param string $route_to_call The route we are processing.
-	 * @param array  $args Optional arguments to pass to the route.
+	 * @param int          $post_id       The Post Id we're processing.
+	 * @param string       $route_to_call The route we are processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
 	 * @return string|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id = 0, string $route_to_call = '', array $args = array() ) {
@@ -1236,7 +1249,7 @@ class Embeddings extends OpenAI {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$settings   = $this->feature_instance->get_settings();

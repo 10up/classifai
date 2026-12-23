@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class ImageCropping.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -55,6 +60,8 @@ class ImageCropping extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -65,6 +72,8 @@ class ImageCropping extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'add_meta_boxes_attachment', array( $this, 'setup_attachment_meta_box' ) );
@@ -77,6 +86,8 @@ class ImageCropping extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -151,9 +162,9 @@ class ImageCropping extends Feature {
 	/**
 	 * Generate smart cropped thumbnails for the image being uploaded.
 	 *
-	 * @param array $metadata      The metadata for the image.
-	 * @param int   $attachment_id Post ID for the attachment.
-	 * @return array
+	 * @param array<mixed> $metadata      The metadata for the image.
+	 * @param int          $attachment_id Post ID for the attachment.
+	 * @return array<mixed>
 	 */
 	public function generate_smart_crops( array $metadata, int $attachment_id ): array {
 		$mode = $this->get_processing_mode();
@@ -178,8 +189,8 @@ class ImageCropping extends Feature {
 	/**
 	 * Adjust the media library attachment size to account for cropped thumbnails.
 	 *
-	 * @param array $response Array of prepared attachment data.
-	 * @return array
+	 * @param array<mixed> $response Array of prepared attachment data.
+	 * @return array<mixed>
 	 */
 	public function set_media_library_attachment_size( $response ) {
 		if ( ! isset( $response['type'] ) || 'image' !== $response['type'] ) {
@@ -200,9 +211,9 @@ class ImageCropping extends Feature {
 	/**
 	 * Save the cropped images.
 	 *
-	 * @param array $result The results to save.
-	 * @param int   $attachment_id The attachment ID.
-	 * @return array
+	 * @param array<mixed> $result        The results to save.
+	 * @param int          $attachment_id The attachment ID.
+	 * @return array<mixed>
 	 */
 	public function save( array $result, int $attachment_id ): array {
 		$metadata = wp_get_attachment_metadata( $attachment_id );
@@ -262,9 +273,25 @@ class ImageCropping extends Feature {
 	}
 
 	/**
+	 * Save the result of an async job, including the updated attachment metadata.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param mixed $result        The results to save.
+	 * @param int   $attachment_id The attachment ID.
+	 *
+	 * @return void
+	 */
+	protected function save_async_result( $result, $attachment_id ) {
+		wp_update_attachment_metadata( $attachment_id, $this->save( $result, $attachment_id ) );
+	}
+
+	/**
 	 * Adds a meta box for rescanning options if the settings are configured.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function setup_attachment_meta_box( \WP_Post $post ) {
 		global $wp_meta_boxes;
@@ -296,6 +323,8 @@ class ImageCropping extends Feature {
 	 * Render the meta box.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function attachment_data_meta_box( \WP_Post $post ) {
 		/**
@@ -312,6 +341,8 @@ class ImageCropping extends Feature {
 
 	/**
 	 * Display meta data.
+	 *
+	 * @return void
 	 */
 	public function attachment_data_meta_box_content() {
 		$smart_crop = get_transient( 'classifai_azure_computer_vision_image_cropping_latest_response' ) ? __( 'Regenerate smart thumbnail', 'classifai' ) : __( 'Create smart thumbnail', 'classifai' );
@@ -332,6 +363,8 @@ class ImageCropping extends Feature {
 	 * Determine if we need to crop the image.
 	 *
 	 * @param int $attachment_id Attachment ID.
+	 *
+	 * @return void
 	 */
 	public function maybe_crop_image( int $attachment_id ) {
 		if ( clean_input( 'rescan-smart-crop' ) ) {
@@ -347,9 +380,9 @@ class ImageCropping extends Feature {
 	/**
 	 * Adds the rescan buttons to the media modal.
 	 *
-	 * @param array         $form_fields Array of fields
+	 * @param array<mixed>  $form_fields Array of fields.
 	 * @param \WP_Post|null $post        Post object for the attachment being viewed.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function add_rescan_button_to_media_modal( array $form_fields, ?\WP_Post $post ): array {
 		if ( null === $post || ! $this->is_feature_enabled() || ! wp_attachment_is_image( $post ) ) {
@@ -380,7 +413,7 @@ class ImageCropping extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -392,8 +425,8 @@ class ImageCropping extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$settings = $this->get_settings();
@@ -448,7 +481,7 @@ class ImageCropping extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_computer_vision', array() );

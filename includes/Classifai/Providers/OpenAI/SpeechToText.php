@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI Speech to Text integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
@@ -13,6 +15,9 @@ use function Classifai\is_attachment;
 use function Classifai\is_remote_url;
 use function Classifai\is_local_path;
 
+/**
+ * OpenAI provider for speech to text.
+ */
 class SpeechToText extends Provider {
 
 	use \Classifai\Providers\OpenAI\OpenAI;
@@ -34,7 +39,7 @@ class SpeechToText extends Provider {
 	/**
 	 * Supported file formats
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	public $file_formats = array(
 		'mp3',
@@ -106,6 +111,8 @@ class SpeechToText extends Provider {
 
 	/**
 	 * Register settings for this provider.
+	 *
+	 * @return void
 	 */
 	public function render_provider_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -146,7 +153,7 @@ class SpeechToText extends Provider {
 	/**
 	 * Get the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -161,8 +168,8 @@ class SpeechToText extends Provider {
 	/**
 	 * Sanitize the settings for this provider.
 	 *
-	 * @param array $new_settings New settings.
-	 * @return array
+	 * @param array<mixed> $new_settings New settings.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings                                    = $this->feature_instance->get_settings();
@@ -182,9 +189,9 @@ class SpeechToText extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param string $audio_resource Attachment ID, URL or system file path to the audio resource.
-	 * @param string $route_to_call The route we are processing.
-	 * @param array  $args Optional arguments to pass to the route.
+	 * @param string       $audio_resource Attachment ID, URL or system file path to the audio resource.
+	 * @param string       $route_to_call  The route we are processing.
+	 * @param array<mixed> $args           Optional arguments to pass to the route.
 	 * @return string|WP_Error
 	 */
 	public function rest_endpoint_callback( string $audio_resource, string $route_to_call = '', array $args = array() ) {
@@ -213,8 +220,8 @@ class SpeechToText extends Provider {
 	/**
 	 * Run the audio transcription process.
 	 *
-	 * @param string $file_path File system path.
-	 * @param array  $args      Optional arguments passed in.
+	 * @param string       $file_path File system path.
+	 * @param array<mixed> $args      Optional arguments passed in.
 	 * @return WP_Error|bool
 	 */
 	public function transcribe_audio( string $file_path = '', array $args = array() ) {
@@ -269,7 +276,7 @@ class SpeechToText extends Provider {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$settings   = $this->feature_instance->get_settings();

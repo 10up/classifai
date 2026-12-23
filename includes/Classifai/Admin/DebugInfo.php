@@ -34,6 +34,8 @@ class DebugInfo {
 	 * Adds hook callbacks.
 	 *
 	 * @since 1.4.0
+	 *
+	 * @return void
 	 */
 	public function register() {
 		add_filter( 'debug_information', array( $this, 'add_classifai_debug_information' ) );
@@ -46,8 +48,8 @@ class DebugInfo {
 	 *
 	 * @since 1.4.0
 	 *
-	 * @param array $information The full array of site debug information.
-	 * @return array Filtered debug information.
+	 * @param array<mixed> $information The full array of site debug information.
+	 * @return array<mixed> Filtered debug information.
 	 */
 	public function add_classifai_debug_information( array $information ): array {
 		$plugin_data = get_plugin_data( CLASSIFAI_PLUGIN );

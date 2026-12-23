@@ -1,4 +1,9 @@
 <?php
+/**
+ * Schedules the Term Cleanup background jobs.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai;
 
@@ -9,6 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Schedules the Term Cleanup background jobs.
+ */
 class TermCleanupScheduler {
 
 	/**
@@ -29,6 +37,8 @@ class TermCleanupScheduler {
 
 	/**
 	 * Initialize the class.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		add_action( $this->job_name, array( $this, 'run' ) );
@@ -37,7 +47,9 @@ class TermCleanupScheduler {
 	/**
 	 * Run the term cleanup job.
 	 *
-	 * @param array $item Item details to process.
+	 * @param array<mixed> $item Item details to process.
+	 *
+	 * @return void
 	 */
 	public function run( array $item = array() ) {
 		$action = $item['action'];
@@ -152,7 +164,9 @@ class TermCleanupScheduler {
 	/**
 	 * Schedule the term cleanup job.
 	 *
-	 * @param array $args Arguments to pass to the job.
+	 * @param array<mixed> $args Arguments to pass to the job.
+	 *
+	 * @return void
 	 */
 	public function schedule( array $args = array() ) {
 		if ( function_exists( 'as_enqueue_async_action' ) ) {
@@ -216,7 +230,7 @@ class TermCleanupScheduler {
 	/**
 	 * Get the arguments for the current job.
 	 *
-	 * @return array|bool
+	 * @return array<mixed>|bool
 	 */
 	public function get_args() {
 		if ( ! class_exists( 'ActionScheduler_Store' ) ) {

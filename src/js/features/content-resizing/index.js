@@ -27,7 +27,7 @@ import {
 	count as getWordCount,
 	count as getCharacterCount,
 } from '@wordpress/wordcount';
-import { __, _nx } from '@wordpress/i18n';
+import { __, _x } from '@wordpress/i18n';
 
 /**
  * Internal dependencies
@@ -161,23 +161,31 @@ const ContentResizingPlugin = () => {
 	useEffect( () => {
 		if ( 'grow' === resizingType ) {
 			setModalTitle(
-				_nx(
-					'Expanded text suggestion',
-					'Expanded text suggestions',
-					textArray.length,
-					'Modal title after expand content resizing.',
-					'classifai'
-				)
+				1 === textArray.length
+					? _x(
+							'Expanded text suggestion',
+							'Modal title after expand content resizing.',
+							'classifai'
+						)
+					: _x(
+							'Expanded text suggestions',
+							'Modal title after expand content resizing.',
+							'classifai'
+						)
 			);
 		} else {
 			setModalTitle(
-				_nx(
-					'Condensed text suggestion',
-					'Condensed text suggestions',
-					textArray.length,
-					'Modal title after condense content resizing.',
-					'classifai'
-				)
+				1 === textArray.length
+					? _x(
+							'Condensed text suggestion',
+							'Modal title after condense content resizing.',
+							'classifai'
+						)
+					: _x(
+							'Condensed text suggestions',
+							'Modal title after condense content resizing.',
+							'classifai'
+						)
 			);
 		}
 	}, [ resizingType, textArray ] );
