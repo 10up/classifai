@@ -62,6 +62,17 @@ class SimilarTermsListTable extends WP_List_Table {
 	}
 
 	/**
+	 * Get the sort order picked by the user.
+	 *
+	 * @return string|false 'name' to sort by name, false for the default order.
+	 */
+	public static function get_requested_orderby() {
+		$orderby = isset( $_REQUEST['orderby'] ) ? sanitize_key( wp_unslash( $_REQUEST['orderby'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		return 'name' === $orderby ? 'name' : false;
+	}
+
+	/**
 	 * Prepares the list of items for displaying.
 	 */
 	public function prepare_items() {
@@ -70,6 +81,8 @@ class SimilarTermsListTable extends WP_List_Table {
 		$hidden   = array();
 		$sortable = $this->get_sortable_columns();
 		$search   = isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		$by_name = 'name' === self::get_requested_orderby();
 
 		$this->_column_headers = array( $columns, $hidden, $sortable );
 
@@ -99,8 +112,8 @@ class SimilarTermsListTable extends WP_List_Table {
 		$terms = get_terms(
 			array(
 				'taxonomy'     => $this->taxonomy,
-				'orderby'      => 'count',
-				'order'        => 'DESC',
+				'orderby'      => $by_name ? 'name' : 'count',
+				'order'        => $by_name ? 'ASC' : 'DESC',
 				'hide_empty'   => false,
 				'fields'       => 'ids',
 				'meta_key'     => 'classifai_similar_terms', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
@@ -158,6 +171,7 @@ class SimilarTermsListTable extends WP_List_Table {
 			'to'       => $term->term_id,
 			'paged'    => $this->get_pagenum(),
 			's'        => isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) : false, // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			'orderby'  => self::get_requested_orderby(),
 		);
 		$merge_url = add_query_arg( $args, wp_nonce_url( admin_url( 'admin-post.php' ), 'classifai_merge_term' ) );
 		$score     = $score ? ( $score > 1 ? $score - 1 : $score ) : '';
@@ -227,6 +241,7 @@ class SimilarTermsListTable extends WP_List_Table {
 			'similar_term' => $similar_term->term_id,
 			'paged'        => $this->get_pagenum(),
 			's'            => isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) : false, // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			'orderby'      => self::get_requested_orderby(),
 		);
 		$skip_url = add_query_arg( $args, wp_nonce_url( admin_url( 'admin-post.php' ), 'classifai_skip_similar_term' ) );
 
@@ -263,6 +278,32 @@ class SimilarTermsListTable extends WP_List_Table {
 			$this->pagination( $which );
 			?>
 			<br class="clear" />
+		</div>
+		<?php
+	}
+
+	/**
+	 * Displays the sort dropdown above the table.
+	 *
+	 * @param string $which The location: Either 'top' or 'bottom'.
+	 */
+	protected function extra_tablenav( $which ) {
+		// Only one dropdown, a second one would override the first on submit.
+		if ( 'top' !== $which ) {
+			return;
+		}
+
+		$orderby = self::get_requested_orderby();
+
+		// No "actions" class, WordPress hides it on small screens.
+		?>
+		<div class="alignleft">
+			<label for="classifai-sort-terms" class="screen-reader-text"><?php esc_html_e( 'Sort terms', 'classifai' ); ?></label>
+			<select name="orderby" id="classifai-sort-terms">
+				<option value="count"><?php esc_html_e( 'Sort by most used', 'classifai' ); ?></option>
+				<option value="name" <?php selected( $orderby, 'name' ); ?>><?php esc_html_e( 'Sort by name (A-Z)', 'classifai' ); ?></option>
+			</select>
+			<?php submit_button( __( 'Sort', 'classifai' ), '', 'classifai_sort', false ); ?>
 		</div>
 		<?php
 	}
