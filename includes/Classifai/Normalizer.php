@@ -42,11 +42,44 @@ class Normalizer {
 		$post_title   = apply_filters( 'the_title', $post->post_title );
 
 		/* Strip shortcodes but keep internal caption text */
-		$post_content = preg_replace( '#\[.+\](.+)\[/.+\]#', '$1', $post_content );
+		$post_content = $this->strip_shortcode_tags( $post_content );
 
 		$post_content = $this->normalize_content( $post_content, $post_title, $post_id );
 
 		return $post_content;
+	}
+
+	/**
+	 * Strips the tags of enclosing shortcodes but keeps the text inside them.
+	 *
+	 * An opening tag is only matched with a closing tag of the same name, so text
+	 * between two shortcodes is kept. Shortcodes don't need to be registered.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param string $content The content to strip shortcode tags from.
+	 * @return string
+	 */
+	public function strip_shortcode_tags( $content ): string {
+		// Filters on the_content can return something other than a string.
+		$content = (string) $content;
+
+		// The characters excluded from the name are the ones add_shortcode() doesn't allow.
+		$pattern = '#\[([^<>&/\[\]\x00-\x20=]++)(?:\s[^\[\]]*+)?\](.*?)\[/\1\]#s';
+
+		// Each pass strips one level, so repeat until no nested shortcodes are left.
+		do {
+			$stripped = preg_replace( $pattern, '$2', $content, -1, $count );
+
+			// Keep what we have if the pattern fails, for example on a backtrack limit.
+			if ( null === $stripped ) {
+				break;
+			}
+
+			$content = $stripped;
+		} while ( $count > 0 );
+
+		return $content;
 	}
 
 	/**
