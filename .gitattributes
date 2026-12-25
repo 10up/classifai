@@ -1,7 +1,6 @@
 # Directories
 /.git export-ignore
 /.github export-ignore
-/.husky export-ignore
 /.vscode export-ignore
 /bin export-ignore
 /docs export-ignore

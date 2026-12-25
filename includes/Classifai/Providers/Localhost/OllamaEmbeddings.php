@@ -425,6 +425,11 @@ class OllamaEmbeddings extends Ollama {
 			wp_send_json_error( esc_html__( 'Failed nonce check.', 'classifai' ) );
 		}
 
+		// The previewer is only shown on the settings screen, which requires manage_options.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( esc_html__( 'You do not have permission to preview posts.', 'classifai' ) );
+		}
+
 		// Preview requests use a provider instance created without a feature.
 		if ( ! $this->feature_instance ) {
 			$this->feature_instance = new Classification();

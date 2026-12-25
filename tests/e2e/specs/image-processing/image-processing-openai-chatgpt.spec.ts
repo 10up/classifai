@@ -49,7 +49,9 @@ for ( const provider of [ 'openai_chatgpt', 'xai_grok' ] as const ) {
 					.locator( '.classifai-provider-select select' )
 					.selectOption( provider );
 
-				await page.locator( `#${ provider }_api_key` ).fill( 'password' );
+				await page
+					.locator( `#${ provider }_api_key` )
+					.fill( 'password' );
 				await page
 					.locator(
 						'.processing-mode-radio-control input[value="automatic"]'
@@ -57,15 +59,16 @@ for ( const provider of [ 'openai_chatgpt', 'xai_grok' ] as const ) {
 					.check();
 
 				// Allow feature to admin.
-				const permButton = page.locator(
-					'.components-panel__body.classifai-settings__user-permissions button'
-				).first();
+				const permButton = page
+					.locator(
+						'.components-panel__body.classifai-settings__user-permissions button'
+					)
+					.first();
 				await permButton.waitFor( { state: 'attached' } );
 				const panelBody = permButton.locator(
 					'xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " components-panel__body ")][1]'
 				);
-				const cls =
-					( await panelBody.getAttribute( 'class' ) ) || '';
+				const cls = ( await panelBody.getAttribute( 'class' ) ) || '';
 				if ( ! cls.includes( 'is-opened' ) ) {
 					await permButton.click();
 				}
@@ -73,9 +76,7 @@ for ( const provider of [ 'openai_chatgpt', 'xai_grok' ] as const ) {
 					.locator( '.settings-allowed-roles input#administrator' )
 					.check();
 				await page
-					.locator(
-						'.classifai-settings__user-based-opt-out input'
-					)
+					.locator( '.classifai-settings__user-based-opt-out input' )
 					.uncheck();
 
 				// Disable access for all users. Dispatch directly to the store
@@ -87,9 +88,6 @@ for ( const provider of [ 'openai_chatgpt', 'xai_grok' ] as const ) {
 				// races with React.
 
 				await page.evaluate( () => {
-
-					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-
 					// @ts-ignore
 
 					window.wp.data
@@ -97,7 +95,6 @@ for ( const provider of [ 'openai_chatgpt', 'xai_grok' ] as const ) {
 						.dispatch( 'classifai-settings' )
 
 						.setFeatureSettings( { users: [] } );
-
 				} );
 
 				const responsePromise = page.waitForResponse(
@@ -148,9 +145,7 @@ for ( const provider of [ 'openai_chatgpt', 'xai_grok' ] as const ) {
 			await classifaiUtils.saveFeatureSettings();
 			await page.goto( '/wp-admin/upload.php?mode=grid' ); // Ensure grid mode is enabled.
 			await page.goto( '/wp-admin/media-new.php' );
-			await expect(
-				page.locator( '#plupload-upload-ui' )
-			).toBeVisible();
+			await expect( page.locator( '#plupload-upload-ui' ) ).toBeVisible();
 			await page
 				.locator( '#plupload-upload-ui input[type=file]' )
 				.setInputFiles(
@@ -224,9 +219,7 @@ for ( const provider of [ 'openai_chatgpt', 'xai_grok' ] as const ) {
 				.locator( '.classifai-descriptive-text-fields input#alt' )
 				.uncheck();
 			await page
-				.locator(
-					'.classifai-descriptive-text-fields input#caption'
-				)
+				.locator( '.classifai-descriptive-text-fields input#caption' )
 				.uncheck();
 			await page
 				.locator(
@@ -257,9 +250,7 @@ for ( const provider of [ 'openai_chatgpt', 'xai_grok' ] as const ) {
 				.locator( '.classifai-descriptive-text-fields input#alt' )
 				.check();
 			await page
-				.locator(
-					'.classifai-descriptive-text-fields input#caption'
-				)
+				.locator( '.classifai-descriptive-text-fields input#caption' )
 				.check();
 			await page
 				.locator(
@@ -473,9 +464,7 @@ test.describe( 'OpenAI ChatGPT Image Tag and Text Generator Tests', () => {
 				.locator( '.classifai-provider-select select' )
 				.selectOption( 'openai_chatgpt' );
 
-			await page
-				.locator( '#openai_chatgpt_api_key' )
-				.fill( 'password' );
+			await page.locator( '#openai_chatgpt_api_key' ).fill( 'password' );
 			await page
 				.locator(
 					'.processing-mode-radio-control input[value="automatic"]'
@@ -483,9 +472,11 @@ test.describe( 'OpenAI ChatGPT Image Tag and Text Generator Tests', () => {
 				.check();
 
 			// Allow feature to admin.
-			const permButton = page.locator(
-				'.components-panel__body.classifai-settings__user-permissions button'
-			).first();
+			const permButton = page
+				.locator(
+					'.components-panel__body.classifai-settings__user-permissions button'
+				)
+				.first();
 			await permButton.waitFor( { state: 'attached' } );
 			const panelBody = permButton.locator(
 				'xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " components-panel__body ")][1]'
@@ -510,9 +501,6 @@ test.describe( 'OpenAI ChatGPT Image Tag and Text Generator Tests', () => {
 			// races with React.
 
 			await page.evaluate( () => {
-
-				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-
 				// @ts-ignore
 
 				window.wp.data
@@ -520,14 +508,11 @@ test.describe( 'OpenAI ChatGPT Image Tag and Text Generator Tests', () => {
 					.dispatch( 'classifai-settings' )
 
 					.setFeatureSettings( { users: [] } );
-
 			} );
 
 			const responsePromise = page.waitForResponse(
 				( res ) =>
-					res
-						.url()
-						.includes( '/wp-json/classifai/v1/settings/' ) &&
+					res.url().includes( '/wp-json/classifai/v1/settings/' ) &&
 					res.request().method() === 'POST'
 			);
 			await page
@@ -589,9 +574,7 @@ test.describe( 'OpenAI ChatGPT Image Tag and Text Generator Tests', () => {
 				.first()
 		).toContainText( 'ClassifAI Image Processing' );
 		await expect(
-			page.locator(
-				'#classifai_image_processing label[for=rescan-tags]'
-			)
+			page.locator( '#classifai_image_processing label[for=rescan-tags]' )
 		).toContainText( 'Rescan image for new tags' );
 		await expect(
 			page.locator( '#classifai_image_processing label[for=rescan-ocr]' )
@@ -629,8 +612,8 @@ test.describe( 'OpenAI ChatGPT Image Tag and Text Generator Tests', () => {
 		await expect(
 			page.locator( '#classifai-rescan-image-tags' )
 		).toContainText( 'Rescan' );
-		await expect(
-			page.locator( '#classifai-rescan-ocr' )
-		).toContainText( 'Rescan' );
+		await expect( page.locator( '#classifai-rescan-ocr' ) ).toContainText(
+			'Rescan'
+		);
 	} );
 } );

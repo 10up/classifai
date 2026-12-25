@@ -61,9 +61,7 @@ test.describe( 'PDF read Tests', () => {
 		await page
 			.locator( '#ms_computer_vision_endpoint_url' )
 			.fill( 'http://e2e-test-image-processing.test' );
-		await page
-			.locator( '#ms_computer_vision_api_key' )
-			.fill( 'password' );
+		await page.locator( '#ms_computer_vision_api_key' ).fill( 'password' );
 		await classifaiUtils.enableFeature();
 		await classifaiUtils.saveFeatureSettings();
 	} );
@@ -210,9 +208,7 @@ test.describe( 'PDF read Tests', () => {
 		);
 
 		// opt-out
-		await classifaiUtils.optOutFeature(
-			'feature_pdf_to_text_generation'
-		);
+		await classifaiUtils.optOutFeature( 'feature_pdf_to_text_generation' );
 
 		// Verify that the feature is not available.
 		await page.goto( pdfEditLink );
@@ -221,9 +217,7 @@ test.describe( 'PDF read Tests', () => {
 		).toHaveCount( 0 );
 
 		// opt-in
-		await classifaiUtils.optInFeature(
-			'feature_pdf_to_text_generation'
-		);
+		await classifaiUtils.optInFeature( 'feature_pdf_to_text_generation' );
 
 		// Verify that the feature is available.
 		await page.goto( pdfEditLink );

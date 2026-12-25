@@ -5,7 +5,7 @@ test.describe( '[Language processing] Title Generation Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 		const page = await browser.newPage();
@@ -46,9 +46,7 @@ test.describe( '[Language processing] Title Generation Tests', () => {
 
 		await classifaiUtils.enableFeature();
 		await classifaiUtils.allowFeatureToAdmin();
-		await page
-			.locator( '#azure_openai_number_of_suggestions' )
-			.fill( '1' );
+		await page.locator( '#azure_openai_number_of_suggestions' ).fill( '1' );
 		await classifaiUtils.saveFeatureSettings();
 	} );
 

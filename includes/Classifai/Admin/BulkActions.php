@@ -165,6 +165,10 @@ class BulkActions {
 		$action = '';
 
 		foreach ( $post_ids as $post_id ) {
+			if ( ! current_user_can( 'edit_post', $post_id ) ) {
+				continue;
+			}
+
 			switch ( $doaction ) {
 				case Classification::ID:
 					// Check to see if processing is disabled and overwrite that.
@@ -312,6 +316,10 @@ class BulkActions {
 	 * @return array
 	 */
 	public function register_language_processing_row_action( array $actions, \WP_Post $post ): array {
+		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+			return $actions;
+		}
+
 		foreach ( $this->language_processing_features as $feature ) {
 			if ( ! $feature->is_feature_enabled() ) {
 				continue;
@@ -444,6 +452,10 @@ class BulkActions {
 		}
 
 		foreach ( $attachment_ids as $attachment_id ) {
+			if ( ! current_user_can( 'edit_post', $attachment_id ) ) {
+				continue;
+			}
+
 			$current_meta = wp_get_attachment_metadata( $attachment_id );
 
 			switch ( $doaction ) {
@@ -526,6 +538,10 @@ class BulkActions {
 	 * @return array
 	 */
 	public function register_media_processing_row_action( array $actions, \WP_Post $post ): array {
+		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+			return $actions;
+		}
+
 		if ( attachment_is_pdf( $post ) && ( new PDFTextExtraction() )->is_feature_enabled() ) {
 			$actions[ PDFTextExtraction::ID ] = sprintf(
 				'<a href="%s">%s</a>',

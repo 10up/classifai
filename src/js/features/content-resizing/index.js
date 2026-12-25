@@ -20,6 +20,7 @@ import {
 } from '@wordpress/data';
 import { useState, useEffect, useRef } from '@wordpress/element';
 import { __unstableStripHTML as stripHTML } from '@wordpress/dom';
+import { escapeHTML } from '@wordpress/escape-html';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { Modal, ToolbarDropdownMenu, Button } from '@wordpress/components';
 import {
@@ -502,10 +503,12 @@ function processAnimation( content = '', wrapperRef ) {
 		if ( randomWordIndexes.includes( index ) ) {
 			// eslint-disable-next-line no-restricted-syntax -- not generating IDs; random color for animation.
 			const randomColorIndex = Math.floor( Math.random() * 5 );
-			return `<span class="classifai-content-resize__blot" style="background-color: ${ colorsArray[ randomColorIndex ] }">${ char }</span>`;
+			return `<span class="classifai-content-resize__blot" style="background-color: ${
+				colorsArray[ randomColorIndex ]
+			}">${ escapeHTML( char ) }</span>`;
 		}
 
-		return char;
+		return escapeHTML( char );
 	} );
 
 	wrapperRef.current.innerHTML = formattedCharArray.join( ' ' );

@@ -94,7 +94,7 @@ abstract class TestCase extends WP_UnitTestCase {
 	 * real provider URLs. Removed automatically in tear_down().
 	 */
 	protected function load_e2e_fixtures() {
-		$plugin = dirname( __DIR__ ) . '/test-plugin/e2e-test-plugin.php';
+		$plugin = dirname( __DIR__ ) . '/e2e-plugins/classifai-e2e-test-request-mock-plugin/classifai-e2e-test-request-mock-plugin.php';
 
 		if ( ! function_exists( 'classifai_test_mock_http_requests' ) ) {
 			require_once $plugin;
@@ -112,7 +112,7 @@ abstract class TestCase extends WP_UnitTestCase {
 	 */
 	protected function get_fixture( string $name ) {
 		$name = preg_replace( '/\.json$/', '', $name );
-		$path = dirname( __DIR__ ) . '/test-plugin/' . $name . '.json';
+		$path = dirname( __DIR__ ) . '/e2e-plugins/classifai-e2e-test-request-mock-plugin/' . $name . '.json';
 
 		if ( ! file_exists( $path ) ) {
 			$this->fail( "Fixture not found: {$path}" );
@@ -133,7 +133,10 @@ abstract class TestCase extends WP_UnitTestCase {
 
 		// Feature::get_default_settings() is protected; reach it via reflection.
 		$method = new \ReflectionMethod( $feature, 'get_default_settings' );
-		$method->setAccessible( true );
+		// Needed before PHP 8.1; deprecated in PHP 8.5.
+		if ( PHP_VERSION_ID < 80100 ) {
+			$method->setAccessible( true );
+		}
 		$defaults = $method->invoke( $feature );
 
 		$settings = array_replace_recursive( $defaults, $overrides );

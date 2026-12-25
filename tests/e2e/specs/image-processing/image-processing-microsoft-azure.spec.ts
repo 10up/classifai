@@ -86,9 +86,6 @@ test.describe( 'Image processing Tests', () => {
 			// races with React.
 
 			await page.evaluate( () => {
-
-				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-
 				// @ts-ignore
 
 				window.wp.data
@@ -96,14 +93,11 @@ test.describe( 'Image processing Tests', () => {
 					.dispatch( 'classifai-settings' )
 
 					.setFeatureSettings( { users: [] } );
-
 			} );
 
 			const responsePromise = page.waitForResponse(
 				( res ) =>
-					res
-						.url()
-						.includes( '/wp-json/classifai/v1/settings/' ) &&
+					res.url().includes( '/wp-json/classifai/v1/settings/' ) &&
 					res.request().method() === 'POST'
 			);
 			await page
@@ -178,9 +172,7 @@ test.describe( 'Image processing Tests', () => {
 			)
 		).toContainText( 'No descriptive text? Rescan image' );
 		await expect(
-			page.locator(
-				'#classifai_image_processing label[for=rescan-tags]'
-			)
+			page.locator( '#classifai_image_processing label[for=rescan-tags]' )
 		).toContainText( 'Rescan image for new tags' );
 		await expect(
 			page.locator( '#classifai_image_processing label[for=rescan-ocr]' )
@@ -229,9 +221,9 @@ test.describe( 'Image processing Tests', () => {
 		await expect(
 			page.locator( '#classifai-rescan-image-tags' )
 		).toContainText( 'Rescan' );
-		await expect(
-			page.locator( '#classifai-rescan-ocr' )
-		).toContainText( 'Rescan' );
+		await expect( page.locator( '#classifai-rescan-ocr' ) ).toContainText(
+			'Rescan'
+		);
 		await expect(
 			page.locator( '#classifai-rescan-smart-crop' )
 		).toBeVisible();
@@ -247,9 +239,7 @@ test.describe( 'Image processing Tests', () => {
 		);
 		await page.waitForTimeout( 1000 );
 		await page
-			.locator(
-				'.processing-mode-radio-control input[value="manual"]'
-			)
+			.locator( '.processing-mode-radio-control input[value="manual"]' )
 			.check();
 		await classifaiUtils.saveFeatureSettings();
 
@@ -258,9 +248,7 @@ test.describe( 'Image processing Tests', () => {
 		);
 		await page.waitForTimeout( 1000 );
 		await page
-			.locator(
-				'.processing-mode-radio-control input[value="manual"]'
-			)
+			.locator( '.processing-mode-radio-control input[value="manual"]' )
 			.check();
 		await classifaiUtils.saveFeatureSettings();
 
@@ -269,9 +257,7 @@ test.describe( 'Image processing Tests', () => {
 		);
 		await page.waitForTimeout( 1000 );
 		await page
-			.locator(
-				'.processing-mode-radio-control input[value="manual"]'
-			)
+			.locator( '.processing-mode-radio-control input[value="manual"]' )
 			.check();
 		await classifaiUtils.saveFeatureSettings();
 
@@ -280,9 +266,7 @@ test.describe( 'Image processing Tests', () => {
 		);
 		await page.waitForTimeout( 1000 );
 		await page
-			.locator(
-				'.processing-mode-radio-control input[value="manual"]'
-			)
+			.locator( '.processing-mode-radio-control input[value="manual"]' )
 			.check();
 		await classifaiUtils.saveFeatureSettings();
 
@@ -319,9 +303,7 @@ test.describe( 'Image processing Tests', () => {
 			)
 		).toContainText( 'Generate descriptive text' );
 		await expect(
-			page.locator(
-				'#classifai_image_processing label[for=rescan-tags]'
-			)
+			page.locator( '#classifai_image_processing label[for=rescan-tags]' )
 		).toContainText( 'Generate image tags' );
 		await expect(
 			page.locator( '#classifai_image_processing label[for=rescan-ocr]' )
@@ -334,9 +316,7 @@ test.describe( 'Image processing Tests', () => {
 
 		// Verify generated Data.
 		await expect( page.locator( '#attachment_alt' ) ).toHaveValue( '' );
-		await expect( page.locator( '#attachment_content' ) ).toHaveValue(
-			''
-		);
+		await expect( page.locator( '#attachment_content' ) ).toHaveValue( '' );
 		await expect(
 			page.locator( '#classifai-image-tags ul.tagchecklist li' )
 		).toHaveCount( 0 );
@@ -466,10 +446,9 @@ test.describe( 'Image processing Tests', () => {
 			[ 'administrator' ]
 		);
 		await page.waitForTimeout( 500 );
-		await classifaiUtils.disableFeatureForRoles(
-			'feature_image_cropping',
-			[ 'administrator' ]
-		);
+		await classifaiUtils.disableFeatureForRoles( 'feature_image_cropping', [
+			'administrator',
+		] );
 		await page.waitForTimeout( 500 );
 		await classifaiUtils.disableFeatureForRoles(
 			'feature_image_to_text_generator',
@@ -491,10 +470,9 @@ test.describe( 'Image processing Tests', () => {
 			[ 'administrator' ]
 		);
 		await page.waitForTimeout( 500 );
-		await classifaiUtils.enableFeatureForRoles(
-			'feature_image_cropping',
-			[ 'administrator' ]
-		);
+		await classifaiUtils.enableFeatureForRoles( 'feature_image_cropping', [
+			'administrator',
+		] );
 		await page.waitForTimeout( 500 );
 		await classifaiUtils.enableFeatureForRoles(
 			'feature_image_to_text_generator',
@@ -526,10 +504,9 @@ test.describe( 'Image processing Tests', () => {
 			[ 'administrator' ]
 		);
 		await page.waitForTimeout( 500 );
-		await classifaiUtils.disableFeatureForRoles(
-			'feature_image_cropping',
-			[ 'administrator' ]
-		);
+		await classifaiUtils.disableFeatureForRoles( 'feature_image_cropping', [
+			'administrator',
+		] );
 		await page.waitForTimeout( 500 );
 		await classifaiUtils.disableFeatureForRoles(
 			'feature_image_to_text_generator',
@@ -550,10 +527,9 @@ test.describe( 'Image processing Tests', () => {
 			[ 'admin' ]
 		);
 		await page.waitForTimeout( 500 );
-		await classifaiUtils.enableFeatureForUsers(
-			'feature_image_cropping',
-			[ 'admin' ]
-		);
+		await classifaiUtils.enableFeatureForUsers( 'feature_image_cropping', [
+			'admin',
+		] );
 		await page.waitForTimeout( 500 );
 		await classifaiUtils.enableFeatureForUsers(
 			'feature_image_to_text_generator',
@@ -592,9 +568,7 @@ test.describe( 'Image processing Tests', () => {
 		);
 		await classifaiUtils.optOutFeature( 'feature_image_tags_generator' );
 		await classifaiUtils.optOutFeature( 'feature_image_cropping' );
-		await classifaiUtils.optOutFeature(
-			'feature_image_to_text_generator'
-		);
+		await classifaiUtils.optOutFeature( 'feature_image_to_text_generator' );
 
 		// Verify that the feature is not available.
 		await page.waitForTimeout( 1000 );
@@ -606,9 +580,7 @@ test.describe( 'Image processing Tests', () => {
 		);
 		await classifaiUtils.optInFeature( 'feature_image_tags_generator' );
 		await classifaiUtils.optInFeature( 'feature_image_cropping' );
-		await classifaiUtils.optInFeature(
-			'feature_image_to_text_generator'
-		);
+		await classifaiUtils.optInFeature( 'feature_image_to_text_generator' );
 
 		// Verify that the feature is available.
 		await page.waitForTimeout( 1000 );

@@ -4,7 +4,7 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 		const page = await browser.newPage();
@@ -57,9 +57,7 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 			await toggle.check();
 		}
 
-		await page
-			.locator( 'input#googleai_gemini_api_key' )
-			.fill( 'abc123' );
+		await page.locator( 'input#googleai_gemini_api_key' ).fill( 'abc123' );
 
 		const responsePromise = page.waitForResponse(
 			( res ) =>
@@ -97,10 +95,16 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 			.locator( '.components-button', { hasText: 'Expand this text' } )
 			.click();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat', { hasText: '+8 words' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat',
+				{ hasText: '+8 words' }
+			)
 		).toBeVisible();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat', { hasText: '+49 characters' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat',
+				{ hasText: '+49 characters' }
+			)
 		).toBeVisible();
 		await page
 			.locator(
@@ -125,10 +129,16 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 			.locator( '.components-button', { hasText: 'Condense this text' } )
 			.click();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat', { hasText: '-5 words' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat',
+				{ hasText: '-5 words' }
+			)
 		).toBeVisible();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat', { hasText: '-27 characters' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat',
+				{ hasText: '-27 characters' }
+			)
 		).toBeVisible();
 		await page
 			.locator(

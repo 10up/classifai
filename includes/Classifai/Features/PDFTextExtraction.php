@@ -228,7 +228,7 @@ class PDFTextExtraction extends Feature {
 		return wp_update_post(
 			array(
 				'ID'           => $attachment_id,
-				'post_content' => $result,
+				'post_content' => sanitize_textarea_field( $result ),
 			)
 		);
 	}

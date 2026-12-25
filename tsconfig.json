@@ -49,6 +49,9 @@
 		"incremental": true,
 
 		// Completeness
+		// TypeScript 6 (via @wordpress/scripts 37) deprecates baseUrl and
+		// esModuleInterop=false; keep the current behaviour until TypeScript 7.
+		"ignoreDeprecations": "6.0",
 		"skipLibCheck": true,
 		"typeRoots": [ "./node_modules/@types" ],
 		"types": [],

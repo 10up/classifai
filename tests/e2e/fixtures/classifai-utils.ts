@@ -4,7 +4,11 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import type { Admin, Editor, RequestUtils } from '@wordpress/e2e-test-utils-playwright';
+import type {
+	Admin,
+	Editor,
+	RequestUtils,
+} from '@wordpress/e2e-test-utils-playwright';
 
 import { getNLUData } from './test-data';
 
@@ -129,9 +133,9 @@ export class ClassifAIUtils {
 	}
 
 	async disableFeatureIfEnabled(): Promise< void > {
-		const toggle = this.page.locator(
-			'.components-form-toggle__input'
-		).first();
+		const toggle = this.page
+			.locator( '.components-form-toggle__input' )
+			.first();
 		if ( ( await toggle.count() ) && ( await toggle.isChecked() ) ) {
 			await toggle.click();
 		}
@@ -264,13 +268,13 @@ export class ClassifAIUtils {
 				id: number;
 				slug: string;
 			} >;
-			const match = data.find( ( u ) => u.slug === username ) ?? data[ 0 ];
+			const match =
+				data.find( ( u ) => u.slug === username ) ?? data[ 0 ];
 			if ( match ) {
 				userIds.push( match.id );
 			}
 		}
 		await this.page.evaluate( ( ids: number[] ) => {
-			// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 			// @ts-ignore
 			window.wp.data
 				.dispatch( 'classifai-settings' )
@@ -288,7 +292,6 @@ export class ClassifAIUtils {
 		// the store is deterministic and the subsequent saveFeatureSettings
 		// call persists it.
 		await this.page.evaluate( () => {
-			// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 			// @ts-ignore
 			window.wp.data
 				.dispatch( 'classifai-settings' )
@@ -316,9 +319,9 @@ export class ClassifAIUtils {
 			.locator( `#classifai_opted_out_features_${ feature }` )
 			.check();
 		await this.page.locator( '#submit' ).click();
-		await expect(
-			this.page.locator( '#message.notice' )
-		).toContainText( 'Profile updated.' );
+		await expect( this.page.locator( '#message.notice' ) ).toContainText(
+			'Profile updated.'
+		);
 	}
 
 	async optInFeature( feature: FeatureKey ): Promise< void > {
@@ -327,9 +330,9 @@ export class ClassifAIUtils {
 			.locator( `#classifai_opted_out_features_${ feature }` )
 			.uncheck();
 		await this.page.locator( '#submit' ).click();
-		await expect(
-			this.page.locator( '#message.notice' )
-		).toContainText( 'Profile updated.' );
+		await expect( this.page.locator( '#message.notice' ) ).toContainText(
+			'Profile updated.'
+		);
 	}
 
 	async optInAllFeatures(): Promise< void > {
@@ -348,9 +351,9 @@ export class ClassifAIUtils {
 			}
 		}
 		await this.page.locator( '#submit' ).click();
-		await expect(
-			this.page.locator( '#message.notice' )
-		).toContainText( 'Profile updated.' );
+		await expect( this.page.locator( '#message.notice' ) ).toContainText(
+			'Profile updated.'
+		);
 	}
 
 	// ---------- Credential reuse modal toggle ----------
@@ -377,7 +380,7 @@ export class ClassifAIUtils {
 	async disableClassicEditor(): Promise< void > {
 		try {
 			await this.requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// already inactive
 		}
 	}
@@ -385,7 +388,7 @@ export class ClassifAIUtils {
 	async enableClassicEditor(): Promise< void > {
 		try {
 			await this.requestUtils.activatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// already active
 		}
 	}
@@ -393,7 +396,7 @@ export class ClassifAIUtils {
 	async enableElasticPress(): Promise< void > {
 		try {
 			await this.requestUtils.activatePlugin( 'elasticpress' );
-		} catch ( _ ) {
+		} catch {
 			// already active
 		}
 	}
@@ -401,7 +404,7 @@ export class ClassifAIUtils {
 	async disableElasticPress(): Promise< void > {
 		try {
 			await this.requestUtils.deactivatePlugin( 'elasticpress' );
-		} catch ( _ ) {
+		} catch {
 			// already inactive
 		}
 	}
@@ -409,7 +412,7 @@ export class ClassifAIUtils {
 	async activateWooCommerce(): Promise< void > {
 		try {
 			await this.requestUtils.activatePlugin( 'woocommerce' );
-		} catch ( _ ) {
+		} catch {
 			// already active
 		}
 	}
@@ -417,7 +420,7 @@ export class ClassifAIUtils {
 	async deactivateWooCommerce(): Promise< void > {
 		try {
 			await this.requestUtils.deactivatePlugin( 'woocommerce' );
-		} catch ( _ ) {
+		} catch {
 			// already inactive
 		}
 	}
@@ -432,7 +435,7 @@ export class ClassifAIUtils {
 			if ( await closeBtn.count() ) {
 				await closeBtn.first().click( { timeout: 1000 } );
 			}
-		} catch ( _ ) {
+		} catch {
 			// Welcome guide already dismissed.
 		}
 	}
@@ -458,13 +461,16 @@ export class ClassifAIUtils {
 		// Title-only navigation: URL-param `content` makes WP wrap the content
 		// in a Classic (`core/freeform`) block, which breaks ClassifAI features
 		// that only target paragraph blocks (resize, etc.). We type the
-		// content into the default block appender instead.
+		// content into the default block appender instead. WP 7.2+ starts a
+		// new post with an empty paragraph block in place of the appender.
 		await this.admin.createNewPost( { title } );
 		await this.closeWelcomeGuide();
 
 		if ( content ) {
 			const appender = this.editor.canvas
-				.locator( '.block-editor-default-block-appender__content' )
+				.locator(
+					'.block-editor-default-block-appender__content, [data-type="core/paragraph"][data-empty="true"]'
+				)
 				.first();
 			await appender.waitFor( { state: 'visible', timeout: 10000 } );
 			await appender.click();
@@ -488,13 +494,12 @@ export class ClassifAIUtils {
 		// block toolbar can call `focusFirstParagraph()`.
 		try {
 			await this.page.evaluate( () => {
-				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 				// @ts-ignore
 				window.wp.data
 					.dispatch( 'core/block-editor' )
 					.clearSelectedBlock();
 			} );
-		} catch ( _ ) {
+		} catch {
 			// wp.data not available outside the editor.
 		}
 	}
@@ -605,6 +610,8 @@ export class ClassifAIUtils {
 	 * Create a publish-state post via REST and navigate to its edit page in the
 	 * block editor. Verify helpers use this so they don't depend on whatever
 	 * post (or post type) happens to be first on /wp-admin/edit.php.
+	 *
+	 * @param title Title of the post to create.
 	 */
 	async editFreshPostInBlockEditor( title: string ): Promise< void > {
 		const post = ( await this.requestUtils.createPost( {
@@ -626,6 +633,19 @@ export class ClassifAIUtils {
 		await this.closeWelcomeGuide();
 	}
 
+	/**
+	 * Open the excerpt control of the post sidebar: the excerpt dropdown up to
+	 * WP 7.1, the "Edit Excerpt" button of the post summary on WP 7.2+.
+	 */
+	async openExcerptPanel(): Promise< void > {
+		await this.page
+			.locator(
+				'.editor-post-excerpt__dropdown button, button[aria-label="Edit Excerpt"]'
+			)
+			.first()
+			.click();
+	}
+
 	async verifyExcerptGenerationEnabled( enabled = true ): Promise< void > {
 		await this.openFirstPostInList();
 
@@ -634,9 +654,7 @@ export class ClassifAIUtils {
 		await this.activatePostTab();
 
 		// Find and open the excerpt panel.
-		await this.page
-			.locator( '.editor-post-excerpt__dropdown button' )
-			.click();
+		await this.openExcerptPanel();
 
 		const btn = this.page.locator( '.classifai-excerpt-generation button' );
 		if ( enabled ) {
@@ -661,7 +679,7 @@ export class ClassifAIUtils {
 			// control proves the feature is hidden.
 			try {
 				await this.focusFirstParagraph();
-			} catch ( _ ) {
+			} catch {
 				// noop
 			}
 			await expect(
@@ -697,7 +715,9 @@ export class ClassifAIUtils {
 	async verifyTextToSpeechEnabled( enabled = true ): Promise< void > {
 		await this.openFirstPostInList();
 		await this.openClassifAIPostPanel();
-		const btn = this.page.locator( '#classifai-audio-controls__preview-btn' );
+		const btn = this.page.locator(
+			'#classifai-audio-controls__preview-btn'
+		);
 		if ( enabled ) {
 			await expect( btn ).toBeVisible();
 		} else {
@@ -766,7 +786,9 @@ export class ClassifAIUtils {
 		const chatBtn = this.page.locator( '.classifai-chat-button' ).first();
 		if ( enabled ) {
 			await chatBtn.click( { force: true } );
-			await expect( this.page.locator( '.classifai-chat-ui' ) ).toBeVisible();
+			await expect(
+				this.page.locator( '.classifai-chat-ui' )
+			).toBeVisible();
 		} else {
 			await expect( chatBtn ).toHaveCount( 0 );
 		}
@@ -826,9 +848,10 @@ export class ClassifAIUtils {
 
 		// Click whichever featured image button exists. Newer WP renders a single
 		// "Set featured image" button; the legacy panel exposes
-		// `.editor-post-featured-image__toggle` once the panel is opened.
+		// `.editor-post-featured-image__toggle` once the panel is opened. WP 7.2+
+		// renders the featured image as a field of the post summary.
 		const toggle = this.page.locator(
-			'.editor-post-featured-image__toggle, .editor-post-featured-image__container button, button:has-text("Set featured image")'
+			'.editor-post-featured-image__toggle, .editor-post-featured-image__container button, button:has-text("Set featured image"), [data-field-id="featured_media"] [role="button"]'
 		);
 		await toggle.first().click();
 	}
@@ -898,7 +921,7 @@ export class ClassifAIUtils {
 		if ( taxonomy === 'tags' ) {
 			(
 				[ 'categories', 'keywords', 'concepts', 'entities' ] as const
-			).forEach( ( taxo ) => {
+			 ).forEach( ( taxo ) => {
 				terms.push( ...getNLUData( taxo, threshold ) );
 			} );
 		} else {
@@ -920,8 +943,10 @@ export class ClassifAIUtils {
 			await buttonLocator.click();
 		}
 
+		// Up to WP 7.1 the terms are FormTokenField tokens. WP 7.2+ renders
+		// them as chips, in a toolbar labelled by the name of each term.
 		const tokenSelector =
-			'span.components-form-token-field__token-text span[aria-hidden="true"]';
+			'span.components-form-token-field__token-text span[aria-hidden="true"], [role="toolbar"] [aria-labelledby] > span[id]';
 		const tokens = panel.locator( tokenSelector );
 		await expect( tokens.first() ).toBeVisible();
 
@@ -938,4 +963,3 @@ export class ClassifAIUtils {
 		await buttonLocator.click();
 	}
 }
-

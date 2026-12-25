@@ -4,7 +4,7 @@ test.describe( '[Language processing] Content Generation Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 		const page = await browser.newPage();
@@ -172,6 +172,41 @@ test.describe( '[Language processing] Content Generation Tests', () => {
 		await expect( page.locator( '.classifai-chat-ui' ) ).toHaveCount( 0 );
 	} );
 
+	test( 'Keeps encoded HTML as text in the preview and the inserted block', async ( {
+		classifaiUtils,
+		editor,
+		page,
+	} ) => {
+		await classifaiUtils.disableClassicEditor();
+		await classifaiUtils.createPost( {
+			title: 'Test encoded HTML in generated content',
+			publish: false,
+		} );
+
+		await page
+			.locator( '.classifai-chat-button' )
+			.first()
+			.click( { force: true } );
+		await page
+			.locator( '.classifai-chat-input textarea' )
+			.fill( 'How to use HTML tags' );
+		await page.locator( '.classifai-chat-ui button.is-primary' ).click();
+		await expect( page.locator( '.classifai-chat-history' ) ).toContainText(
+			'Use the <strong> tag for bold text.'
+		);
+
+		await page
+			.locator( '.classifai-chat-history' )
+			.getByRole( 'button', { name: 'Insert' } )
+			.click();
+		await expect( page.locator( '.classifai-chat-ui' ) ).toHaveCount( 0 );
+
+		// Decoding the response would save a real <strong> tag here.
+		expect( await editor.getEditedPostContent() ).toContain(
+			'<p>Use the &lt;strong&gt; tag for bold text.</p>'
+		);
+	} );
+
 	test( 'Can save Quick Draft integration settings', async ( {
 		classifaiUtils,
 		page,
@@ -324,7 +359,9 @@ test.describe( '[Language processing] Content Generation Tests', () => {
 		await classifaiUtils.verifyContentGenerationEnabled( true );
 	} );
 
-	test( 'Can enable/disable feature by role', async ( { classifaiUtils } ) => {
+	test( 'Can enable/disable feature by role', async ( {
+		classifaiUtils,
+	} ) => {
 		await classifaiUtils.visitFeatureSettings(
 			'language_processing/feature_content_generation'
 		);
@@ -350,7 +387,9 @@ test.describe( '[Language processing] Content Generation Tests', () => {
 		await classifaiUtils.verifyContentGenerationEnabled( true );
 	} );
 
-	test( 'Can enable/disable feature by user', async ( { classifaiUtils } ) => {
+	test( 'Can enable/disable feature by user', async ( {
+		classifaiUtils,
+	} ) => {
 		// Disable admin role.
 		await classifaiUtils.disableFeatureForRoles(
 			'feature_content_generation',

@@ -1,7 +1,7 @@
 [files]
 extend-exclude = [
     ".git/",
-    "tests/test-plugin/text-to-speech-voices.json"
+    "tests/e2e-plugins/classifai-e2e-test-request-mock-plugin/text-to-speech-voices.json"
 ]
 ignore-hidden = false
 

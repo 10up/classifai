@@ -9,9 +9,6 @@ import { registerPlugin } from '@wordpress/plugins';
 const Commands = () => {
 	const getCommandLoader = () => {
 		const commands = [];
-		const excerptButton = document.querySelector(
-			'.editor-post-excerpt button.classifai-post-excerpt'
-		);
 		const titleButton = document.querySelector(
 			'.classifai-post-status button.title'
 		);
@@ -25,23 +22,6 @@ const Commands = () => {
 				document.location.href = 'tools.php?page=classifai';
 			},
 		} );
-
-		// Command to generate an excerpt.
-		if ( excerptButton ) {
-			commands.push( {
-				name: 'classifai/generate-excerpt',
-				label: __( 'ClassifAI: Generate excerpt', 'classifai' ),
-				icon: pencil,
-				callback: ( { close } ) => {
-					close();
-
-					excerptButton.scrollIntoView( {
-						block: 'center',
-					} );
-					excerptButton.click();
-				},
-			} );
-		}
 
 		// Command to generate titles.
 		if ( titleButton ) {

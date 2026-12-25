@@ -9,7 +9,7 @@ test.describe( '[Language processing] Speech to Text Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 		const page = await browser.newPage();
@@ -97,9 +97,9 @@ test.describe( '[Language processing] Speech to Text Tests', () => {
 		await expect( page.locator( '.media-modal' ) ).toBeVisible();
 
 		// Verify language processing actions.
-		await expect(
-			page.locator( '#classifai-retranscribe' )
-		).toContainText( 'Re-transcribe' );
+		await expect( page.locator( '#classifai-retranscribe' ) ).toContainText(
+			'Re-transcribe'
+		);
 	} );
 
 	test( 'Can enable/disable OpenAI Audio Transcription features', async ( {

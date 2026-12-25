@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/test';
 
 test.describe( 'Image Generation (OpenAI DALL·E) Tests', () => {
-	test.beforeAll( async ( { browser, requestUtils } ) => {
+	test.beforeAll( async ( { browser } ) => {
 		const page = await browser.newPage();
 		await page.goto(
 			'/wp-admin/tools.php?page=classifai#/image_processing/feature_image_generation'
@@ -98,9 +98,9 @@ test.describe( 'Image Generation (OpenAI DALL·E) Tests', () => {
 			.fill( 'A sunset over the mountains' );
 		await page.locator( '.prompt-view .button-generate' ).click();
 
-		await expect(
-			page.locator( '.generated-images ul li' )
-		).toHaveCount( 2 );
+		await expect( page.locator( '.generated-images ul li' ) ).toHaveCount(
+			2
+		);
 	} );
 
 	test( 'Can enable/disable image generation feature', async ( {
@@ -150,9 +150,9 @@ test.describe( 'Image Generation (OpenAI DALL·E) Tests', () => {
 			.fill( 'A sunset over the mountains' );
 		await page.locator( '.prompt-view .button-generate' ).click();
 
-		await expect(
-			page.locator( '.generated-images ul li' )
-		).toHaveCount( 2 );
+		await expect( page.locator( '.generated-images ul li' ) ).toHaveCount(
+			2
+		);
 	} );
 
 	test( 'Can enable/disable image generation feature by role', async ( {
@@ -164,15 +164,17 @@ test.describe( 'Image Generation (OpenAI DALL·E) Tests', () => {
 		await classifaiUtils.enableFeature();
 		await classifaiUtils.saveFeatureSettings();
 
-		await classifaiUtils.disableFeatureForRoles( 'feature_image_generation', [
-			'administrator',
-		] );
+		await classifaiUtils.disableFeatureForRoles(
+			'feature_image_generation',
+			[ 'administrator' ]
+		);
 
 		await classifaiUtils.verifyImageGenerationEnabled( false );
 
-		await classifaiUtils.enableFeatureForRoles( 'feature_image_generation', [
-			'administrator',
-		] );
+		await classifaiUtils.enableFeatureForRoles(
+			'feature_image_generation',
+			[ 'administrator' ]
+		);
 
 		await classifaiUtils.verifyImageGenerationEnabled( true );
 	} );
@@ -180,15 +182,17 @@ test.describe( 'Image Generation (OpenAI DALL·E) Tests', () => {
 	test( 'Can enable/disable image generation feature by user', async ( {
 		classifaiUtils,
 	} ) => {
-		await classifaiUtils.disableFeatureForRoles( 'feature_image_generation', [
-			'administrator',
-		] );
+		await classifaiUtils.disableFeatureForRoles(
+			'feature_image_generation',
+			[ 'administrator' ]
+		);
 
 		await classifaiUtils.verifyImageGenerationEnabled( false );
 
-		await classifaiUtils.enableFeatureForUsers( 'feature_image_generation', [
-			'admin',
-		] );
+		await classifaiUtils.enableFeatureForUsers(
+			'feature_image_generation',
+			[ 'admin' ]
+		);
 
 		await classifaiUtils.verifyImageGenerationEnabled( true );
 	} );

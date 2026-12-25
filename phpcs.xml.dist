@@ -51,7 +51,7 @@
 		Tests for WordPress version compatibility.
 	https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Customizable-sniff-properties
 	-->
-	<config name="minimum_wp_version" value="6.9" />
+	<config name="minimum_wp_version" value="7.0" />
 
 	<!-- For CI, also fail on warnings -->
 	<config name="ignore_warnings_on_exit" value="0"/>

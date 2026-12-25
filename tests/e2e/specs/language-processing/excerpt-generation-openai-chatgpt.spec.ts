@@ -5,7 +5,7 @@ test.describe( '[Language processing] Excerpt Generation Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 
@@ -103,7 +103,7 @@ test.describe( '[Language processing] Excerpt Generation Tests', () => {
 		await classifaiUtils.editor.openDocumentSettingsSidebar();
 
 		// Find and open the excerpt panel.
-		await page.locator( '.editor-post-excerpt__dropdown button' ).click();
+		await classifaiUtils.openExcerptPanel();
 
 		// Click on button and verify data loads in.
 		await page.locator( '.classifai-excerpt-generation button' ).click();
@@ -146,7 +146,9 @@ test.describe( '[Language processing] Excerpt Generation Tests', () => {
 
 		// Verify button exists.
 		await expect(
-			page.locator( '#classifai-excerpt-generation__excerpt-generate-btn' )
+			page.locator(
+				'#classifai-excerpt-generation__excerpt-generate-btn'
+			)
 		).toBeAttached();
 
 		// Click on button and verify data loads in.
@@ -182,23 +184,35 @@ test.describe( '[Language processing] Excerpt Generation Tests', () => {
 
 		// Set the data for each prompt.
 		await page
-			.locator( '#classifai-prompt-setting-1 .classifai-prompt-title input' )
+			.locator(
+				'#classifai-prompt-setting-1 .classifai-prompt-title input'
+			)
 			.fill( 'First custom prompt' );
 		await page
-			.locator( '#classifai-prompt-setting-1 .classifai-prompt-text textarea' )
+			.locator(
+				'#classifai-prompt-setting-1 .classifai-prompt-text textarea'
+			)
 			.fill( 'This is our first custom excerpt prompt' );
 
 		await page
-			.locator( '#classifai-prompt-setting-2 .classifai-prompt-title input' )
+			.locator(
+				'#classifai-prompt-setting-2 .classifai-prompt-title input'
+			)
 			.fill( 'Second custom prompt' );
 		await page
-			.locator( '#classifai-prompt-setting-2 .classifai-prompt-text textarea' )
+			.locator(
+				'#classifai-prompt-setting-2 .classifai-prompt-text textarea'
+			)
 			.fill( 'This prompt should be deleted' );
 		await page
-			.locator( '#classifai-prompt-setting-3 .classifai-prompt-title input' )
+			.locator(
+				'#classifai-prompt-setting-3 .classifai-prompt-title input'
+			)
 			.fill( 'Third custom prompt' );
 		await page
-			.locator( '#classifai-prompt-setting-3 .classifai-prompt-text textarea' )
+			.locator(
+				'#classifai-prompt-setting-3 .classifai-prompt-text textarea'
+			)
 			.fill( 'This is a custom excerpt prompt' );
 
 		// Set the third prompt as our default.
@@ -240,7 +254,7 @@ test.describe( '[Language processing] Excerpt Generation Tests', () => {
 		await classifaiUtils.editor.openDocumentSettingsSidebar();
 
 		// Find and open the excerpt panel.
-		await page.locator( '.editor-post-excerpt__dropdown button' ).click();
+		await classifaiUtils.openExcerptPanel();
 
 		// Click on button and verify data loads in.
 		await page.locator( '.classifai-excerpt-generation button' ).click();

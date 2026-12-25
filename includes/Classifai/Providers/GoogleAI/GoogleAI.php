@@ -79,7 +79,11 @@ trait GoogleAI {
 		}
 
 		$models = array();
-		foreach ( $response['models'] as $model ) {
+
+		// The models list can be missing, e.g. when no models are available.
+		$response_models = isset( $response['models'] ) && is_array( $response['models'] ) ? $response['models'] : array();
+
+		foreach ( $response_models as $model ) {
 			if ( 'googleai_gemini_api' === self::ID && is_array( $model['supportedGenerationMethods'] ) && in_array( 'generateContent', $model['supportedGenerationMethods'], true ) ) {
 				$models[ $model['name'] ] = $model['displayName'];
 			}

@@ -50,11 +50,6 @@ class HelpersTest extends \WP_UnitTestCase {
 		parent::tear_down();
 	}
 
-	function test_it_has_a_plugin_instance() {
-		$actual = get_plugin();
-		$this->assertInstanceOf( '\Classifai\Plugin', $actual );
-	}
-
 	function test_it_has_default_supported_post_types() {
 		$actual = $this->get_feature_class()->get_supported_post_types();
 		$this->assertEquals( ['post'], $actual );

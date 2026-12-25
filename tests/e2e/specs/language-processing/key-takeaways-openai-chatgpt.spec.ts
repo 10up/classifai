@@ -4,7 +4,7 @@ test.describe( '[Language processing] Key Takeaways Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 
@@ -142,7 +142,9 @@ test.describe( '[Language processing] Key Takeaways Tests', () => {
 
 		// Set the data for each prompt.
 		await page
-			.locator( '#classifai-prompt-setting-1 .classifai-prompt-title input' )
+			.locator(
+				'#classifai-prompt-setting-1 .classifai-prompt-title input'
+			)
 			.fill( 'First custom prompt' );
 		await page
 			.locator(
@@ -151,7 +153,9 @@ test.describe( '[Language processing] Key Takeaways Tests', () => {
 			.fill( 'This is our first custom prompt' );
 
 		await page
-			.locator( '#classifai-prompt-setting-2 .classifai-prompt-title input' )
+			.locator(
+				'#classifai-prompt-setting-2 .classifai-prompt-title input'
+			)
 			.fill( 'Second custom prompt' );
 		await page
 			.locator(
@@ -159,7 +163,9 @@ test.describe( '[Language processing] Key Takeaways Tests', () => {
 			)
 			.fill( 'This prompt should be deleted' );
 		await page
-			.locator( '#classifai-prompt-setting-3 .classifai-prompt-title input' )
+			.locator(
+				'#classifai-prompt-setting-3 .classifai-prompt-title input'
+			)
 			.fill( 'Third custom prompt' );
 		await page
 			.locator(
@@ -252,7 +258,10 @@ test.describe( '[Language processing] Key Takeaways Tests', () => {
 			'administrator',
 		] );
 
-		await classifaiUtils.enableFeatureForUsers( 'feature_key_takeaways', [] );
+		await classifaiUtils.enableFeatureForUsers(
+			'feature_key_takeaways',
+			[]
+		);
 
 		// Verify that the feature is not available.
 		await classifaiUtils.createPost( {

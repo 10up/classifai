@@ -5,11 +5,6 @@ import type { CSSProperties } from 'react';
 import React from 'react';
 
 /**
- * WordPress dependencies
- */
-import { decodeEntities } from '@wordpress/html-entities';
-
-/**
  * Props for the AIResponse component
  */
 export interface AIResponseProps {
@@ -32,10 +27,11 @@ const contentStyles: CSSProperties = {
  * @return {React.ReactElement} AI response container
  */
 export const AIResponse: React.FC< AIResponseProps > = ( { content } ) => {
+	// Sanitized by wp_kses_post() on the server, so do not decode entities here.
 	return (
 		<div
 			style={ contentStyles }
-			dangerouslySetInnerHTML={ { __html: decodeEntities( content ) } }
+			dangerouslySetInnerHTML={ { __html: content } }
 		/>
 	);
 };

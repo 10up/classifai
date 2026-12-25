@@ -533,6 +533,11 @@ class Embeddings extends Provider {
 			wp_send_json_error( esc_html__( 'Failed nonce check.', 'classifai' ) );
 		}
 
+		// The previewer is only shown on the settings screen, which requires manage_options.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( esc_html__( 'You do not have permission to preview posts.', 'classifai' ) );
+		}
+
 		// Preview requests use a provider instance created without a feature.
 		if ( ! $this->feature_instance ) {
 			$this->feature_instance = new Classification();
@@ -561,7 +566,8 @@ class Embeddings extends Provider {
 	public function classifai_regen_embeddings() {
 		if (
 			! isset( $_GET['embeddings_nonce'] ) ||
-			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['embeddings_nonce'] ) ), 'regen_embeddings' )
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['embeddings_nonce'] ) ), 'regen_embeddings' ) ||
+			! current_user_can( 'manage_options' )
 		) {
 			wp_die( esc_html__( 'You do not have permission to perform this operation.', 'classifai' ) );
 		}
@@ -1748,6 +1754,10 @@ class Embeddings extends Provider {
 	 * @return bool
 	 */
 	public function is_embeddings_generation_in_progress(): bool {
+		if ( ! self::$scheduler_instance ) {
+			return false;
+		}
+
 		if ( $this->feature_instance instanceof Classification ) {
 			return self::$scheduler_instance->is_embeddings_generation_in_progress( 'classifai_generate_term_embedding_job' );
 		}

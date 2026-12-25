@@ -5,7 +5,7 @@ test.describe( '[Language processing] Excerpt Generation Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 
@@ -102,7 +102,7 @@ test.describe( '[Language processing] Excerpt Generation Tests', () => {
 		await classifaiUtils.editor.openDocumentSettingsSidebar();
 
 		// Find and open the excerpt panel.
-		await page.locator( '.editor-post-excerpt__dropdown button' ).click();
+		await classifaiUtils.openExcerptPanel();
 
 		// Click on button and verify data loads in.
 		await page.locator( '.classifai-excerpt-generation button' ).click();
@@ -144,7 +144,9 @@ test.describe( '[Language processing] Excerpt Generation Tests', () => {
 
 		// Verify button exists.
 		await expect(
-			page.locator( '#classifai-excerpt-generation__excerpt-generate-btn' )
+			page.locator(
+				'#classifai-excerpt-generation__excerpt-generate-btn'
+			)
 		).toBeAttached();
 
 		// Click on button and verify data loads in.

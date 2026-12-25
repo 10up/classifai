@@ -129,8 +129,9 @@ class Images extends Provider {
 			);
 
 			// Ensure the model being saved is valid. If not valid or we don't have one, use the first model.
-			if ( ! in_array( $new_settings[ static::ID ]['model'], array_column( $new_settings[ static::ID ]['models'], 'id' ), true ) ) {
-				$new_settings[ static::ID ]['model'] = array_column( $new_settings[ static::ID ]['models'], 'id' )[0];
+			$model_ids = array_column( $new_settings[ static::ID ]['models'], 'id' );
+			if ( ! in_array( $new_settings[ static::ID ]['model'], $model_ids, true ) ) {
+				$new_settings[ static::ID ]['model'] = $model_ids[0] ?? '';
 			}
 
 			$new_settings[ static::ID ]['number_of_images'] = absint( $new_settings[ static::ID ]['number_of_images'] ?? $settings[ static::ID ]['number_of_images'] );

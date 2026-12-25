@@ -76,8 +76,15 @@ class RecommendedContent extends Feature {
 
 	/**
 	 * Enqueues feature-level assets.
+	 *
+	 * @param string $hook_suffix The current admin page.
 	 */
-	public function enqueue_feature_setting_assets() {
+	public function enqueue_feature_setting_assets( string $hook_suffix = '' ) {
+		// The script depends on the data of the ClassifAI settings page.
+		if ( 'tools_page_classifai' !== $hook_suffix ) {
+			return;
+		}
+
 		wp_enqueue_script(
 			'classifai-plugin-recommended-content-feature-fields',
 			CLASSIFAI_PLUGIN_URL . 'dist/classifai-plugin-recommended-content-feature-fields.js',

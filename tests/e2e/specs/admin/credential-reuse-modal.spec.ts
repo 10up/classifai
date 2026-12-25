@@ -32,13 +32,12 @@ test.describe( 'Credential Reuse Modal Tests', () => {
 
 			await classifaiUtils.disableFeatureIfEnabled();
 
-			const responsePromise = page.waitForResponse(
-				( res ) =>
-					res
-						.url()
-						.includes(
-							'/wp-json/classifai/v1/credential-reuse/feature_title_generation'
-						)
+			const responsePromise = page.waitForResponse( ( res ) =>
+				res
+					.url()
+					.includes(
+						'/wp-json/classifai/v1/credential-reuse/feature_title_generation'
+					)
 			);
 
 			await classifaiUtils.enableFeature( false );
@@ -109,13 +108,12 @@ test.describe( 'Credential Reuse Modal Tests', () => {
 
 			await classifaiUtils.disableFeatureIfEnabled();
 
-			const responsePromise = page.waitForResponse(
-				( res ) =>
-					res
-						.url()
-						.includes(
-							'/wp-json/classifai/v1/credential-reuse/feature_title_generation'
-						)
+			const responsePromise = page.waitForResponse( ( res ) =>
+				res
+					.url()
+					.includes(
+						'/wp-json/classifai/v1/credential-reuse/feature_title_generation'
+					)
 			);
 
 			await classifaiUtils.enableFeature( false );
@@ -257,10 +255,14 @@ test.describe( 'Credential Reuse Modal Tests', () => {
 
 			const modalContent = page.locator( '.components-modal__content' );
 			await expect(
-				modalContent.locator( 'label', { hasText: 'Excerpt Generation' } ).first()
+				modalContent
+					.locator( 'label', { hasText: 'Excerpt Generation' } )
+					.first()
 			).toBeVisible();
 			await expect(
-				modalContent.locator( 'label', { hasText: 'Ollama Embeddings' } )
+				modalContent.locator( 'label', {
+					hasText: 'Ollama Embeddings',
+				} )
 			).toBeVisible();
 			await expect(
 				modalContent.locator( '.classifai-provider-selection label' )

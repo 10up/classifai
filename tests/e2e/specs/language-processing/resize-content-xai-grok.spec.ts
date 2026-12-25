@@ -4,7 +4,7 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 	test.beforeAll( async ( { browser, requestUtils } ) => {
 		try {
 			await requestUtils.deactivatePlugin( 'classic-editor' );
-		} catch ( _ ) {
+		} catch {
 			// noop
 		}
 		const page = await browser.newPage();
@@ -117,10 +117,16 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 			.locator( '.components-button', { hasText: 'Expand this text' } )
 			.click();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat', { hasText: '+7 words' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat',
+				{ hasText: '+7 words' }
+			)
 		).toBeVisible();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat', { hasText: '+40 characters' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__grow-stat',
+				{ hasText: '+40 characters' }
+			)
 		).toBeVisible();
 		await page
 			.locator(
@@ -145,10 +151,16 @@ test.describe( '[Language processing] Resize Content Tests', () => {
 			.locator( '.components-button', { hasText: 'Condense this text' } )
 			.click();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat', { hasText: '-6 words' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat',
+				{ hasText: '-6 words' }
+			)
 		).toBeVisible();
 		await expect(
-			page.locator( '.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat', { hasText: '-36 characters' } )
+			page.locator(
+				'.classifai-content-resize__result-table tbody tr:first-child .classifai-content-resize__shrink-stat',
+				{ hasText: '-36 characters' }
+			)
 		).toBeVisible();
 		await page
 			.locator(
