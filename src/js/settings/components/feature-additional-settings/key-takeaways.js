@@ -10,6 +10,7 @@ import { __ } from '@wordpress/i18n';
 import { SettingsRow } from '../settings-row';
 import { STORE_NAME } from '../../data/store';
 import { PromptRepeater } from './prompt-repeater';
+import { AcfFieldsSettings } from './acf-fields';
 
 /**
  * Component for Key Takeaways feature settings.
@@ -44,6 +45,7 @@ export const KeyTakeawaysSettings = () => {
 					setPrompts={ setPrompts }
 				/>
 			</SettingsRow>
+			<AcfFieldsSettings />
 		</>
 	);
 };
