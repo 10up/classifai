@@ -241,4 +241,58 @@ class TextToSpeechTest extends TestCase {
 
 		remove_action( 'post_updated', [ $feature, 'sync_audio_visibility' ], 10 );
 	}
+
+	/**
+	 * Post content with a caption, and the text that should be read for it.
+	 *
+	 * @return array<string, array{string, string}>
+	 */
+	public function data_captions(): array {
+		return [
+			'image block'            => [
+				'<!-- wp:image --><figure class="wp-block-image"><img src="a.jpg" alt="Alt text"/><figcaption class="wp-element-caption">A <em>caption</em></figcaption></figure><!-- /wp:image -->',
+				'',
+			],
+			'linked image block'     => [
+				'<!-- wp:image --><figure class="wp-block-image"><a href="https://example.org/"><img src="a.jpg" alt=""/></a><figcaption class="wp-element-caption">A caption</figcaption></figure><!-- /wp:image -->',
+				'',
+			],
+			'gallery block'          => [
+				'<!-- wp:gallery --><figure class="wp-block-gallery has-nested-images"><!-- wp:image --><figure class="wp-block-image"><img src="a.jpg" alt=""/><figcaption class="wp-element-caption">First</figcaption></figure><!-- /wp:image --><figcaption class="blocks-gallery-caption wp-element-caption">All of them</figcaption></figure><!-- /wp:gallery -->',
+				'',
+			],
+			'classic editor caption' => [
+				'[caption id="attachment_1" align="alignnone" width="300"]<img src="a.jpg" alt="Alt text" width="300" /> A caption[/caption]',
+				'',
+			],
+			'table caption is kept'  => [
+				'<!-- wp:table --><figure class="wp-block-table"><table><tbody><tr><td>Cell</td></tr></tbody></table><figcaption class="wp-element-caption">Sales in 2026</figcaption></figure><!-- /wp:table -->',
+				'CellSales in 2026',
+			],
+		];
+	}
+
+	/**
+	 * Image captions aren't read aloud, and the text around them is.
+	 *
+	 * @covers ::normalize_post_content
+	 * @covers ::strip_image_captions
+	 *
+	 * @dataProvider data_captions
+	 *
+	 * @param string $content  Content with a caption.
+	 * @param string $expected Text that should be read for it.
+	 */
+	public function test_image_captions_are_not_read( string $content, string $expected ) {
+		$post_id = self::factory()->post->create(
+			[
+				'post_title'   => 'Title',
+				'post_content' => '<p>Before.</p> ' . $content . ' <p>After.</p>',
+			]
+		);
+
+		$text = ( new TextToSpeech() )->normalize_post_content( $post_id );
+
+		$this->assertSame( trim( "Title. Before. {$expected}" ) . ' After.', preg_replace( '/\s+/', ' ', $text ) );
+	}
 }
