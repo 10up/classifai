@@ -50,6 +50,24 @@ class TokenizerTest extends TestCase {
 	/**
 	 * @covers ::trim_content
 	 */
+	public function test_trim_content_returns_empty_string_for_zero_budget() {
+		$tokenizer = new Tokenizer( 1000 );
+
+		$this->assertSame( '', $tokenizer->trim_content( 'hello', 0 ) );
+	}
+
+	/**
+	 * @covers ::trim_content
+	 */
+	public function test_trim_content_returns_empty_string_for_negative_budget() {
+		$tokenizer = new Tokenizer( 1000 );
+
+		$this->assertSame( '', $tokenizer->trim_content( 'helloworld', -1 ) );
+	}
+
+	/**
+	 * @covers ::trim_content
+	 */
 	public function test_trim_content_under_limit_returns_unchanged() {
 		$tokenizer = new Tokenizer( 1000 );
 
