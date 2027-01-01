@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2c4eb824e8d8f74cb74c2784d0301e4e",
+    "content-hash": "46b7e7c4d437ed70f6d624270a45ee26",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -1323,16 +1323,16 @@
         },
         {
             "name": "johnbillion/wp-compat",
-            "version": "3.0.1",
+            "version": "3.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/johnbillion/wp-compat.git",
-                "reference": "5bc1ad5c9c953f89271de607c7e3a8de8589371c"
+                "reference": "d5128c20d83809334c262aaafd5ae3dbd1b10cfa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/johnbillion/wp-compat/zipball/5bc1ad5c9c953f89271de607c7e3a8de8589371c",
-                "reference": "5bc1ad5c9c953f89271de607c7e3a8de8589371c",
+                "url": "https://api.github.com/repos/johnbillion/wp-compat/zipball/d5128c20d83809334c262aaafd5ae3dbd1b10cfa",
+                "reference": "d5128c20d83809334c262aaafd5ae3dbd1b10cfa",
                 "shasum": ""
             },
             "require": {
@@ -1394,7 +1394,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-21T20:54:48+00:00"
+            "time": "2026-12-16T22:24:21+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -2189,16 +2189,16 @@
         },
         {
             "name": "phpstan/php-8-stubs",
-            "version": "0.4.45",
+            "version": "0.4.49",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/php-8-stubs.git",
-                "reference": "9d74723c231e1c530f202bd377dd2be407429585"
+                "reference": "d6bffbcc3afad4eb789240915e3690eefcc3e279"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/php-8-stubs/zipball/9d74723c231e1c530f202bd377dd2be407429585",
-                "reference": "9d74723c231e1c530f202bd377dd2be407429585",
+                "url": "https://api.github.com/repos/phpstan/php-8-stubs/zipball/d6bffbcc3afad4eb789240915e3690eefcc3e279",
+                "reference": "d6bffbcc3afad4eb789240915e3690eefcc3e279",
                 "shasum": ""
             },
             "type": "library",
@@ -2215,17 +2215,17 @@
             "description": "PHP stubs extracted from php-src",
             "support": {
                 "issues": "https://github.com/phpstan/php-8-stubs/issues",
-                "source": "https://github.com/phpstan/php-8-stubs/tree/0.4.45"
+                "source": "https://github.com/phpstan/php-8-stubs/tree/0.4.49"
             },
-            "time": "2026-11-13T09:05:42+00:00"
+            "time": "2026-12-08T12:54:51+00:00"
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.3.x-dev",
+            "version": "2.4.x-dev",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/a87bca26e89bbae7c5b50a28fb50e8d3443587ac",
-                "reference": "a87bca26e89bbae7c5b50a28fb50e8d3443587ac",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/be3a46d198aab9ae8f3de6a784b60200aa911130",
+                "reference": "be3a46d198aab9ae8f3de6a784b60200aa911130",
                 "shasum": ""
             },
             "require": {
@@ -2282,7 +2282,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-30T21:46:19+00:00"
+            "time": "2026-12-30T08:13:28+00:00"
         },
         {
             "name": "phpstan/phpstan-deprecation-rules",
@@ -2338,28 +2338,28 @@
         },
         {
             "name": "phpstan/phpstan-phpunit",
-            "version": "2.1.3",
+            "version": "2.1.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpstan-phpunit.git",
-                "reference": "3912977f00552c85adcf7ca0960e49bdce95b36f"
+                "reference": "86f22d8de00a3b8ce9e9b8a263679d454376fafc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan-phpunit/zipball/3912977f00552c85adcf7ca0960e49bdce95b36f",
-                "reference": "3912977f00552c85adcf7ca0960e49bdce95b36f",
+                "url": "https://api.github.com/repos/phpstan/phpstan-phpunit/zipball/86f22d8de00a3b8ce9e9b8a263679d454376fafc",
+                "reference": "86f22d8de00a3b8ce9e9b8a263679d454376fafc",
                 "shasum": ""
             },
             "require": {
                 "phar-io/version": "^3.2",
                 "php": "^7.4 || ^8.0",
-                "phpstan/phpstan": "^2.3.0"
+                "phpstan/phpstan": "^2.4.0"
             },
             "conflict": {
                 "phpunit/phpunit": "<7.0"
             },
             "require-dev": {
-                "nikic/php-parser": "^5",
+                "nikic/php-parser": "^5.9",
                 "php-parallel-lint/php-parallel-lint": "^1.2",
                 "phpstan/phpstan-deprecation-rules": "^2.0",
                 "phpstan/phpstan-strict-rules": "^2.0",
@@ -2390,9 +2390,9 @@
             ],
             "support": {
                 "issues": "https://github.com/phpstan/phpstan-phpunit/issues",
-                "source": "https://github.com/phpstan/phpstan-phpunit/tree/2.1.3"
+                "source": "https://github.com/phpstan/phpstan-phpunit/tree/2.1.11"
             },
-            "time": "2026-11-24T08:18:33+00:00"
+            "time": "2026-12-11T07:42:07+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -4191,16 +4191,16 @@
         },
         {
             "name": "wp-hooks/wordpress-core",
-            "version": "1.13.0",
+            "version": "1.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-hooks/wordpress-core-hooks.git",
-                "reference": "6bb3f47ccf1b58415ad8fbcd73ef404cae9cb187"
+                "reference": "e351edd86bc78b6bb23ebce6a7c99f38dad1b79e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-hooks/wordpress-core-hooks/zipball/6bb3f47ccf1b58415ad8fbcd73ef404cae9cb187",
-                "reference": "6bb3f47ccf1b58415ad8fbcd73ef404cae9cb187",
+                "url": "https://api.github.com/repos/wp-hooks/wordpress-core-hooks/zipball/e351edd86bc78b6bb23ebce6a7c99f38dad1b79e",
+                "reference": "e351edd86bc78b6bb23ebce6a7c99f38dad1b79e",
                 "shasum": ""
             },
             "replace": {
@@ -4210,8 +4210,8 @@
                 "erusev/parsedown": "1.8.0-beta-7",
                 "oomphinc/composer-installers-extender": "^2",
                 "roots/wordpress-core-installer": "^1.0.0",
-                "roots/wordpress-full": "7.1",
-                "wp-hooks/generator": "1.0.0"
+                "roots/wordpress-full": "7.2",
+                "wp-hooks/generator": "1.0.3"
             },
             "type": "library",
             "extra": {
@@ -4262,7 +4262,7 @@
             "description": "All the actions and filters from WordPress core in machine-readable JSON format.",
             "support": {
                 "issues": "https://github.com/wp-hooks/wordpress-core-hooks/issues",
-                "source": "https://github.com/wp-hooks/wordpress-core-hooks/tree/1.13.0"
+                "source": "https://github.com/wp-hooks/wordpress-core-hooks/tree/1.14.0"
             },
             "funding": [
                 {
@@ -4270,7 +4270,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-08-20T19:54:29+00:00"
+            "time": "2026-12-08T16:04:41+00:00"
         },
         {
             "name": "wp-phpunit/wp-phpunit",
