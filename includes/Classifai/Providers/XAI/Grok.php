@@ -800,7 +800,7 @@ class Grok extends Provider {
 			$post_content = apply_filters( 'the_content', $post->post_content );
 		}
 
-		$post_content = preg_replace( '#\[.+\](.+)\[/.+\]#', '$1', $post_content );
+		$post_content = $normalizer->strip_shortcode_tags( $post_content );
 
 		// Then trim our content, if needed, to stay under the max.
 		if ( $use_title ) {
