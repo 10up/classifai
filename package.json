@@ -34,20 +34,20 @@
     "role": "developer"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.66.1",
     "@types/wordpress__blocks": "^15.17.0",
-    "@wordpress/e2e-test-utils-playwright": "3.3.0",
-    "@wordpress/env": "12.2.0",
+    "@wordpress/e2e-test-utils-playwright": "3.5.1",
+    "@wordpress/env": "12.4.1",
     "@wordpress/scripts": "37.3.0",
     "node-wp-i18n": "^1.2.8",
     "wp-hooks-documentor": "github:10up/wp-hooks-documentor#build"
   },
   "dependencies": {
-    "@wordpress/icons": "^19.0.0",
+    "@wordpress/icons": "^21.0.0",
     "choices.js": "^11.2.4",
     "clsx": "^2.1.1",
     "motion": "^14.14.0",
-    "react-router-dom": "^7.18.6",
+    "react-router-dom": "^7.18.8",
     "tippy.js": "^6.3.7"
   }
 }
