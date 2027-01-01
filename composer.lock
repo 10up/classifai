@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "46b7e7c4d437ed70f6d624270a45ee26",
+    "content-hash": "73de177b7f5cf0a111b2e1472f7a5383",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -1641,12 +1641,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-stubs/wordpress-stubs.git",
-                "reference": "f1d0ac2584f434add83f976bc73f4d17a5267335"
+                "reference": "7abed94e7b07f13aa0ddeb4d4eda33ea0a611137"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-stubs/wordpress-stubs/zipball/f1d0ac2584f434add83f976bc73f4d17a5267335",
-                "reference": "f1d0ac2584f434add83f976bc73f4d17a5267335",
+                "url": "https://api.github.com/repos/php-stubs/wordpress-stubs/zipball/7abed94e7b07f13aa0ddeb4d4eda33ea0a611137",
+                "reference": "7abed94e7b07f13aa0ddeb4d4eda33ea0a611137",
                 "shasum": ""
             },
             "conflict": {
@@ -1687,20 +1687,20 @@
                 "issues": "https://github.com/php-stubs/wordpress-stubs/issues",
                 "source": "https://github.com/php-stubs/wordpress-stubs/tree/master"
             },
-            "time": "2026-11-28T15:20:11+00:00"
+            "time": "2026-12-08T19:06:14+00:00"
         },
         {
             "name": "php-stubs/wp-cli-stubs",
-            "version": "v2.12.0.1",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-stubs/wp-cli-stubs.git",
-                "reference": "335d4890308f9fbb3427c56412d30f157d21f697"
+                "reference": "8e7d3b245dff268935772a64a269c0a47c853801"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-stubs/wp-cli-stubs/zipball/335d4890308f9fbb3427c56412d30f157d21f697",
-                "reference": "335d4890308f9fbb3427c56412d30f157d21f697",
+                "url": "https://api.github.com/repos/php-stubs/wp-cli-stubs/zipball/8e7d3b245dff268935772a64a269c0a47c853801",
+                "reference": "8e7d3b245dff268935772a64a269c0a47c853801",
                 "shasum": ""
             },
             "require": {
@@ -1708,7 +1708,7 @@
             },
             "require-dev": {
                 "php": "~7.3 || ~8.0",
-                "php-stubs/generator": "^0.8.0"
+                "php-stubs/generator": "^0.9.0"
             },
             "suggest": {
                 "symfony/polyfill-php73": "Symfony polyfill backporting some PHP 7.3+ features to lower PHP versions",
@@ -1729,9 +1729,9 @@
             ],
             "support": {
                 "issues": "https://github.com/php-stubs/wp-cli-stubs/issues",
-                "source": "https://github.com/php-stubs/wp-cli-stubs/tree/v2.12.0.1"
+                "source": "https://github.com/php-stubs/wp-cli-stubs/tree/v3.0.0"
             },
-            "time": "2026-05-26T12:27:53+00:00"
+            "time": "2026-12-01T17:20:51+00:00"
         },
         {
             "name": "phpcompatibility/php-compatibility",

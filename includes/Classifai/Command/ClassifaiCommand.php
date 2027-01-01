@@ -884,7 +884,8 @@ class ClassifaiCommand extends \WP_CLI_Command {
 		$total = count( $attachment_ids );
 
 		if ( empty( $total ) ) {
-			return \WP_CLI::log( 'No images to classify.' );
+			\WP_CLI::log( 'No images to classify.' );
+			return;
 		}
 
 		$limit_total = $total;
@@ -975,7 +976,8 @@ class ClassifaiCommand extends \WP_CLI_Command {
 		$total = count( $attachment_ids );
 
 		if ( empty( $total ) ) {
-			return \WP_CLI::log( 'No images to crop.' );
+			\WP_CLI::log( 'No images to crop.' );
+			return;
 		}
 
 		$limit_total = $total;
