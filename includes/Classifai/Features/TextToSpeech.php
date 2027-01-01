@@ -1101,10 +1101,12 @@ class TextToSpeech extends Feature {
 	 */
 	public function normalize_post_content( int $post_id ): string {
 		add_filter( 'classifai_pre_normalize', array( $this, 'strip_sub_sup_tags' ) );
+		add_filter( 'classifai_pre_normalize', array( $this, 'strip_image_captions' ) );
 		$normalizer   = new Normalizer();
 		$post         = get_post( $post_id );
 		$post_content = $normalizer->normalize_content( $post->post_content, $post->post_title, $post_id );
 		remove_filter( 'classifai_pre_normalize', array( $this, 'strip_sub_sup_tags' ) );
+		remove_filter( 'classifai_pre_normalize', array( $this, 'strip_image_captions' ) );
 
 		return $post_content;
 	}
@@ -1120,6 +1122,32 @@ class TextToSpeech extends Feature {
 	public function strip_sub_sup_tags( string $post_content ): string {
 		$post_content = preg_replace( '/<sub>.*?<\/sub>|<sup>.*?<\/sup>/', '', $post_content );
 		return $post_content;
+	}
+
+	/**
+	 * Filters the post content by stripping off image and gallery captions
+	 * for text to speech generation. Without the image, a caption read
+	 * aloud interrupts the text around it.
+	 *
+	 * Captions of other content, like tables and videos, are kept.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param string $post_content The post content.
+	 *
+	 * @return string The filtered post content.
+	 */
+	public function strip_image_captions( string $post_content ): string {
+		$patterns = array(
+			// Captions added in the classic editor, with the image they wrap.
+			'/' . get_shortcode_regex( array( 'caption', 'wp_caption' ) ) . '/s',
+			// Captions that directly follow an image, linked or not.
+			'#(<img\b[^>]*>\s*(?:</picture>\s*)?(?:</a>\s*)?)<figcaption\b[^>]*>.*?</figcaption>#is',
+			// Gallery captions.
+			'#<figcaption\b[^>]*\bblocks-gallery-caption\b[^>]*>.*?</figcaption>#is',
+		);
+
+		return preg_replace( $patterns, array( '', '$1', '' ), $post_content ) ?? $post_content;
 	}
 
 	/**
