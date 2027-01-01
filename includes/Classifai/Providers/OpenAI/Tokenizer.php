@@ -95,6 +95,10 @@ class Tokenizer {
 	 * @return string
 	 */
 	public function trim_content( string $content = '', int $max_tokens = 0 ): string {
+		if ( $max_tokens <= 0 ) {
+			return '';
+		}
+
 		// Remove linebreaks that may have been added.
 		$content = str_replace( "\n\n", ' ', $content );
 
