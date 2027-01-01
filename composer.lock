@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8a6297781cebbcb0b3c990fe52e2bb4f",
+    "content-hash": "ea0d94aa95635f8d4bd7052c5500905e",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -1323,16 +1323,16 @@
         },
         {
             "name": "johnbillion/wp-compat",
-            "version": "3.0.1",
+            "version": "3.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/johnbillion/wp-compat.git",
-                "reference": "5bc1ad5c9c953f89271de607c7e3a8de8589371c"
+                "reference": "d5128c20d83809334c262aaafd5ae3dbd1b10cfa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/johnbillion/wp-compat/zipball/5bc1ad5c9c953f89271de607c7e3a8de8589371c",
-                "reference": "5bc1ad5c9c953f89271de607c7e3a8de8589371c",
+                "url": "https://api.github.com/repos/johnbillion/wp-compat/zipball/d5128c20d83809334c262aaafd5ae3dbd1b10cfa",
+                "reference": "d5128c20d83809334c262aaafd5ae3dbd1b10cfa",
                 "shasum": ""
             },
             "require": {
@@ -1394,7 +1394,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-21T20:54:48+00:00"
+            "time": "2026-12-16T22:24:21+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -1686,16 +1686,16 @@
         },
         {
             "name": "php-stubs/wp-cli-stubs",
-            "version": "v2.12.0.1",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-stubs/wp-cli-stubs.git",
-                "reference": "335d4890308f9fbb3427c56412d30f157d21f697"
+                "reference": "8e7d3b245dff268935772a64a269c0a47c853801"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-stubs/wp-cli-stubs/zipball/335d4890308f9fbb3427c56412d30f157d21f697",
-                "reference": "335d4890308f9fbb3427c56412d30f157d21f697",
+                "url": "https://api.github.com/repos/php-stubs/wp-cli-stubs/zipball/8e7d3b245dff268935772a64a269c0a47c853801",
+                "reference": "8e7d3b245dff268935772a64a269c0a47c853801",
                 "shasum": ""
             },
             "require": {
@@ -1703,7 +1703,7 @@
             },
             "require-dev": {
                 "php": "~7.3 || ~8.0",
-                "php-stubs/generator": "^0.8.0"
+                "php-stubs/generator": "^0.9.0"
             },
             "suggest": {
                 "symfony/polyfill-php73": "Symfony polyfill backporting some PHP 7.3+ features to lower PHP versions",
@@ -1724,9 +1724,9 @@
             ],
             "support": {
                 "issues": "https://github.com/php-stubs/wp-cli-stubs/issues",
-                "source": "https://github.com/php-stubs/wp-cli-stubs/tree/v2.12.0.1"
+                "source": "https://github.com/php-stubs/wp-cli-stubs/tree/v3.0.0"
             },
-            "time": "2026-05-26T12:27:53+00:00"
+            "time": "2026-12-01T17:20:51+00:00"
         },
         {
             "name": "phpcompatibility/php-compatibility",
@@ -4125,16 +4125,16 @@
         },
         {
             "name": "wp-hooks/wordpress-core",
-            "version": "1.13.0",
+            "version": "1.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-hooks/wordpress-core-hooks.git",
-                "reference": "6bb3f47ccf1b58415ad8fbcd73ef404cae9cb187"
+                "reference": "e351edd86bc78b6bb23ebce6a7c99f38dad1b79e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-hooks/wordpress-core-hooks/zipball/6bb3f47ccf1b58415ad8fbcd73ef404cae9cb187",
-                "reference": "6bb3f47ccf1b58415ad8fbcd73ef404cae9cb187",
+                "url": "https://api.github.com/repos/wp-hooks/wordpress-core-hooks/zipball/e351edd86bc78b6bb23ebce6a7c99f38dad1b79e",
+                "reference": "e351edd86bc78b6bb23ebce6a7c99f38dad1b79e",
                 "shasum": ""
             },
             "replace": {
@@ -4144,8 +4144,8 @@
                 "erusev/parsedown": "1.8.0-beta-7",
                 "oomphinc/composer-installers-extender": "^2",
                 "roots/wordpress-core-installer": "^1.0.0",
-                "roots/wordpress-full": "7.1",
-                "wp-hooks/generator": "1.0.0"
+                "roots/wordpress-full": "7.2",
+                "wp-hooks/generator": "1.0.3"
             },
             "type": "library",
             "extra": {
@@ -4196,7 +4196,7 @@
             "description": "All the actions and filters from WordPress core in machine-readable JSON format.",
             "support": {
                 "issues": "https://github.com/wp-hooks/wordpress-core-hooks/issues",
-                "source": "https://github.com/wp-hooks/wordpress-core-hooks/tree/1.13.0"
+                "source": "https://github.com/wp-hooks/wordpress-core-hooks/tree/1.14.0"
             },
             "funding": [
                 {
@@ -4204,7 +4204,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-08-20T19:54:29+00:00"
+            "time": "2026-12-08T16:04:41+00:00"
         },
         {
             "name": "wp-phpunit/wp-phpunit",

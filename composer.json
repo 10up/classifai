@@ -27,14 +27,14 @@
   "require-dev": {
     "automattic/vipwpcs": "^3.1",
     "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
-    "johnbillion/wp-compat": "^3.0.1",
-    "php-stubs/wp-cli-stubs": "^2.12",
+    "johnbillion/wp-compat": "^3.2.0",
+    "php-stubs/wp-cli-stubs": "^3.0",
     "phpcompatibility/phpcompatibility-wp": "^3.0.0-alpha3",
     "phpstan/extension-installer": "^1.4",
-    "phpstan/php-8-stubs": "^0.4.45",
+    "phpstan/php-8-stubs": "^0.4.49",
     "phpstan/phpstan": "^2.3.5",
     "phpstan/phpstan-deprecation-rules": "^2.0.7",
-    "phpstan/phpstan-phpunit": "^2.1.7",
+    "phpstan/phpstan-phpunit": "^2.1.11",
     "phpunit/phpunit": "^9.6",
     "szepeviktor/phpstan-wordpress": "^2.0.5",
     "wp-coding-standards/wpcs": "^3.4",
@@ -71,7 +71,7 @@
     "audit": {
       "ignore": {
         "PKSA-dxyf-6n16-t87m": "Latest version of aws/aws-sdk-php that we can use as newer versions drop support for PHP 7.4",
-        "PKSA-4t1p-xpk2-nsss": "Latest version of php-stubs/wp-cli-stubs that we can use as newer versions drop support for PHP 7.4"
+        "PKSA-4t1p-xpk2-nsss": "Latest version of aws/aws-sdk-php that we can use as newer versions drop support for PHP 7.4"
       }
     }
   },

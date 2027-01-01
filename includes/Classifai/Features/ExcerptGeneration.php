@@ -95,6 +95,7 @@ class ExcerptGeneration extends Feature {
 		// Ensure things work properly on WordPress 7.2+.
 		if ( function_exists( 'wp_update_entity_fields' ) ) {
 			$this->register_excerpt_field_module();
+			// @phpstan-ignore WPCompat.actionNotAvailable.wpentityfieldsapiinit (added in WordPress 7.2, guarded by function_exists)
 			add_action( 'wp_entity_fields_api_init', array( $this, 'update_excerpt_entity_field' ) );
 		}
 	}
@@ -119,6 +120,11 @@ class ExcerptGeneration extends Feature {
 	 * @return void
 	 */
 	public function update_excerpt_entity_field() {
+		// These functions were added in WordPress 7.2.
+		if ( ! function_exists( 'wp_get_registered_entity_fields' ) || ! function_exists( 'wp_update_entity_fields' ) ) {
+			return;
+		}
+
 		$post_types = get_post_types( array( 'show_in_rest' => true ) );
 
 		foreach ( $post_types as $post_type ) {
