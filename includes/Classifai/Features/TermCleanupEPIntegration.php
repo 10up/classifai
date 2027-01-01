@@ -190,9 +190,10 @@ class TermCleanupEPIntegration {
 	 * @param string $index Indexable to run the query against. Default term.
 	 * @param int    $num Number of items to return.
 	 * @param float  $threshold Threshold for the minimum score.
+	 * @param string $taxonomy Optional taxonomy used to filter matches.
 	 * @return array|WP_Error
 	 */
-	public function exact_knn_search( int $term_id, string $index = 'term', int $num = 1000, $threshold = 75 ) {
+	public function exact_knn_search( int $term_id, string $index = 'term', int $num = 1000, $threshold = 75, string $taxonomy = '' ) {
 		$provider = $this->term_cleanup->get_feature_provider_instance();
 
 		if (
@@ -259,6 +260,18 @@ class TermCleanupEPIntegration {
 			'_source'   => array( 'term_id', 'score', 'taxonomy' ),
 			'min_score' => $min_score,
 		);
+
+		// Limit the kNN query to the taxonomy being compared. ElasticPress maps
+		// taxonomy as text with a keyword subfield, so use taxonomy.raw here.
+		if ( '' !== $taxonomy ) {
+			$knn_query['query']['bool']['filter'] = array(
+				array(
+					'term' => array(
+						'taxonomy.raw' => $taxonomy,
+					),
+				),
+			);
+		}
 
 		// Add the score field to the document.
 		add_filter( 'ep_retrieve_the_term', array( $this, 'add_score_field_to_document' ), 10, 2 );
