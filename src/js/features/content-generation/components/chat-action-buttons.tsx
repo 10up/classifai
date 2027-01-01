@@ -9,7 +9,7 @@ import React, { useState } from 'react';
  */
 import { Button, Icon } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { backup, check, copySmall } from '@wordpress/icons';
+import { backup, check, copy } from '@wordpress/icons';
 import { useCopyToClipboard } from '@wordpress/compose';
 
 // Define style objects outside of JSX
@@ -90,7 +90,7 @@ export const ChatActionButtons: React.FC< ChatActionButtonsProps > = ( {
 						/>
 					) : (
 						<Icon
-							icon={ copySmall }
+							icon={ copy }
 							viewBox="0 0 24 24"
 							height={ 16 }
 							width={ 16 }
