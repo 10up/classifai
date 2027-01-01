@@ -360,6 +360,11 @@ class Embeddings extends OpenAI {
 			wp_send_json_error( esc_html__( 'You do not have permission to preview posts.', 'classifai' ) );
 		}
 
+		// Preview requests use a provider instance created without a feature.
+		if ( ! $this->feature_instance ) {
+			$this->feature_instance = new Classification();
+		}
+
 		$post_id = filter_input( INPUT_POST, 'post_id', FILTER_SANITIZE_NUMBER_INT );
 
 		$embeddings       = $this->generate_embeddings_for_post( (int) $post_id, true );
@@ -1172,7 +1177,7 @@ class Embeddings extends OpenAI {
 	 * @return string
 	 */
 	public function get_normalized_content( int $id = 0, string $type = 'post' ): string {
-		$normalizer = new Normalizer();
+		$normalizer = new Normalizer( $this->feature_instance );
 		$content    = '';
 
 		// Get the content depending on the type.

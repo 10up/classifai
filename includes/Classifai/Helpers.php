@@ -988,3 +988,49 @@ function get_temperature( float $temperature, int $results = 1 ): float {
 
 	return (float) min( 2.0, $temperature + ( $results / 10 ) );
 }
+
+/**
+ * Returns the ACF fields that can be included in content processing.
+ *
+ * Only top level fields are returned, as those are the ones that can
+ * be read with get_field(). Returns an empty array when ACF is not active.
+ *
+ * @since 4.0.0
+ *
+ * @return array Map of field name to a display label.
+ */
+function get_acf_fields(): array {
+	if ( ! function_exists( 'acf_get_field_groups' ) || ! function_exists( 'acf_get_fields' ) ) {
+		return array();
+	}
+
+	$field_groups = acf_get_field_groups();
+
+	if ( empty( $field_groups ) ) {
+		return array();
+	}
+
+	$fields = array();
+
+	foreach ( $field_groups as $field_group ) {
+		$group_fields = acf_get_fields( $field_group );
+
+		if ( empty( $group_fields ) ) {
+			continue;
+		}
+
+		foreach ( $group_fields as $field ) {
+			if ( empty( $field['name'] ) ) {
+				continue;
+			}
+
+			$label = ! empty( $field['label'] ) ? $field['label'] : $field['name'];
+
+			$fields[ $field['name'] ] = empty( $field_group['title'] )
+				? $label
+				: sprintf( '%s (%s)', $label, $field_group['title'] );
+		}
+	}
+
+	return $fields;
+}

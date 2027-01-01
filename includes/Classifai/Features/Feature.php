@@ -243,6 +243,7 @@ abstract class Feature {
 			'roles'              => array_combine( array_keys( $this->roles ), array_keys( $this->roles ) ),
 			'users'              => array(),
 			'user_based_opt_out' => 'no',
+			'acf_fields'         => array(),
 		);
 		$provider_settings = $this->get_provider_default_settings();
 		$feature_settings  = $this->get_feature_default_settings();
@@ -309,6 +310,9 @@ abstract class Feature {
 			$new_settings['user_based_opt_out'] = '1';
 		}
 
+		// ACF fields included in the content sent to providers.
+		$new_settings['acf_fields'] = $this->sanitize_acf_fields( $settings['acf_fields'] ?? $current_settings['acf_fields'] );
+
 		// Sanitize the feature specific settings.
 		$new_settings = $this->sanitize_default_feature_settings( $new_settings );
 
@@ -352,6 +356,25 @@ abstract class Feature {
 	 */
 	public function sanitize_default_feature_settings( array $settings ): array {
 		return $settings;
+	}
+
+	/**
+	 * Sanitizes a list of ACF field names.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param mixed $fields The field names to sanitize.
+	 * @return array
+	 */
+	protected function sanitize_acf_fields( $fields ): array {
+		if ( ! is_array( $fields ) ) {
+			return array();
+		}
+
+		$fields = array_map( 'sanitize_text_field', $fields );
+		$fields = array_filter( $fields );
+
+		return array_values( array_unique( $fields ) );
 	}
 
 	/**

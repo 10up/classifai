@@ -14,6 +14,7 @@ import {
 import { SettingsRow } from '../settings-row';
 import { STORE_NAME } from '../../data/store';
 import { PromptRepeater } from './prompt-repeater';
+import { AcfFieldsSettings } from './acf-fields';
 
 /**
  * Component for Excerpt Generation feature settings.
@@ -96,6 +97,7 @@ export const ExcerptGenerationSettings = () => {
 					__next40pxDefaultSize
 				/>
 			</SettingsRow>
+			<AcfFieldsSettings />
 		</>
 	);
 };

@@ -778,7 +778,7 @@ class Grok extends Provider {
 	 */
 	public function get_content( int $post_id = 0, int $return_length = 0, bool $use_title = true, string $post_content = '' ): string {
 		$tokenizer  = new Tokenizer( $this->max_tokens );
-		$normalizer = new Normalizer();
+		$normalizer = new Normalizer( $this->feature_instance );
 
 		/**
 		 * We first determine how many tokens, roughly, our returned content will require.

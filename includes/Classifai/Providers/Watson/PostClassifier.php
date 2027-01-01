@@ -41,6 +41,24 @@ class PostClassifier {
 	public $linker;
 
 	/**
+	 * Feature instance.
+	 *
+	 * @var \Classifai\Features\Feature|null
+	 */
+	protected $feature_instance = null;
+
+	/**
+	 * Constructor.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param \Classifai\Features\Feature|null $feature_instance Optional feature instance.
+	 */
+	public function __construct( $feature_instance = null ) {
+		$this->feature_instance = $feature_instance;
+	}
+
+	/**
 	 * Classifies the specified post_id and returns the NLU API output.
 	 * The features option can be used to override the configured
 	 * settings.
@@ -126,7 +144,7 @@ class PostClassifier {
 	 */
 	public function get_normalizer(): Normalizer {
 		if ( is_null( $this->normalizer ) ) {
-			$this->normalizer = new Normalizer();
+			$this->normalizer = new Normalizer( $this->feature_instance );
 		}
 
 		return $this->normalizer;
