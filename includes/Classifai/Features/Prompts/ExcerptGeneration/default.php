@@ -22,6 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Feature::load_prompt(), so these variables are local.
+
 $words         = $words ?? '{{WORDS}}';
 $article_title = $article_title ?? '{{TITLE}}';
 $author        = $author ?? '{{AUTHOR}}';

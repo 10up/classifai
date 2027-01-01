@@ -9,53 +9,85 @@ on:
 # Any needed permissions should be configured at the job level.
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   release:
-    name: Push (merge) to trunk
+    name: Push the built plugin to stable
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    timeout-minutes: 20
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Keeps the checkout credentials: the "Release to Stable" step pushes with them.
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    - name: Setup node
-      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-      with:
-        node-version-file: .nvmrc
+      # build-plugin-zip.yml builds the package the tests run against the same way.
+      # The plugin's minimum PHP, so Composer installs what the plugin can run.
+      - name: Set up PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '7.4'
+          coverage: none
 
-    - name: Install dependencies and build assets
-      run: |
-        npm install
-        npm run build
-        npm run makepot
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
 
-    - name: Install Composer dependencies
-      uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # v4.0.0
-      with:
-        composer-options: '--no-dev -o'
+      - name: Install npm dependencies
+        run: npm ci
 
-    - name: Build release asset
-      run: |
-        npm run archive
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          composer-options: '--no-dev -o'
 
-    - name: Add release composer.json
-      run: |
-        DEV_PHP=$(jq -r '.require.php' composer.json)
-        REL_PHP=$(jq -r '.require.php' bin/composer-release.json)
-        if [ "$DEV_PHP" != "$REL_PHP" ]; then
-          echo "::error::PHP constraint drift: composer.json requires '$DEV_PHP' but bin/composer-release.json requires '$REL_PHP'"
-          exit 1
-        fi
-        cp bin/composer-release.json release/composer.json
-        composer validate --no-check-lock release/composer.json
+      - name: Build the plugin
+        run: |
+          npm run build
+          npm run makepot
+          npm run archive
 
-    - name: Release to Stable
-      uses: s0/git-publish-subdir-action@ac113f6bfe8896e85a373534242c949a7ea74c98 # develop
-      env:
-        REPO: self
-        BRANCH: stable
-        FOLDER: release
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        MESSAGE: 'Release: ({sha}) {msg}'
+      - name: Add release composer.json
+        run: |
+          DEV_PHP=$(jq -r '.require.php' composer.json)
+          REL_PHP=$(jq -r '.require.php' bin/composer-release.json)
+          if [ "$DEV_PHP" != "$REL_PHP" ]; then
+            echo "::error::PHP constraint drift: composer.json requires '$DEV_PHP' but bin/composer-release.json requires '$REL_PHP'"
+            exit 1
+          fi
+          cp bin/composer-release.json release/classifai/composer.json
+          composer validate --no-check-lock release/classifai/composer.json
+
+      - name: Release to Stable
+        uses: s0/git-publish-subdir-action@ac113f6bfe8896e85a373534242c949a7ea74c98 # develop
+        env:
+          REPO: self
+          BRANCH: stable
+          FOLDER: release/classifai
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MESSAGE: 'Release: ({sha}) {msg}'
+
+      # Attaches the zip before the release is published, so updates never see a release without it.
+      - name: Draft the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/^ \* Version: *//p' release/classifai/classifai.php)
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$VERSION' isn't a release version, so no release was drafted."
+            exit 1
+          fi
+          export VERSION
+          IS_DRAFT=$(gh release list --limit 100 --json tagName,isDraft --jq '.[] | select(.tagName == env.VERSION) | .isDraft')
+          case "$IS_DRAFT" in
+            '') gh release create "$VERSION" classifai.zip --draft --target stable --title "$VERSION" --notes '' ;;
+            true) gh release upload "$VERSION" classifai.zip --clobber ;;
+            *) echo "::warning::$VERSION is already published, so its zip was left alone." ;;
+          esac

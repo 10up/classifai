@@ -1,4 +1,9 @@
 <?php
+/**
+ * APIRequest class is the low level class to make IBM Watson API.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Providers\Watson;
 
@@ -41,9 +46,9 @@ class APIRequest {
 	 * Adds authorization headers to the request options and makes an
 	 * HTTP request. The result is parsed and returned if valid JSON.
 	 *
-	 * @param string $url The Watson API url
-	 * @param array  $options Additional query params
-	 * @return array|\WP_Error
+	 * @param string       $url     The Watson API url.
+	 * @param array<mixed> $options Additional query params.
+	 * @return array<mixed>|\WP_Error
 	 */
 	public function request( string $url, array $options = array() ) {
 		$this->add_headers( $options );
@@ -66,9 +71,9 @@ class APIRequest {
 	 * Makes an authorized GET request and returns the parsed JSON
 	 * response if valid.
 	 *
-	 * @param string $url The Watson API url
-	 * @param array  $options Additional query params
-	 * @return array|\WP_Error
+	 * @param string       $url     The Watson API url.
+	 * @param array<mixed> $options Additional query params.
+	 * @return array<mixed>|\WP_Error
 	 */
 	public function get( string $url, array $options = array() ) {
 		$this->add_headers( $options );
@@ -79,9 +84,9 @@ class APIRequest {
 	 * Makes an authorized POST request and returns the parsed JSON
 	 * response if valid.
 	 *
-	 * @param string $url The Watson API url
-	 * @param array  $options Additional query params
-	 * @return array|\WP_Error
+	 * @param string       $url     The Watson API url.
+	 * @param array<mixed> $options Additional query params.
+	 * @return array<mixed>|\WP_Error
 	 */
 	public function post( string $url, array $options = array() ) {
 		$this->add_headers( $options );
@@ -92,7 +97,7 @@ class APIRequest {
 	 * Get results from the response.
 	 *
 	 * @param object $response The API response.
-	 * @return array|\WP_Error
+	 * @return array<mixed>|\WP_Error
 	 */
 	public function get_result( $response ) {
 		if ( ! is_wp_error( $response ) ) {
@@ -163,7 +168,9 @@ class APIRequest {
 	/**
 	 * Add the headers.
 	 *
-	 * @param array $options The header options, passed by reference.
+	 * @param array<mixed> $options The header options, passed by reference.
+	 *
+	 * @return void
 	 */
 	public function add_headers( array &$options ) {
 		if ( empty( $options['headers'] ) ) {

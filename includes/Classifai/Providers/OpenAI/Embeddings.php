@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI Embeddings integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
@@ -23,6 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * OpenAI provider for embeddings.
+ */
 class Embeddings extends Provider {
 
 	use \Classifai\Providers\OpenAI\OpenAI;
@@ -74,7 +79,7 @@ class Embeddings extends Provider {
 	/**
 	 * NLU features that are supported by this provider.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	public $nlu_features = array();
 
@@ -246,6 +251,8 @@ class Embeddings extends Provider {
 
 	/**
 	 * Render the provider fields.
+	 *
+	 * @return void
 	 */
 	public function render_provider_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -286,7 +293,7 @@ class Embeddings extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -309,6 +316,8 @@ class Embeddings extends Provider {
 
 	/**
 	 * Register what we need for the provider.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		// Listen for Action Scheduler callbacks.
@@ -360,9 +369,9 @@ class Embeddings extends Provider {
 	/**
 	 * Modify the default settings for the Classification Feature.
 	 *
-	 * @param array          $settings Current settings.
+	 * @param array<mixed>   $settings         Current settings.
 	 * @param Classification $feature_instance The feature instance.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function modify_default_classification_feature_settings( array $settings, $feature_instance ): array {
 		remove_filter( 'classifai_feature_classification_get_default_settings', array( $this, 'modify_default_classification_feature_settings' ), 10 );
@@ -389,8 +398,8 @@ class Embeddings extends Provider {
 	/**
 	 * Sanitization for the options being saved.
 	 *
-	 * @param array $new_settings Array of settings about to be saved.
-	 * @return array The sanitized settings to be saved.
+	 * @param array<mixed> $new_settings Array of settings about to be saved.
+	 * @return array<mixed> The sanitized settings to be saved.
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings = $this->feature_instance->get_settings();
@@ -468,6 +477,8 @@ class Embeddings extends Provider {
 	 * This will regenerate embeddings for all terms
 	 * and delete existing post embeddings. Useful to run
 	 * anytime the model or dimensions are changed.
+	 *
+	 * @return void
 	 */
 	public function regenerate_embeddings() {
 		$feature  = new Classification();
@@ -525,6 +536,8 @@ class Embeddings extends Provider {
 	 * Get the data to preview terms.
 	 *
 	 * @since 2.5.0
+	 *
+	 * @return void
 	 */
 	public function get_post_classifier_embeddings_preview_data() {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : false;
@@ -557,6 +570,8 @@ class Embeddings extends Provider {
 
 	/**
 	 * Regenerate embeddings.
+	 *
+	 * @return void
 	 */
 	public function classifai_regen_embeddings() {
 		if (
@@ -574,6 +589,8 @@ class Embeddings extends Provider {
 	 * Maybe generated embeddings for a post.
 	 *
 	 * @param int $post_id ID of the post.
+	 *
+	 * @return void
 	 */
 	public function maybe_generated_embeddings_for_post( $post_id ) {
 		// Don't run on autosaves.
@@ -602,7 +619,7 @@ class Embeddings extends Provider {
 	 * @param int          $post_id ID of post.
 	 * @param bool         $force Whether to force generation of embeddings even if they already exist. Default false.
 	 * @param Feature|null $feature The feature instance.
-	 * @return array[]|WP_Error Array of embedding vectors on success, WP_Error on failure.
+	 * @return array<array<mixed>>|WP_Error Array of embedding vectors on success, WP_Error on failure.
 	 */
 	public function generate_embeddings_for_post( int $post_id, bool $force = false, $feature = null ) {
 		// Don't run on autosaves.
@@ -691,10 +708,10 @@ class Embeddings extends Provider {
 	/**
 	 * Add terms to a post based on embeddings.
 	 *
-	 * @param int   $post_id ID of post to set terms on.
-	 * @param array $embeddings Embeddings data.
-	 * @param bool  $link Whether to link the terms or not.
-	 * @return array|WP_Error
+	 * @param int          $post_id    ID of post to set terms on.
+	 * @param array<mixed> $embeddings Embeddings data.
+	 * @param bool         $link       Whether to link the terms or not.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function set_terms( int $post_id = 0, array $embeddings = array(), bool $link = true ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -796,8 +813,8 @@ class Embeddings extends Provider {
 	/**
 	 * Determine which terms best match a post based on embeddings.
 	 *
-	 * @param array $embeddings An array of embeddings data.
-	 * @return array|WP_Error
+	 * @param array<mixed> $embeddings An array of embeddings data.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function get_terms( array $embeddings = array() ) {
 		if ( empty( $embeddings ) ) {
@@ -869,9 +886,9 @@ class Embeddings extends Provider {
 	 *
 	 * @since 2.5.0
 	 *
-	 * @param array $embedding Embedding data.
-	 * @param bool  $consider_threshold Whether to consider the threshold setting.
-	 * @return array
+	 * @param array<mixed> $embedding          Embedding data.
+	 * @param bool         $consider_threshold Whether to consider the threshold setting.
+	 * @return array<mixed>
 	 */
 	private function get_term_embeddings_similarity( array $embedding, bool $consider_threshold = true ): array {
 		$feature              = new Classification();
@@ -966,9 +983,9 @@ class Embeddings extends Provider {
 	/**
 	 * Determine which posts best match another post based on embeddings.
 	 *
-	 * @param array $embeddings An array of embeddings data.
-	 * @param int   $post_id ID of the post to compare against.
-	 * @return array|WP_Error
+	 * @param array<mixed> $embeddings An array of embeddings data.
+	 * @param int          $post_id    ID of the post to compare against.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function get_posts( array $embeddings = array(), int $post_id = 0 ) {
 		// Use cached results if they exist.
@@ -1030,10 +1047,10 @@ class Embeddings extends Provider {
 	/**
 	 * Get the similarity between an embedding and a group of posts.
 	 *
-	 * @param array  $embedding Embedding data.
-	 * @param string $post_type Post type.
-	 * @param bool   $consider_threshold Whether to consider the threshold setting.
-	 * @return array
+	 * @param array<mixed> $embedding          Embedding data.
+	 * @param string       $post_type          Post type.
+	 * @param bool         $consider_threshold Whether to consider the threshold setting.
+	 * @return array<mixed>
 	 */
 	private function get_post_embeddings_similarity( array $embedding, string $post_type = 'post', bool $consider_threshold = true ): array {
 		$embedding_similarity = array();
@@ -1109,10 +1126,12 @@ class Embeddings extends Provider {
 	/**
 	 * Schedules the job to generate embedding data for all posts.
 	 *
-	 * @param string $post_type Post type.
-	 * @param bool   $all       Whether to generate embeddings for all posts or just those without embeddings.
-	 * @param array  $args      Overridable query args for WP_Query()
-	 * @param int    $user_id   The user ID to run this as.
+	 * @param string       $post_type Post type.
+	 * @param bool         $all       Whether to generate embeddings for all posts or just those without embeddings.
+	 * @param array<mixed> $args      Overridable query args for WP_Query().
+	 * @param int          $user_id   The user ID to run this as.
+	 *
+	 * @return void
 	 */
 	public function trigger_post_update( string $post_type = 'post', bool $all = false, array $args = array(), int $user_id = 0 ) {
 		$feature = new RecommendedContent();
@@ -1189,10 +1208,12 @@ class Embeddings extends Provider {
 	/**
 	 * Job to generate embedding data for all posts.
 	 *
-	 * @param string $post_type Post type.
-	 * @param bool   $all       Whether to generate embeddings for all posts or just those without embeddings.
-	 * @param array  $args      Overridable query args for WP_Query().
-	 * @param int    $user_id   The user ID to run this as.
+	 * @param string       $post_type Post type.
+	 * @param bool         $all       Whether to generate embeddings for all posts or just those without embeddings.
+	 * @param array<mixed> $args      Overridable query args for WP_Query().
+	 * @param int          $user_id   The user ID to run this as.
+	 *
+	 * @return void
 	 */
 	public function generate_post_embedding_job( string $post_type = '', bool $all = false, array $args = array(), int $user_id = 0 ) {
 		if ( $user_id > 0 ) {
@@ -1234,10 +1255,12 @@ class Embeddings extends Provider {
 	/**
 	 * Schedules the job to generate embedding data for all terms within a taxonomy.
 	 *
-	 * @param string $taxonomy Taxonomy slug.
-	 * @param bool   $all      Whether to generate embeddings for all terms or just those without embeddings.
-	 * @param array  $args     Overridable query args for get_terms()
-	 * @param int    $user_id  The user ID to run this as.
+	 * @param string       $taxonomy Taxonomy slug.
+	 * @param bool         $all      Whether to generate embeddings for all terms or just those without embeddings.
+	 * @param array<mixed> $args     Overridable query args for get_terms().
+	 * @param int          $user_id  The user ID to run this as.
+	 *
+	 * @return void
 	 */
 	public function trigger_taxonomy_update( string $taxonomy = '', bool $all = false, array $args = array(), int $user_id = 0 ) {
 		$feature = new Classification();
@@ -1321,10 +1344,12 @@ class Embeddings extends Provider {
 	/**
 	 * Job to generate embedding data for all terms within a taxonomy.
 	 *
-	 * @param string $taxonomy Taxonomy slug.
-	 * @param bool   $all      Whether to generate embeddings for all terms or just those without embeddings.
-	 * @param array  $args     Overridable query args for get_terms()
-	 * @param int    $user_id  The user ID to run this as.
+	 * @param string       $taxonomy Taxonomy slug.
+	 * @param bool         $all      Whether to generate embeddings for all terms or just those without embeddings.
+	 * @param array<mixed> $args     Overridable query args for get_terms().
+	 * @param int          $user_id  The user ID to run this as.
+	 *
+	 * @return void
 	 */
 	public function generate_term_embedding_job( string $taxonomy = '', bool $all = false, array $args = array(), int $user_id = 0 ) {
 
@@ -1369,9 +1394,9 @@ class Embeddings extends Provider {
 	 * Trigger embedding generation for term being saved.
 	 *
 	 * @param int                                                                     $term_id ID of term being saved.
-	 * @param bool                                                                    $force Whether to force generation of embeddings even if they already exist. Default false.
+	 * @param bool                                                                    $force   Whether to force generation of embeddings even if they already exist. Default false.
 	 * @param \Classifai\Features\Classification|\Classifai\Features\TermCleanup|null $feature The feature instance.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function generate_embeddings_for_term( int $term_id, bool $force = false, ?Feature $feature = null ) {
 		// Ensure the user has permissions to edit.
@@ -1459,7 +1484,7 @@ class Embeddings extends Provider {
 	 *
 	 * @param string       $text    Text to generate the embedding for.
 	 * @param Feature|null $feature Feature instance.
-	 * @return array|boolean|WP_Error
+	 * @return array<mixed>|boolean|WP_Error
 	 */
 	public function generate_embedding( string $text = '', $feature = null ) {
 		if ( ! $feature ) {
@@ -1538,9 +1563,9 @@ class Embeddings extends Provider {
 	/**
 	 * Generate embeddings for an array of text.
 	 *
-	 * @param array        $strings Array of text to generate embeddings for.
+	 * @param array<mixed> $strings Array of text to generate embeddings for.
 	 * @param Feature|null $feature Feature instance.
-	 * @return array|boolean|WP_Error
+	 * @return array<mixed>|boolean|WP_Error
 	 */
 	public function generate_embeddings( array $strings = array(), $feature = null ) {
 		if ( ! $feature ) {
@@ -1615,10 +1640,10 @@ class Embeddings extends Provider {
 	/**
 	 * Chunk content into smaller pieces with an overlap.
 	 *
-	 * @param string $content Content to chunk.
-	 * @param int    $chunk_size Size of each chunk, in words.
+	 * @param string $content      Content to chunk.
+	 * @param int    $chunk_size   Size of each chunk, in words.
 	 * @param int    $overlap_size Overlap size for each chunk, in words.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function chunk_content( string $content = '', int $chunk_size = 150, $overlap_size = 25 ): array {
 		// Remove multiple whitespaces.
@@ -1694,10 +1719,10 @@ class Embeddings extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id The Post Id we're processing.
-	 * @param string $route_to_call The route we are processing.
-	 * @param array  $args Optional arguments to pass to the route.
-	 * @return array|string|WP_Error
+	 * @param int          $post_id       The Post Id we're processing.
+	 * @param string       $route_to_call The route we are processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return array<mixed>|string|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id = 0, string $route_to_call = '', array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -1720,7 +1745,7 @@ class Embeddings extends Provider {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$settings   = $this->feature_instance->get_settings();

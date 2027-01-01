@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class RecommendedContent.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -40,6 +45,8 @@ class RecommendedContent extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		$settings = $this->get_settings();
@@ -65,7 +72,7 @@ class RecommendedContent extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -78,6 +85,8 @@ class RecommendedContent extends Feature {
 	 * Enqueues feature-level assets.
 	 *
 	 * @param string $hook_suffix The current admin page.
+	 *
+	 * @return void
 	 */
 	public function enqueue_feature_setting_assets( string $hook_suffix = '' ) {
 		// The script depends on the data of the ClassifAI settings page.
@@ -96,6 +105,8 @@ class RecommendedContent extends Feature {
 
 	/**
 	 * Enqueue editor assets.
+	 *
+	 * @return void
 	 */
 	public function enqueue_editor_assets() {
 		wp_enqueue_script(
@@ -123,8 +134,8 @@ class RecommendedContent extends Feature {
 	/**
 	 * Add filter to modify the Recommended Content block query vars.
 	 *
-	 * @param string $pre_render The pre-rendered block content.
-	 * @param array  $block The block data.
+	 * @param string       $pre_render The pre-rendered block content.
+	 * @param array<mixed> $block      The block data.
 	 * @return string
 	 */
 	public function pre_render_block( $pre_render, $block ) {
@@ -144,8 +155,8 @@ class RecommendedContent extends Feature {
 	 *
 	 * This is applied to the front-end rendering of the block.
 	 *
-	 * @param array $query_vars The current query vars.
-	 * @return array
+	 * @param array<mixed> $query_vars The current query vars.
+	 * @return array<mixed>
 	 */
 	public function modify_block_query_vars_front_end( $query_vars ) {
 		if ( is_admin() ) {
@@ -163,9 +174,9 @@ class RecommendedContent extends Feature {
 	 * This is applied to the REST request the block makes
 	 * in the editor.
 	 *
-	 * @param array            $query_vars The current query vars.
-	 * @param \WP_REST_Request $request The REST request.
-	 * @return array
+	 * @param array<mixed>     $query_vars The current query vars.
+	 * @param \WP_REST_Request $request    The REST request.
+	 * @return array<mixed>
 	 */
 	public function modify_block_query_vars_rest( $query_vars, $request ) {
 		if ( ! (bool) $request->get_param( 'useAI' ) ) {
@@ -196,9 +207,9 @@ class RecommendedContent extends Feature {
 	/**
 	 * Modify the Recommended Content block query vars.
 	 *
-	 * @param array $query_vars The current query vars.
-	 * @param int   $post_id The post ID.
-	 * @return array
+	 * @param array<mixed> $query_vars The current query vars.
+	 * @param int          $post_id    The post ID.
+	 * @return array<mixed>
 	 */
 	public function modify_block_query_vars( array $query_vars = array(), int $post_id = 0 ) {
 		$post_id           = ! $post_id ? get_the_ID() : $post_id;
@@ -307,7 +318,7 @@ class RecommendedContent extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_personalizer', array() );

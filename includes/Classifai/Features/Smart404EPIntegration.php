@@ -1,6 +1,8 @@
 <?php
 /**
  * Integration with ElasticPress for the Smart 404 Feature.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Features;
@@ -82,6 +84,8 @@ class Smart404EPIntegration {
 
 	/**
 	 * Initialize the class and register the needed hooks.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		// Vector support was added in Elasticsearch 7.0.
@@ -98,9 +102,9 @@ class Smart404EPIntegration {
 	/**
 	 * Add our vector field mapping to the Elasticsearch post index.
 	 *
-	 * @param array $mapping Current mapping.
-	 * @param bool  $quantization Whether to use quantization for the vector field. Default false.
-	 * @return array
+	 * @param array<mixed> $mapping      Current mapping.
+	 * @param bool         $quantization Whether to use quantization for the vector field. Default false.
+	 * @return array<mixed>
 	 */
 	public function add_post_vector_field_mapping( array $mapping, bool $quantization = true ): array {
 		// Don't add the field if it already exists.
@@ -151,8 +155,8 @@ class Smart404EPIntegration {
 	/**
 	 * Exclude our vector meta from being synced.
 	 *
-	 * @param array $excluded_keys Current excluded keys.
-	 * @return array
+	 * @param array<mixed> $excluded_keys Current excluded keys.
+	 * @return array<mixed>
 	 */
 	public function exclude_vector_meta( array $excluded_keys ): array {
 		$excluded_keys[] = $this->embeddings_meta_key;
@@ -164,9 +168,9 @@ class Smart404EPIntegration {
 	/**
 	 * Add the embedding data to the post vector sync args.
 	 *
-	 * @param array $args Current sync args.
-	 * @param int   $post_id Post ID being synced.
-	 * @return array
+	 * @param array<mixed> $args    Current sync args.
+	 * @param int          $post_id Post ID being synced.
+	 * @return array<mixed>
 	 */
 	public function add_vector_field_to_post_sync( array $args, int $post_id ): array {
 		// No need to add vector data if no content exists.
@@ -278,9 +282,9 @@ class Smart404EPIntegration {
 	/**
 	 * Add the score field to the document.
 	 *
-	 * @param array $document Document retrieved from Elasticsearch.
-	 * @param array $hit Raw Elasticsearch hit.
-	 * @return array
+	 * @param array<mixed> $document Document retrieved from Elasticsearch.
+	 * @param array<mixed> $hit Raw Elasticsearch hit.
+	 * @return array<mixed>
 	 */
 	public function add_score_field_to_document( array $document, array $hit ): array {
 		// Only modify if our field is present.
@@ -299,9 +303,9 @@ class Smart404EPIntegration {
 	/**
 	 * Get an embedding from a given text.
 	 *
-	 * @param string $text Text to get the embedding for.
+	 * @param string $text  Text to get the embedding for.
 	 * @param bool   $cache Whether to cache the result. Default false.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function get_embedding( string $text, bool $cache = false ) {
 		// Check to see if we have a stored embedding.
@@ -332,8 +336,8 @@ class Smart404EPIntegration {
 	/**
 	 * Get multiple embeddings at once.
 	 *
-	 * @param array $strings Array of text to get embeddings for.
-	 * @return array|WP_Error
+	 * @param array<mixed> $strings Array of text to get embeddings for.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function get_embeddings( array $strings ) {
 		// Generate the embeddings.
@@ -345,8 +349,8 @@ class Smart404EPIntegration {
 	/**
 	 * Run an exact k-nearest neighbor (kNN) search.
 	 *
-	 * @param string $query Query to search for.
-	 * @param array  $args {
+	 * @param string       $query Query to search for.
+	 * @param array<mixed> $args  {
 	 *     Optional. Arguments to pass to the search.
 	 *
 	 *     @type string $index Indexable to run the query against. Default post.
@@ -354,7 +358,7 @@ class Smart404EPIntegration {
 	 *     @type int    $num Number of items to return.
 	 *     @type string $score_function Function to use for scoring. Default cosine.
 	 * }
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function exact_knn_search( string $query, array $args = array() ) {
 		$query_embedding = $this->get_embedding( $query, true );
@@ -436,8 +440,8 @@ class Smart404EPIntegration {
 	/**
 	 * Runs a normal ES search query then rescores results with an exact kNN search.
 	 *
-	 * @param string $query Query to search for.
-	 * @param array  $args {
+	 * @param string       $query Query to search for.
+	 * @param array<mixed> $args  {
 	 *     Optional. Arguments to pass to the search.
 	 *
 	 *     @type string $index Indexable to run the query against. Default post.
@@ -446,7 +450,7 @@ class Smart404EPIntegration {
 	 *     @type int    $num_candidates Number of candidates to search. Larger numbers give better results but are slower.
 	 *     @type string $score_function Function to use for scoring. Default cosine.
 	 * }
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function search_rescored_by_exact_knn( string $query, array $args = array() ) {
 		$query_embedding = $this->get_embedding( $query, true );
@@ -569,11 +573,11 @@ class Smart404EPIntegration {
 	/**
 	 * Build a default search post query.
 	 *
-	 * @param string    $query Query to search for.
-	 * @param array     $post_type Post types to return results of.
-	 * @param int       $num Number of items to return.
-	 * @param Indexable $indexable Indexable to run the query against.
-	 * @return array
+	 * @param string       $query     Query to search for.
+	 * @param array<mixed> $post_type Post types to return results of.
+	 * @param int          $num       Number of items to return.
+	 * @param Indexable    $indexable Indexable to run the query against.
+	 * @return array<mixed>
 	 */
 	private function default_search_post_query( string $query, array $post_type, int $num, Indexable $indexable ): array {
 		$search_args = array(
@@ -630,8 +634,8 @@ class Smart404EPIntegration {
 	/**
 	 * Convert Elasticsearch results to WP_Post objects.
 	 *
-	 * @param array $results Document results from Elasticsearch.
-	 * @return array
+	 * @param array<mixed> $results Document results from Elasticsearch.
+	 * @return array<mixed>
 	 */
 	public function convert_es_results_to_post_objects( array $results ): array {
 		$new_posts = array();

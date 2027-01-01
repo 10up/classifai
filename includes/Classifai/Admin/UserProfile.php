@@ -1,4 +1,9 @@
 <?php
+/**
+ * The UserProfile class provides opt-out settings for ClassifAI feature on user profile page.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Admin;
 
@@ -27,6 +32,8 @@ class UserProfile {
 
 	/**
 	 * Initialize the class.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		add_action( 'show_user_profile', array( $this, 'user_settings' ) );
@@ -40,6 +47,8 @@ class UserProfile {
 	 * Add features opt-out checkboxes to user profile and edit user.
 	 *
 	 * @param \WP_User $user User object.
+	 *
+	 * @return void
 	 */
 	public function user_settings( \WP_User $user ) {
 		$user_id = $user->ID;
@@ -94,6 +103,8 @@ class UserProfile {
 	 * Save features opt-out settings.
 	 *
 	 * @param int $user_id User ID.
+	 *
+	 * @return void
 	 */
 	public function save_user_settings( int $user_id ) {
 		if (
@@ -118,7 +129,7 @@ class UserProfile {
 	 * Get the list of features user has access to and user opt-out is enabled.
 	 *
 	 * @param int $user_id User ID.
-	 * @return array List of features.
+	 * @return array<mixed> List of features.
 	 */
 	public function get_allowed_features( int $user_id ): array {
 		$user = get_user_by( 'id', $user_id );

@@ -1,6 +1,8 @@
 <?php
 /**
  * Together AI Image integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\TogetherAI;
@@ -14,6 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Together AI provider for image generation.
+ */
 class Images extends Provider {
 
 	use \Classifai\Providers\TogetherAI\TogetherAI;
@@ -45,6 +50,8 @@ class Images extends Provider {
 
 	/**
 	 * Register what we need for the provider.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		$feature = new ImageGeneration();
@@ -63,7 +70,7 @@ class Images extends Provider {
 	/**
 	 * Returns the image size options.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public static function get_image_size_options(): array {
 		$options = array(
@@ -91,7 +98,7 @@ class Images extends Provider {
 	/**
 	 * Returns the default settings for the provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		return array(
@@ -108,8 +115,8 @@ class Images extends Provider {
 	/**
 	 * Sanitization for the options being saved.
 	 *
-	 * @param array $new_settings Array of settings about to be saved.
-	 * @return array The sanitized settings to be saved.
+	 * @param array<mixed> $new_settings Array of settings about to be saved.
+	 * @return array<mixed> The sanitized settings to be saved.
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings         = $this->feature_instance->get_settings();
@@ -149,10 +156,10 @@ class Images extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param string $prompt The prompt used to generate an image.
-	 * @param string $route_to_call The route we are processing.
-	 * @param array  $args Optional arguments to pass to the route.
-	 * @return string|array|WP_Error
+	 * @param string       $prompt        The prompt used to generate an image.
+	 * @param string       $route_to_call The route we are processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return string|array<mixed>|WP_Error
 	 */
 	public function rest_endpoint_callback( $prompt = '', string $route_to_call = '', array $args = array() ) {
 		$route_to_call = strtolower( $route_to_call );
@@ -171,9 +178,9 @@ class Images extends Provider {
 	/**
 	 * Entry point for the generate-image REST endpoint.
 	 *
-	 * @param string $prompt The prompt used to generate an image.
-	 * @param array  $args Optional arguments passed to endpoint.
-	 * @return array|WP_Error
+	 * @param string       $prompt The prompt used to generate an image.
+	 * @param array<mixed> $args   Optional arguments passed to endpoint.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function generate_image( string $prompt = '', array $args = array() ) {
 		if ( ! $prompt ) {
@@ -266,8 +273,8 @@ class Images extends Provider {
 	/**
 	 * Register additional REST arguments for the provider.
 	 *
-	 * @param array $args Existing REST arguments.
-	 * @return array
+	 * @param array<mixed> $args Existing REST arguments.
+	 * @return array<mixed>
 	 */
 	public function register_rest_args( array $args = array() ): array {
 		$provider_args = array(
@@ -321,7 +328,7 @@ class Images extends Provider {
 	 * Get the dimensions from the size.
 	 *
 	 * @param string $size The size.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_dimensions_from_size( string $size ): array {
 		$dimensions = explode( 'x', $size );

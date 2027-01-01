@@ -13,6 +13,8 @@
  * License URI:       https://spdx.org/licenses/GPL-2.0-or-later.html
  * Text Domain:       classifai
  * Domain Path:       /languages
+ *
+ * @package Classifai
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -69,12 +71,14 @@ if ( ! classifai_site_meets_php_requirements() ) {
  * been defined. This allows these constants to be
  * overridden.
  *
- * @param string $name The constant name.
+ * @param string $name  The constant name.
  * @param mixed  $value The constant value.
+ *
+ * @return void
  */
 function classifai_define( $name, $value ) {
 	if ( ! defined( $name ) ) {
-		define( $name, $value );
+		define( $name, $value ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.VariableConstantNameFound -- Every caller in config.php passes a constant name of the plugin's own.
 	}
 }
 
@@ -89,7 +93,7 @@ function classifai_autoload() {
 	// Track if the autoloader was loaded.
 	$loaded = false;
 
-	// Load the prefixed vendor autoloader (contains AWS SDK and all other dependencies)
+	// Load the prefixed vendor autoloader (contains AWS SDK and all other dependencies).
 	if ( file_exists( CLASSIFAI_PLUGIN_DIR . '/vendor-prefixed/autoload.php' ) ) {
 		require_once CLASSIFAI_PLUGIN_DIR . '/vendor-prefixed/autoload.php';
 
@@ -97,7 +101,7 @@ function classifai_autoload() {
 		$loaded = true;
 	}
 
-	// Load the main vendor autoloader (contains plugin classes and other dependencies)
+	// Load the main vendor autoloader (contains plugin classes and other dependencies).
 	if ( $loaded && file_exists( CLASSIFAI_PLUGIN_DIR . '/vendor/autoload.php' ) ) {
 		require_once CLASSIFAI_PLUGIN_DIR . '/vendor/autoload.php';
 	} else {
@@ -118,7 +122,7 @@ function classifai_autoload() {
  *
  * @return string
  */
-function get_error_install_message() {
+function get_error_install_message() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function name.
 	return esc_html__( 'Error: Please run $ composer install in the ClassifAI plugin directory.', 'classifai' );
 }
 
@@ -127,6 +131,8 @@ function get_error_install_message() {
  *
  * If autoloading failed an admin notice is shown and logged to
  * the PHP error_log.
+ *
+ * @return void
  */
 function classifai_autorun() {
 	if ( classifai_autoload() ) {
@@ -151,6 +157,8 @@ function classifai_autorun() {
 
 /**
  * Generate a notice if autoload fails.
+ *
+ * @return void
  */
 function classifai_autoload_notice() {
 	printf( '<div class="%1$s"><p>%2$s</p></div>', 'notice notice-error', get_error_install_message() ); // @codingStandardsIgnoreLine Text is escaped in calling function already.
@@ -159,6 +167,8 @@ function classifai_autoload_notice() {
 
 /**
  * Run functionality on plugin activation.
+ *
+ * @return void
  */
 function classifai_activation() {
 	set_transient( 'classifai_activation_notice', 'classifai', HOUR_IN_SECONDS );
@@ -177,6 +187,8 @@ if ( file_exists( __DIR__ . '/vendor/yahnis-elsts/plugin-update-checker/plugin-u
 
 /**
  * Show dev version notice on ClassifAI pages if necessary.
+ *
+ * @return void
  */
 function classifai_dev_notice() {
 	if ( 0 === strpos( get_current_screen()->parent_base, 'classifai' ) ) {

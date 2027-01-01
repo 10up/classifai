@@ -1,37 +1,39 @@
 <?php
 /**
  * Global Constants.
+ *
+ * @package Classifai
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$plugin_version = '3.9.1';
+$classifai_plugin_version = '3.9.1';
 
-// Useful global constants
+// Useful global constants.
 classifai_define( 'CLASSIFAI_PLUGIN', __DIR__ . '/classifai.php' );
-classifai_define( 'CLASSIFAI_PLUGIN_VERSION', $plugin_version );
+classifai_define( 'CLASSIFAI_PLUGIN_VERSION', $classifai_plugin_version );
 classifai_define( 'CLASSIFAI_PLUGIN_DIR', __DIR__ );
 classifai_define( 'CLASSIFAI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 classifai_define( 'CLASSIFAI_PLUGIN_BASENAME', plugin_basename( __DIR__ . '/classifai.php' ) );
 
-// IBM Watson constants
+// IBM Watson constants.
 
-// API - https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-release-notes#active-version-dates
+// See https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-release-notes#active-version-dates for the API versions.
 classifai_define( 'WATSON_NLU_VERSION', '2022-08-10' );
 
-// Taxonomies
+// Taxonomies.
 classifai_define( 'WATSON_CATEGORY_TAXONOMY', 'watson-category' );
 classifai_define( 'WATSON_KEYWORD_TAXONOMY', 'watson-keyword' );
 classifai_define( 'WATSON_ENTITY_TAXONOMY', 'watson-entity' );
 classifai_define( 'WATSON_CONCEPT_TAXONOMY', 'watson-concept' );
 
-// Misc defaults
-classifai_define( 'WATSON_TIMEOUT', 60 ); // seconds
+// Misc defaults.
+classifai_define( 'WATSON_TIMEOUT', 60 ); // Seconds.
 classifai_define( 'WATSON_KEYWORD_LIMIT', 10 );
 
-// Default Thresholds
+// Default Thresholds.
 classifai_define( 'WATSON_CATEGORY_THRESHOLD', 70 );
 classifai_define( 'WATSON_KEYWORD_THRESHOLD', 70 );
 classifai_define( 'WATSON_ENTITY_THRESHOLD', 70 );

@@ -13,10 +13,11 @@ parameters:
 	reportWrongPhpDocTypeInVarTag: true
 
 	# Configuration
-	level: 5
+	level: 6
 	phpVersion:
 		min: 70400
-		max: 80400
+		max: 80500
+	tmpDir: tests/_output/phpstan
 	bootstrapFiles:
 		- classifai.php
 	paths:
@@ -38,12 +39,17 @@ parameters:
 		- vendor/woocommerce/action-scheduler/classes
 		- vendor/yahnis-elsts/plugin-update-checker/Puc
 	ignoreErrors:
-		# The JSDoc standard we use on hooks is not compatible with PHPStan.
-		# These hook docblocks use tokens such as `$this`, `$this->prop` and `{array}`
-		# that PHPStan's PHPDoc parser cannot tokenize.
-		- '#One or more @param tags has an invalid name or invalid syntax#'
-		- '#@param tag must not be named \$this. Choose a descriptive alias, for example \$instance#'
-		- '#PHPDoc tag @(param|return|var) has invalid value (.*): Unexpected token#s'
+		# The @hook docblocks use JSDoc tokens, such as {array}, $this and $this->prop, which
+		# `npm run build:docs` needs to build the hook docs and PHPStan can't parse.
+		-
+			identifier: phpDoc.parseError
+			message: '#^One or more @param tags has an invalid name or invalid syntax#'
+		-
+			identifier: phpDoc.parseError
+			message: '#^@param tag must not be named \$this\.#'
+		-
+			identifier: phpDoc.parseError
+			message: '#^PHPDoc tag @(param|return) has invalid value #'
 		# Ignore ElasticPress for now, as we'll need to stub this.
 		- '#ElasticPress#'
 	excludePaths:

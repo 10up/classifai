@@ -1,4 +1,9 @@
 <?php
+/**
+ * Abstract Base Class for ClassifAI Taxonomies. A Taxonomy should.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Taxonomy;
 
@@ -59,6 +64,8 @@ abstract class AbstractTaxonomy {
 
 	/**
 	 * Register hooks and actions.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		\register_taxonomy(
@@ -71,7 +78,7 @@ abstract class AbstractTaxonomy {
 	/**
 	 * Get the options for the taxonomy.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_options(): array {
 		$visibility = $this->get_visibility();
@@ -100,7 +107,7 @@ abstract class AbstractTaxonomy {
 	/**
 	 * Get the labels for the taxonomy.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_labels(): array {
 		$plural_label   = $this->get_plural_label();
@@ -177,6 +184,8 @@ abstract class AbstractTaxonomy {
 	/**
 	 * Setting the post types to null to ensure no post type is
 	 * registered with this taxonomy.
+	 *
+	 * @return string[]|null
 	 */
 	public function get_post_types() {
 		return null;

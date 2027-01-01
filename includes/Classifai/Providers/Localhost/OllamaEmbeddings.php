@@ -1,6 +1,8 @@
 <?php
 /**
  * Ollama Embeddings integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Localhost;
@@ -41,7 +43,7 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * The models we support.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	protected $models = array(
 		'all-minilm'              => array(
@@ -81,7 +83,7 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * NLU features that are supported by this provider.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	public $nlu_features = array();
 
@@ -208,8 +210,8 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Connects to Ollama and retrieves supported models.
 	 *
-	 * @param array $args Overridable args.
-	 * @return array
+	 * @param array<mixed> $args Overridable args.
+	 * @return array<mixed>
 	 */
 	public function get_models( array $args = array() ): array {
 		$models = parent::get_models( $args );
@@ -241,6 +243,8 @@ class OllamaEmbeddings extends Ollama {
 	 * Register what we need for the plugin.
 	 *
 	 * This only fires if can_register returns true.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		add_filter( 'classifai_feature_classification_get_default_settings', array( $this, 'modify_default_feature_settings' ), 10, 2 );
@@ -270,9 +274,9 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Modify the default settings for the classification feature.
 	 *
-	 * @param array          $settings Current settings.
+	 * @param array<mixed>   $settings         Current settings.
 	 * @param Classification $feature_instance The feature instance.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function modify_default_feature_settings( array $settings, $feature_instance ): array {
 		remove_filter( 'classifai_feature_classification_get_default_settings', array( $this, 'modify_default_feature_settings' ), 10 );
@@ -299,8 +303,8 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Sanitize the settings for this provider.
 	 *
-	 * @param array $new_settings The settings array.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings array.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$new_settings = parent::sanitize_settings( $new_settings );
@@ -362,6 +366,8 @@ class OllamaEmbeddings extends Ollama {
 	 * This will regenerate embeddings for all terms
 	 * and delete existing post embeddings. Useful to run
 	 * anytime the model or dimensions are changed.
+	 *
+	 * @return void
 	 */
 	public function regenerate_embeddings() {
 		$feature  = new Classification();
@@ -417,6 +423,8 @@ class OllamaEmbeddings extends Ollama {
 
 	/**
 	 * Get the data to preview terms.
+	 *
+	 * @return void
 	 */
 	public function get_post_classifier_embeddings_preview_data() {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : false;
@@ -452,7 +460,7 @@ class OllamaEmbeddings extends Ollama {
 	 *
 	 * @param int  $post_id ID of post.
 	 * @param bool $force Whether to force generation of embeddings even if they already exist. Default false.
-	 * @return array[]|WP_Error Array of embedding vectors on success, WP_Error on failure.
+	 * @return array<array<mixed>>|WP_Error Array of embedding vectors on success, WP_Error on failure.
 	 */
 	public function generate_embeddings_for_post( int $post_id, bool $force = false ) {
 		// Don't run on autosaves.
@@ -544,10 +552,10 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Add terms to a post based on embeddings.
 	 *
-	 * @param int   $post_id ID of post to set terms on.
-	 * @param array $embeddings Embeddings data.
-	 * @param bool  $link Whether to link the terms or not.
-	 * @return array|WP_Error
+	 * @param int          $post_id    ID of post to set terms on.
+	 * @param array<mixed> $embeddings Embeddings data.
+	 * @param bool         $link       Whether to link the terms or not.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function set_terms( int $post_id = 0, array $embeddings = array(), bool $link = true ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -649,8 +657,8 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Determine which terms best match a post based on embeddings.
 	 *
-	 * @param array $embeddings An array of embeddings data.
-	 * @return array|WP_Error
+	 * @param array<mixed> $embeddings An array of embeddings data.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function get_terms( array $embeddings = array() ) {
 		if ( empty( $embeddings ) ) {
@@ -720,9 +728,9 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Get the similarity between an embedding and all terms.
 	 *
-	 * @param array $embedding Embedding data.
-	 * @param bool  $consider_threshold Whether to consider the threshold setting.
-	 * @return array
+	 * @param array<mixed> $embedding          Embedding data.
+	 * @param bool         $consider_threshold Whether to consider the threshold setting.
+	 * @return array<mixed>
 	 */
 	private function get_embeddings_similarity( array $embedding, bool $consider_threshold = true ): array {
 		$feature              = new Classification();
@@ -817,10 +825,12 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Schedules the job to generate embedding data for all terms within a taxonomy.
 	 *
-	 * @param string $taxonomy Taxonomy slug.
-	 * @param bool   $all      Whether to generate embeddings for all terms or just those without embeddings.
-	 * @param array  $args     Overridable query args for get_terms()
-	 * @param int    $user_id  The user ID to run this as.
+	 * @param string       $taxonomy Taxonomy slug.
+	 * @param bool         $all      Whether to generate embeddings for all terms or just those without embeddings.
+	 * @param array<mixed> $args     Overridable query args for get_terms().
+	 * @param int          $user_id  The user ID to run this as.
+	 *
+	 * @return void
 	 */
 	public function trigger_taxonomy_update( string $taxonomy = '', bool $all = false, array $args = array(), int $user_id = 0 ) {
 		$feature = new Classification();
@@ -904,10 +914,12 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Job to generate embedding data for all terms within a taxonomy.
 	 *
-	 * @param string $taxonomy Taxonomy slug.
-	 * @param bool   $all      Whether to generate embeddings for all terms or just those without embeddings.
-	 * @param array  $args     Overridable query args for get_terms()
-	 * @param int    $user_id  The user ID to run this as.
+	 * @param string       $taxonomy Taxonomy slug.
+	 * @param bool         $all      Whether to generate embeddings for all terms or just those without embeddings.
+	 * @param array<mixed> $args     Overridable query args for get_terms().
+	 * @param int          $user_id  The user ID to run this as.
+	 *
+	 * @return void
 	 */
 	public function generate_embedding_job( string $taxonomy = '', bool $all = false, array $args = array(), int $user_id = 0 ) {
 
@@ -952,9 +964,9 @@ class OllamaEmbeddings extends Ollama {
 	 * Trigger embedding generation for a term.
 	 *
 	 * @param int                                                                     $term_id ID of term.
-	 * @param bool                                                                    $force Whether to force generation of embeddings even if they already exist. Default false.
+	 * @param bool                                                                    $force   Whether to force generation of embeddings even if they already exist. Default false.
 	 * @param \Classifai\Features\Classification|\Classifai\Features\TermCleanup|null $feature The feature instance.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function generate_embeddings_for_term( int $term_id, bool $force = false, ?Feature $feature = null ) {
 		// Ensure the user has permissions to edit.
@@ -1041,9 +1053,9 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Generate an embedding for a particular piece of text.
 	 *
-	 * @param string       $text Text to generate the embedding for.
+	 * @param string       $text    Text to generate the embedding for.
 	 * @param Feature|null $feature Feature instance.
-	 * @return array|boolean|WP_Error
+	 * @return array<mixed>|boolean|WP_Error
 	 */
 	public function generate_embedding( string $text = '', $feature = null ) {
 		if ( ! $feature ) {
@@ -1122,9 +1134,9 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Generate embeddings for an array of text.
 	 *
-	 * @param array        $strings Array of text to generate embeddings for.
+	 * @param array<mixed> $strings Array of text to generate embeddings for.
 	 * @param Feature|null $feature Feature instance.
-	 * @return array|boolean|WP_Error
+	 * @return array<mixed>|boolean|WP_Error
 	 */
 	public function generate_embeddings( array $strings = array(), $feature = null ) {
 		if ( ! $feature ) {
@@ -1244,10 +1256,10 @@ class OllamaEmbeddings extends Ollama {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id       The post ID we're processing.
-	 * @param string $route_to_call The name of the route we're going to be processing.
-	 * @param array  $args          Optional arguments to pass to the route.
-	 * @return array|string|WP_Error
+	 * @param int          $post_id       The post ID we're processing.
+	 * @param string       $route_to_call The name of the route we're going to be processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return array<mixed>|string|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id, string $route_to_call = '', array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {

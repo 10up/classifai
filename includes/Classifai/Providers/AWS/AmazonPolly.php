@@ -17,6 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Amazon Polly provider for text to speech.
+ */
 class AmazonPolly extends Provider {
 
 	const ID = 'aws_polly';
@@ -35,6 +38,8 @@ class AmazonPolly extends Provider {
 
 	/**
 	 * Render the provider fields.
+	 *
+	 * @return void
 	 */
 	public function render_provider_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -170,7 +175,7 @@ class AmazonPolly extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -194,8 +199,8 @@ class AmazonPolly extends Provider {
 	/**
 	 * Sanitization callback for settings.
 	 *
-	 * @param array $new_settings The settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings      = $this->feature_instance->get_settings();
@@ -246,7 +251,7 @@ class AmazonPolly extends Provider {
 	/**
 	 * Authenticate our credentials.
 	 *
-	 * @param array $settings Settings being saved.
+	 * @param array<mixed> $settings Settings being saved.
 	 * @return bool|WP_Error
 	 */
 	protected function authenticate_credentials( array $settings = array() ) {
@@ -293,8 +298,8 @@ class AmazonPolly extends Provider {
 	/**
 	 * Connects to the Amazon Polly service.
 	 *
-	 * @param array $args Overridable args.
-	 * @return array
+	 * @param array<mixed> $args Overridable args.
+	 * @return array<mixed>
 	 */
 	public function connect_to_service( array $args = array() ): array {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -350,7 +355,7 @@ class AmazonPolly extends Provider {
 	 * Returns HTML select dropdown options for voices.
 	 *
 	 * @param string $engine Engine type.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_voices_select_options( string $engine = '' ): array {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -500,10 +505,10 @@ class AmazonPolly extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id       The post ID we're processing.
-	 * @param string $route_to_call The name of the route we're going to be processing.
-	 * @param array  $args          Optional arguments to pass to the route.
-	 * @return array|string|WP_Error
+	 * @param int          $post_id       The post ID we're processing.
+	 * @param string       $route_to_call The name of the route we're going to be processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return array<mixed>|string|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id, string $route_to_call = '', array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -526,7 +531,7 @@ class AmazonPolly extends Provider {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$settings          = $this->feature_instance->get_settings();
@@ -557,7 +562,7 @@ class AmazonPolly extends Provider {
 	/**
 	 * Returns aws polly client.
 	 *
-	 * @param array $aws_config AWS configuration array.
+	 * @param array<mixed> $aws_config AWS configuration array.
 	 * @return \ClassifaiVendor\Aws\Polly\PollyClient|null
 	 */
 	public function get_polly_client( array $aws_config = array() ) {
@@ -585,6 +590,8 @@ class AmazonPolly extends Provider {
 
 	/**
 	 * Returns the voice dropdown for the selected engine.
+	 *
+	 * @return void
 	 */
 	public function get_voice_dropdown() {
 		if ( ! wp_doing_ajax() ) {

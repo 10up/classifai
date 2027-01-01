@@ -1,6 +1,8 @@
 <?php
 /**
  * Ollama integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Localhost;
@@ -40,7 +42,7 @@ class Ollama extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -66,8 +68,8 @@ class Ollama extends Provider {
 	/**
 	 * Sanitize the settings for this provider.
 	 *
-	 * @param array $new_settings The settings array.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings array.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings            = $this->feature_instance->get_settings();
@@ -126,8 +128,8 @@ class Ollama extends Provider {
 	/**
 	 * Connects to Ollama and retrieves supported models.
 	 *
-	 * @param array $args Overridable args.
-	 * @return array
+	 * @param array<mixed> $args Overridable args.
+	 * @return array<mixed>
 	 */
 	public function get_models( array $args = array() ): array {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -182,8 +184,8 @@ class Ollama extends Provider {
 	/**
 	 * Generate an excerpt.
 	 *
-	 * @param int   $post_id The Post ID we're processing
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
 	public function generate_excerpt( int $post_id = 0, array $args = array() ) {
@@ -291,8 +293,8 @@ class Ollama extends Provider {
 	/**
 	 * Generate a title.
 	 *
-	 * @param int   $post_id The Post ID we're processing
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
 	public function generate_title( int $post_id = 0, array $args = array() ) {
@@ -413,8 +415,8 @@ class Ollama extends Provider {
 	/**
 	 * Resizes content.
 	 *
-	 * @param int   $post_id The Post ID we're processing
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
 	public function resize_content( int $post_id, array $args = array() ) {
@@ -529,8 +531,8 @@ class Ollama extends Provider {
 	/**
 	 * Generate key takeaways from content.
 	 *
-	 * @param int   $post_id The Post ID we're processing
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
 	public function generate_key_takeaways( int $post_id = 0, array $args = array() ) {
@@ -685,8 +687,8 @@ class Ollama extends Provider {
 	/**
 	 * Generate content.
 	 *
-	 * @param int   $post_id The Post ID we're processing
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
 	public function generate_content( int $post_id = 0, array $args = array() ) {
@@ -816,10 +818,10 @@ class Ollama extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id       The post ID we're processing.
-	 * @param string $route_to_call The name of the route we're going to be processing.
-	 * @param array  $args          Optional arguments to pass to the route.
-	 * @return array|string|WP_Error
+	 * @param int          $post_id       The post ID we're processing.
+	 * @param string       $route_to_call The name of the route we're going to be processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return array<mixed>|string|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id, string $route_to_call = '', array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -864,7 +866,7 @@ class Ollama extends Provider {
 
 		if ( empty( $post_content ) ) {
 			$post         = get_post( $post_id );
-			$post_content = apply_filters( 'the_content', $post->post_content );
+			$post_content = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 		}
 
 		$post_content = preg_replace( '#\[.+\](.+)\[/.+\]#', '$1', $post_content );
@@ -892,10 +894,10 @@ class Ollama extends Provider {
 	/**
 	 * Chunk content into smaller pieces with an overlap.
 	 *
-	 * @param string $content Content to chunk.
-	 * @param int    $chunk_size Size of each chunk, in words.
+	 * @param string $content      Content to chunk.
+	 * @param int    $chunk_size   Size of each chunk, in words.
 	 * @param int    $overlap_size Overlap size for each chunk, in words.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function chunk_content( string $content = '', int $chunk_size = 150, $overlap_size = 25 ): array {
 		// Remove multiple whitespaces.

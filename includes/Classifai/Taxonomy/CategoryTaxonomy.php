@@ -1,4 +1,9 @@
 <?php
+/**
+ * The Classifai Category Taxonomy.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Taxonomy;
 

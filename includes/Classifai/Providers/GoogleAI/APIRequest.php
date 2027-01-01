@@ -1,4 +1,9 @@
 <?php
+/**
+ * The APIRequest class is a low level class to make Google AI API.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Providers\GoogleAI;
 
@@ -46,17 +51,17 @@ class APIRequest {
 	/**
 	 * The Feature settings.
 	 *
-	 * @var array
+	 * @var array<mixed>
 	 */
 	public $settings;
 
 	/**
 	 * Google AI APIRequest constructor.
 	 *
-	 * @param string        $api_key Google AI API key.
-	 * @param string        $feature Feature name.
+	 * @param string        $api_key  Google AI API key.
+	 * @param string        $feature  Feature name.
 	 * @param Provider|null $provider Provider instance.
-	 * @param array         $settings Feature settings. Optional, useful when settings aren't saved yet.
+	 * @param array<mixed>  $settings Feature settings. Optional, useful when settings aren't saved yet.
 	 */
 	public function __construct( string $api_key = '', string $feature = '', ?Provider $provider = null, array $settings = array() ) {
 		$this->api_key  = $api_key;
@@ -68,9 +73,9 @@ class APIRequest {
 	/**
 	 * Makes an authorized GET request.
 	 *
-	 * @param string $url     The Google AI API url
-	 * @param array  $options Additional query params
-	 * @return array|WP_Error
+	 * @param string       $url     The Google AI API url.
+	 * @param array<mixed> $options Additional query params.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function get( string $url, array $options = array() ) {
 		/**
@@ -128,9 +133,9 @@ class APIRequest {
 	/**
 	 * Makes an authorized POST request.
 	 *
-	 * @param string $url     The Google AI API URL.
-	 * @param array  $options Additional query params.
-	 * @return array|WP_Error
+	 * @param string       $url     The Google AI API URL.
+	 * @param array<mixed> $options Additional query params.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function post( string $url = '', array $options = array() ) {
 		$options = wp_parse_args(
@@ -196,7 +201,7 @@ class APIRequest {
 	 * Get results from the response.
 	 *
 	 * @param object $response The API response.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function get_result( $response ) {
 		if ( ! is_wp_error( $response ) ) {
@@ -224,7 +229,9 @@ class APIRequest {
 	/**
 	 * Add the headers.
 	 *
-	 * @param array $options The header options, passed by reference.
+	 * @param array<mixed> $options The header options, passed by reference.
+	 *
+	 * @return void
 	 */
 	public function add_headers( array &$options = array() ) {
 		if ( empty( $options['headers'] ) ) {

@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class PDFTextExtraction.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -45,6 +50,8 @@ class PDFTextExtraction extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -53,6 +60,8 @@ class PDFTextExtraction extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'add_meta_boxes_attachment', array( $this, 'setup_attachment_meta_box' ) );
@@ -64,6 +73,8 @@ class PDFTextExtraction extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(
@@ -134,6 +145,8 @@ class PDFTextExtraction extends Feature {
 	 * Adds a meta box for rescanning options if the settings are configured.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function setup_attachment_meta_box( \WP_Post $post ) {
 		if ( ! attachment_is_pdf( $post ) || ! $this->is_feature_enabled() ) {
@@ -154,6 +167,8 @@ class PDFTextExtraction extends Feature {
 	 * Render the meta box.
 	 *
 	 * @param \WP_Post $post The post object.
+	 *
+	 * @return void
 	 */
 	public function attachment_data_meta_box( \WP_Post $post ) {
 		/**
@@ -192,6 +207,8 @@ class PDFTextExtraction extends Feature {
 	 * Read text out of newly uploaded PDFs.
 	 *
 	 * @param int $attachment_id Attachment ID.
+	 *
+	 * @return void
 	 */
 	public function read_pdf( int $attachment_id ) {
 		if (
@@ -208,6 +225,8 @@ class PDFTextExtraction extends Feature {
 	 * Determine if we need to rescan the PDF.
 	 *
 	 * @param int $attachment_id Attachment ID.
+	 *
+	 * @return void
 	 */
 	public function maybe_rescan_pdf( int $attachment_id ) {
 		if ( clean_input( 'rescan-pdf' ) ) {
@@ -220,6 +239,8 @@ class PDFTextExtraction extends Feature {
 	 *
 	 * @param string $result The result to save.
 	 * @param int    $attachment_id The attachment ID.
+	 *
+	 * @return int The attachment ID, or 0 on failure.
 	 */
 	public function save( string $result, int $attachment_id ) {
 		// Ensure we don't re-run this when the attachment is updated.
@@ -236,9 +257,9 @@ class PDFTextExtraction extends Feature {
 	/**
 	 * Adds the rescan buttons to the media modal.
 	 *
-	 * @param array         $form_fields Array of fields
+	 * @param array<mixed>  $form_fields Array of fields.
 	 * @param \WP_Post|null $post        Post object for the attachment being viewed.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function add_rescan_button_to_media_modal( array $form_fields, ?\WP_Post $post ): array {
 		if ( null === $post || ! $this->is_feature_enabled() || ! attachment_is_pdf( $post ) ) {
@@ -276,7 +297,7 @@ class PDFTextExtraction extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -288,8 +309,8 @@ class PDFTextExtraction extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$settings = $this->get_settings();
@@ -315,7 +336,7 @@ class PDFTextExtraction extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_computer_vision', array() );

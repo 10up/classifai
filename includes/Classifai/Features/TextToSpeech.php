@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class TextToSpeech.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -79,6 +84,8 @@ class TextToSpeech extends Feature {
 
 	/**
 	 * Set up necessary hooks even if the Feature is not available.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -94,6 +101,8 @@ class TextToSpeech extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
@@ -114,6 +123,8 @@ class TextToSpeech extends Feature {
 	 * Enqueue the Classic Editor polling script. Loaded in Classic Editor only when the feature is enabled.
 	 *
 	 * @param string $hook_suffix The current admin page.
+	 *
+	 * @return void
 	 */
 	public function enqueue_admin_assets( string $hook_suffix ) {
 		if ( 'post.php' !== $hook_suffix && 'post-new.php' !== $hook_suffix ) {
@@ -147,6 +158,8 @@ class TextToSpeech extends Feature {
 	 * Enqueue the editor scripts.
 	 *
 	 * @since 2.4.0 Use get_asset_info to get the asset version and dependencies.
+	 *
+	 * @return void
 	 */
 	public function enqueue_editor_assets() {
 		if ( ! $this->is_feature_enabled() ) {
@@ -176,6 +189,8 @@ class TextToSpeech extends Feature {
 
 	/**
 	 * Add audio related fields to rest API for view/edit.
+	 *
+	 * @return void
 	 */
 	public function add_meta_to_rest_api() {
 		if ( ! $this->is_feature_enabled() ) {
@@ -250,8 +265,10 @@ class TextToSpeech extends Feature {
 	/**
 	 * Handles audio generation on REST updates / inserts.
 	 *
-	 * @param \WP_Post        $post     Inserted or updated post object.
-	 * @param WP_REST_Request $request  Request object.
+	 * @param \WP_Post        $post    Inserted or updated post object.
+	 * @param WP_REST_Request $request Request object.
+	 *
+	 * @return void
 	 */
 	public function rest_handle_audio( \WP_Post $post, WP_REST_Request $request ) {
 		$post_id = (int) $request->get_param( 'id' );
@@ -277,7 +294,7 @@ class TextToSpeech extends Feature {
 
 		$audio_id = get_post_meta( $post_id, self::AUDIO_ID_KEY, true );
 
-		// Since we have dynamic generation option agnostic to meta saves we need a flag to differentiate audio generation accurately
+		// Since we have dynamic generation option agnostic to meta saves we need a flag to differentiate audio generation accurately.
 		$process_content = false;
 		if (
 			( $this->get_audio_generation_initial_state( $post ) && ! $audio_id ) ||
@@ -302,6 +319,8 @@ class TextToSpeech extends Feature {
 
 	/**
 	 * Register any needed endpoints and meta.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		$post_types = $this->get_supported_post_types();
@@ -399,7 +418,7 @@ class TextToSpeech extends Feature {
 			$results = $this->run( $request->get_param( 'id' ), 'synthesize' );
 
 			if ( $results && ! is_wp_error( $results ) ) {
-				// An integer result means the provider returned a cached attachment ID
+				// An integer result means the provider returned a cached attachment ID.
 				$attachment_id = is_int( $results ) ? $results : $this->save( $results, $request->get_param( 'id' ) );
 
 				if ( ! is_wp_error( $attachment_id ) ) {
@@ -428,6 +447,8 @@ class TextToSpeech extends Feature {
 	 * Adds a meta box for Classic content to trigger Text to Speech.
 	 *
 	 * @param string $post_type The post type.
+	 *
+	 * @return void
 	 */
 	public function add_meta_box( string $post_type ) {
 		if (
@@ -452,6 +473,8 @@ class TextToSpeech extends Feature {
 	 * Render meta box content.
 	 *
 	 * @param \WP_Post $post WP_Post object.
+	 *
+	 * @return void
 	 */
 	public function render_meta_box( \WP_Post $post ) {
 		wp_nonce_field( 'classifai_text_to_speech_meta_action', 'classifai_text_to_speech_meta' );
@@ -484,6 +507,8 @@ class TextToSpeech extends Feature {
 	 * matches a fresh page load.
 	 *
 	 * @param \WP_Post $post WP_Post object.
+	 *
+	 * @return void
 	 */
 	public function render_audio_generation_ui( \WP_Post $post ) {
 		$source_url = false;
@@ -557,6 +582,8 @@ class TextToSpeech extends Feature {
 	/**
 	 * AJAX handler for the Classic Editor meta box's polling. Returns the
 	 * current audio generation status for the given post id.
+	 *
+	 * @return void
 	 */
 	public function ajax_get_audio_generation_status() {
 		check_ajax_referer( 'classifai_tts_status', 'nonce' );
@@ -611,6 +638,8 @@ class TextToSpeech extends Feature {
 	 * Process the meta box save.
 	 *
 	 * @param int $post_id Post ID.
+	 *
+	 * @return void
 	 */
 	public function save_post_metadata( int $post_id ) {
 		if (
@@ -662,8 +691,10 @@ class TextToSpeech extends Feature {
 	/**
 	 * Generate the text to speech audio.
 	 *
-	 * @param int      $post_id The post ID.
+	 * @param int      $post_id         The post ID.
 	 * @param int|null $calling_user_id The user that made the request.
+	 *
+	 * @return void
 	 */
 	public function generate_text_to_speech_audio( int $post_id, ?int $calling_user_id = null ) {
 		$original_user_id = get_current_user_id();
@@ -678,7 +709,7 @@ class TextToSpeech extends Feature {
 		$results = $this->run( $post_id, 'synthesize' );
 
 		if ( $results && ! is_wp_error( $results ) ) {
-			// An integer result means the provider returned a cached attachment ID
+			// An integer result means the provider returned a cached attachment ID.
 			if ( ! is_int( $results ) ) {
 				$this->save( $results, $post_id );
 			}
@@ -772,6 +803,8 @@ class TextToSpeech extends Feature {
 	 * @param int      $post_id     The post ID.
 	 * @param \WP_Post $post_after  The post after the update.
 	 * @param \WP_Post $post_before The post before the update.
+	 *
+	 * @return void
 	 */
 	public function sync_audio_visibility( $post_id, $post_after, $post_before ) {
 		if ( ! $post_after instanceof \WP_Post || ! $post_before instanceof \WP_Post ) {
@@ -967,6 +1000,8 @@ class TextToSpeech extends Feature {
 
 	/**
 	 * Add any needed custom fields.
+	 *
+	 * @return void
 	 */
 	public function add_custom_settings_fields() {
 		$settings          = $this->get_settings();
@@ -995,7 +1030,7 @@ class TextToSpeech extends Feature {
 	/**
 	 * Returns the select options for post types.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	protected function get_post_types_select_options(): array {
 		$post_types = \Classifai\get_post_types_for_language_settings();
@@ -1011,7 +1046,7 @@ class TextToSpeech extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -1025,8 +1060,8 @@ class TextToSpeech extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$post_types = \Classifai\get_post_types_for_language_settings();
@@ -1126,7 +1161,7 @@ class TextToSpeech extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_azure_text_to_speech', array() );
@@ -1179,6 +1214,8 @@ class TextToSpeech extends Feature {
 
 	/**
 	 * Outputs an admin notice with the error message if needed.
+	 *
+	 * @return void
 	 */
 	public function show_error_if() {
 		global $post;

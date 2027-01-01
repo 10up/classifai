@@ -142,7 +142,7 @@ declare module '@wordpress/icons' {
 	export const keyboardReturn: any;
 	export const backup: any;
 	export const check: any;
-	export const copySmall: any;
+	export const copy: any;
 	export const close: any;
 	export const plus: any;
 	export const trash: any;

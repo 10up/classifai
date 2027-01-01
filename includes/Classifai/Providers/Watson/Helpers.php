@@ -1,6 +1,8 @@
 <?php
 /**
  * Helper functions specific to IBM Watson.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Watson;
@@ -100,7 +102,7 @@ function get_classification_method(): string {
  *
  * Any results below the threshold will be ignored.
  *
- * @param string $feature The feature whose threshold to lookup
+ * @param string $feature The feature whose threshold to lookup.
  * @return float
  */
 function get_feature_threshold( string $feature ): float {

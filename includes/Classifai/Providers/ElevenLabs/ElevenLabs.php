@@ -1,6 +1,8 @@
 <?php
 /**
  * ElevenLabs shared functionality
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\ElevenLabs;
@@ -56,11 +58,11 @@ trait ElevenLabs {
 	 * replace this with a more robust APIRequest class in the future,
 	 * based on the PHP AI SDK.
 	 *
-	 * @param string $url The URL for the request.
-	 * @param string $api_key The API key.
-	 * @param string $type The type of request.
-	 * @param array  $options The options for the request.
-	 * @return array|WP_Error
+	 * @param string       $url     The URL for the request.
+	 * @param string       $api_key The API key.
+	 * @param string       $type    The type of request.
+	 * @param array<mixed> $options The options for the request.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function request( string $url, string $api_key = '', string $type = 'post', array $options = array() ) {
 		/**
@@ -158,9 +160,9 @@ trait ElevenLabs {
 	/**
 	 * Sanitize the API key, showing an error message if needed.
 	 *
-	 * @param array $new_settings Incoming settings, if any.
-	 * @param array $settings     Current settings, if any.
-	 * @return array
+	 * @param array<mixed> $new_settings Incoming settings, if any.
+	 * @param array<mixed> $settings     Current settings, if any.
+	 * @return array<mixed>
 	 */
 	public function sanitize_api_key_settings( array $new_settings = array(), array $settings = array() ): array {
 		$authenticated = $this->authenticate_credentials( $new_settings );
@@ -216,7 +218,7 @@ trait ElevenLabs {
 	/**
 	 * Authenticate our credentials.
 	 *
-	 * @param array $settings The settings.
+	 * @param array<mixed> $settings The settings.
 	 * @return bool|WP_Error
 	 */
 	public function authenticate_credentials( array $settings = array() ) {
@@ -232,7 +234,7 @@ trait ElevenLabs {
 	 * Get the available models.
 	 *
 	 * @param string $api_key The API key.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	protected function get_models( string $api_key = '' ) {
 		$response = $this->request( $this->get_api_url( $this->model_path ), $api_key, 'get', array( 'use_vip' => true ) );
@@ -268,7 +270,7 @@ trait ElevenLabs {
 	 * Get the available voices.
 	 *
 	 * @param string $api_key The API key.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	protected function get_voices( string $api_key = '' ) {
 		$response = $this->request( $this->get_api_url( 'voices?per_page=100' ), $api_key, 'get', array( 'use_vip' => true ) );

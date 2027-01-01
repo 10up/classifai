@@ -107,9 +107,6 @@ export default [
 			'@wordpress/react-no-unsafe-timeout': 'error',
 
 			// Override WP defaults.
-			// New in @wordpress/eslint-plugin 29. Three existing _nx() calls
-			// don't print the number; fixing them changes translatable strings.
-			'@wordpress/i18n-plural-placeholder': 'warn',
 			'@wordpress/i18n-text-domain': [
 				'error',
 				{

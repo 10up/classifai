@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class Smart404.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -49,6 +54,8 @@ class Smart404 extends Feature {
 	 *
 	 * This will always fire even if the Feature is not enabled
 	 * so we add our own check.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		// Ensure ElasticPress is installed before we proceed.
@@ -107,6 +114,8 @@ class Smart404 extends Feature {
 
 	/**
 	 * Add any needed custom fields.
+	 *
+	 * @return void
 	 */
 	public function add_custom_settings_fields() {
 		$settings = $this->get_settings();
@@ -210,7 +219,7 @@ class Smart404 extends Feature {
 	/**
 	 * Returns the default settings for the Feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -227,8 +236,8 @@ class Smart404 extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		$settings = $this->get_settings();
@@ -261,9 +270,9 @@ class Smart404 extends Feature {
 	/**
 	 * Run an exact k-NN search.
 	 *
-	 * @param string $query Query to search for.
-	 * @param array  $args Arguments to pass to the search.
-	 * @return array|WP_Error
+	 * @param string       $query Query to search for.
+	 * @param array<mixed> $args  Arguments to pass to the search.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function exact_knn_search( string $query, array $args = array() ) {
 		// Ensure the Feature is enabled and configured before trying to use it.
@@ -346,8 +355,8 @@ class Smart404 extends Feature {
 	/**
 	 * Run a fallback WordPress query for most recent results.
 	 *
-	 * @param array $args Arguments to pass to the search.
-	 * @return array|WP_Error
+	 * @param array<mixed> $args Arguments to pass to the search.
+	 * @return array<mixed>|WP_Error
 	 */
 	public function fallback_results( array $args = array() ) {
 		// Ensure the Feature is enabled and configured before trying to use it.

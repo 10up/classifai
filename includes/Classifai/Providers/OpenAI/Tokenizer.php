@@ -1,10 +1,15 @@
 <?php
 /**
  * OpenAI Tokenizer
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
 
+/**
+ * Estimates token counts and trims content to a token limit.
+ */
 class Tokenizer {
 
 	/**

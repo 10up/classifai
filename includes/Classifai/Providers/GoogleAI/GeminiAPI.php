@@ -1,6 +1,8 @@
 <?php
 /**
  * Google AI Gemini API integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\GoogleAI;
@@ -14,6 +16,9 @@ use WP_Error;
 
 use function Classifai\get_default_prompt;
 
+/**
+ * Google Gemini provider for text generation.
+ */
 class GeminiAPI extends Provider {
 
 	use \Classifai\Providers\GoogleAI\GoogleAI;
@@ -75,6 +80,8 @@ class GeminiAPI extends Provider {
 
 	/**
 	 * Render the provider fields.
+	 *
+	 * @return void
 	 */
 	public function render_provider_fields() {
 		$settings = $this->feature_instance->get_settings( static::ID );
@@ -115,7 +122,7 @@ class GeminiAPI extends Provider {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = array(
@@ -131,8 +138,8 @@ class GeminiAPI extends Provider {
 	/**
 	 * Sanitize the settings for this provider.
 	 *
-	 * @param array $new_settings The settings array.
-	 * @return array
+	 * @param array<mixed> $new_settings The settings array.
+	 * @return array<mixed>
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings         = $this->feature_instance->get_settings();
@@ -151,10 +158,10 @@ class GeminiAPI extends Provider {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $post_id The Post ID we're processing.
-	 * @param string $route_to_call The route we are processing.
-	 * @param array  $args Optional arguments to pass to the route.
-	 * @return string|array|WP_Error
+	 * @param int          $post_id       The Post ID we're processing.
+	 * @param string       $route_to_call The route we are processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return string|array<mixed>|WP_Error
 	 */
 	public function rest_endpoint_callback( $post_id = 0, string $route_to_call = '', array $args = array() ) {
 		if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -183,8 +190,8 @@ class GeminiAPI extends Provider {
 	/**
 	 * Generate an excerpt using Google AI (Gemini API).
 	 *
-	 * @param int   $post_id The Post ID we're processing
-	 * @param array $args    Arguments passed in.
+	 * @param int          $post_id The Post ID we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string|WP_Error
 	 */
 	public function generate_excerpt( int $post_id = 0, array $args = array() ) {
@@ -307,8 +314,8 @@ class GeminiAPI extends Provider {
 	/**
 	 * Generate titles using Google AI (Gemini API).
 	 *
-	 * @param int   $post_id The Post Id we're processing
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post Id we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
 	public function generate_titles( int $post_id = 0, array $args = array() ) {
@@ -430,8 +437,8 @@ class GeminiAPI extends Provider {
 	/**
 	 * Resizes content.
 	 *
-	 * @param int   $post_id The Post Id we're processing
-	 * @param array $args Arguments passed in.
+	 * @param int          $post_id The Post Id we're processing.
+	 * @param array<mixed> $args    Arguments passed in.
 	 * @return string[]|WP_Error
 	 */
 	public function resize_content( int $post_id, array $args = array() ) {
@@ -551,7 +558,7 @@ class GeminiAPI extends Provider {
 
 		if ( empty( $post_content ) ) {
 			$post         = get_post( $post_id );
-			$post_content = apply_filters( 'the_content', $post->post_content );
+			$post_content = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 		}
 
 		$post_content = preg_replace( '#\[.+\](.+)\[/.+\]#', '$1', $post_content );
@@ -580,7 +587,7 @@ class GeminiAPI extends Provider {
 	/**
 	 * Returns the debug information for the provider settings.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_debug_information(): array {
 		$settings   = $this->feature_instance->get_settings();

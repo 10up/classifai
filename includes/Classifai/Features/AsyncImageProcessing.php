@@ -1,4 +1,9 @@
 <?php
+/**
+ * Runs the image processing Features in the background.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -30,7 +35,7 @@ trait AsyncImageProcessing {
 	 *
 	 * @param int    $attachment_id Attachment ID being processed.
 	 * @param string $type          Run type (e.g. `descriptive_text`, `tags`, `ocr`, `crop`).
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_async_job_args( int $attachment_id, string $type ): array {
 		return array(
@@ -85,6 +90,8 @@ trait AsyncImageProcessing {
 	 * @param string $feature         Feature ID the job was scheduled for.
 	 * @param string $type            Run type passed through to `run()`.
 	 * @param int    $calling_user_id User who triggered the upload, for context.
+	 *
+	 * @return void
 	 */
 	public function handle_async_image_job( $attachment_id = 0, $feature = '', $type = '', $calling_user_id = 0 ) {
 		// Ignore jobs scheduled for a different feature (the hook is shared).
@@ -135,13 +142,7 @@ trait AsyncImageProcessing {
 		}
 
 		if ( ! is_wp_error( $result ) && ! empty( $result ) ) {
-			if ( 'crop' === $type ) {
-				$meta = $this->save( $result, $attachment_id );
-				wp_update_attachment_metadata( $attachment_id, $meta );
-			} else {
-				$this->save( $result, $attachment_id );
-			}
-
+			$this->save_async_result( $result, $attachment_id );
 			$this->clear_async_status( $attachment_id );
 		} else {
 			$this->set_async_status(
@@ -162,13 +163,29 @@ trait AsyncImageProcessing {
 	}
 
 	/**
+	 * Save the result of an async job.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param mixed $result        The result to save.
+	 * @param int   $attachment_id Attachment ID.
+	 *
+	 * @return void
+	 */
+	protected function save_async_result( $result, $attachment_id ) {
+		$this->save( $result, $attachment_id );
+	}
+
+	/**
 	 * Store the async processing status for this feature on an attachment.
 	 *
 	 * Status is kept in a single object meta keyed by Feature ID so several
 	 * image features can report progress on the same attachment at once.
 	 *
-	 * @param int   $attachment_id Attachment ID.
-	 * @param array $data          Status data (`status`, `type`, optional `message`).
+	 * @param int          $attachment_id Attachment ID.
+	 * @param array<mixed> $data          Status data (`status`, `type`, optional `message`).
+	 *
+	 * @return void
 	 */
 	public function set_async_status( int $attachment_id, array $data ) {
 		$statuses = get_post_meta( $attachment_id, ImageProcessing::STATUS_META, true );
@@ -186,6 +203,8 @@ trait AsyncImageProcessing {
 	 * Clear this feature's async processing status on an attachment.
 	 *
 	 * @param int $attachment_id Attachment ID.
+	 *
+	 * @return void
 	 */
 	public function clear_async_status( int $attachment_id ) {
 		$statuses = get_post_meta( $attachment_id, ImageProcessing::STATUS_META, true );
@@ -208,6 +227,8 @@ trait AsyncImageProcessing {
 	 *
 	 * Exposed in the REST API for parity with other async features (the media
 	 * modal itself polls a dedicated AJAX endpoint).
+	 *
+	 * @return void
 	 */
 	public function register_async_status_meta() {
 		register_meta(

@@ -1,6 +1,8 @@
 <?php
 /**
  * OpenAI Usage Tracking.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\OpenAI;
@@ -9,6 +11,9 @@ use Classifai\Features\APIUsageTracking;
 use Classifai\Providers\UsageTrackingProvider;
 use WP_Error;
 
+/**
+ * OpenAI provider for API usage tracking.
+ */
 class UsageTracking extends UsageTrackingProvider {
 	use OpenAI;
 
@@ -45,7 +50,7 @@ class UsageTracking extends UsageTrackingProvider {
 	 *
 	 * This is used to check if the API request is allowed for the OpenAI Providers.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public static function get_provider_ids(): array {
 		return array(
@@ -61,8 +66,8 @@ class UsageTracking extends UsageTrackingProvider {
 	/**
 	 * Sanitization for the options being saved.
 	 *
-	 * @param array $new_settings Array of settings about to be saved.
-	 * @return array The sanitized settings to be saved.
+	 * @param array<mixed> $new_settings Array of settings about to be saved.
+	 * @return array<mixed> The sanitized settings to be saved.
 	 */
 	public function sanitize_settings( array $new_settings ): array {
 		$settings                                    = $this->feature_instance->get_settings();
@@ -182,7 +187,7 @@ class UsageTracking extends UsageTrackingProvider {
 	/**
 	 * Authenticate our credentials.
 	 *
-	 * @param array $settings Settings being saved.
+	 * @param array<mixed> $settings Settings being saved.
 	 * @return bool|WP_Error
 	 */
 	protected function authenticate_credentials( array $settings = array() ) {
@@ -198,9 +203,9 @@ class UsageTracking extends UsageTrackingProvider {
 	/**
 	 * Process the data from the API.
 	 *
-	 * @param array $data The data from the API.
+	 * @param array<mixed> $data The data from the API.
 	 *
-	 * @return array {
+	 * @return array<mixed> {
 	 *     @type bool $is_null_range Whether the data is null.
 	 *     @type float $total_amount The total amount.
 	 *     @type string $currency The currency.

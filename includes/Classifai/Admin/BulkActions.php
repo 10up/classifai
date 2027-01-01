@@ -1,4 +1,10 @@
 <?php
+/**
+ * Handle bulk actions.
+ *
+ * @package Classifai
+ */
+
 namespace Classifai\Admin;
 
 use Classifai\Features\AudioTranscriptsGeneration;
@@ -48,6 +54,8 @@ class BulkActions {
 
 	/**
 	 * Register the actions needed.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		$this->register_language_processing_hooks();
@@ -58,6 +66,8 @@ class BulkActions {
 
 	/**
 	 * Register hooks for the features.
+	 *
+	 * @return void
 	 */
 	public function register_language_processing_hooks() {
 		$this->language_processing_features = array(
@@ -106,8 +116,8 @@ class BulkActions {
 	/**
 	 * Register Language Processing bulk actions.
 	 *
-	 * @param array $bulk_actions Current bulk actions.
-	 * @return array
+	 * @param array<mixed> $bulk_actions Current bulk actions.
+	 * @return array<mixed>
 	 */
 	public function register_language_processing_actions( array $bulk_actions ): array {
 		foreach ( $this->language_processing_features as $feature ) {
@@ -142,9 +152,9 @@ class BulkActions {
 	/**
 	 * Handle language processing bulk actions.
 	 *
-	 * @param string $redirect_to Redirect URL after bulk actions.
-	 * @param string $doaction    Action ID.
-	 * @param array  $post_ids    Post ids to apply bulk actions to.
+	 * @param string       $redirect_to Redirect URL after bulk actions.
+	 * @param string       $doaction    Action ID.
+	 * @param array<mixed> $post_ids    Post ids to apply bulk actions to.
 	 * @return string
 	 */
 	public function language_processing_actions_handler( string $redirect_to, string $doaction, array $post_ids ): string {
@@ -235,8 +245,8 @@ class BulkActions {
 	/**
 	 * Register comment bulk actions.
 	 *
-	 * @param array $bulk_actions Current bulk actions.
-	 * @return array
+	 * @param array<mixed> $bulk_actions Current bulk actions.
+	 * @return array<mixed>
 	 */
 	public function register_bulk_actions_comments( array $bulk_actions ): array {
 		foreach ( $this->language_processing_features as $feature ) {
@@ -257,9 +267,9 @@ class BulkActions {
 	/**
 	 * Handle comment bulk actions.
 	 *
-	 * @param string $redirect_to Redirect URL after bulk actions.
-	 * @param string $doaction    Action ID.
-	 * @param array  $comment_ids Comment ids to apply bulk actions to.
+	 * @param string       $redirect_to Redirect URL after bulk actions.
+	 * @param string       $doaction    Action ID.
+	 * @param array<mixed> $comment_ids Comment ids to apply bulk actions to.
 	 * @return string
 	 */
 	public function bulk_action_handler_comments( string $redirect_to, string $doaction, array $comment_ids ): string {
@@ -311,9 +321,9 @@ class BulkActions {
 	/**
 	 * Register Language Processing row actions.
 	 *
-	 * @param array    $actions Current row actions.
-	 * @param \WP_Post $post    Post object.
-	 * @return array
+	 * @param array<mixed> $actions Current row actions.
+	 * @param \WP_Post     $post    Post object.
+	 * @return array<mixed>
 	 */
 	public function register_language_processing_row_action( array $actions, \WP_Post $post ): array {
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
@@ -368,6 +378,8 @@ class BulkActions {
 
 	/**
 	 * Register Image Processing hooks.
+	 *
+	 * @return void
 	 */
 	public function register_image_processing_hooks() {
 		$this->media_processing_features = array(
@@ -387,8 +399,8 @@ class BulkActions {
 	/**
 	 * Register Image Processing bulk actions.
 	 *
-	 * @param array $bulk_actions Current bulk actions.
-	 * @return array
+	 * @param array<mixed> $bulk_actions Current bulk actions.
+	 * @return array<mixed>
 	 */
 	public function register_media_processing_media_bulk_actions( array $bulk_actions ): array {
 		foreach ( $this->media_processing_features as $feature ) {
@@ -431,9 +443,9 @@ class BulkActions {
 	/**
 	 * Handle Image Processing bulk actions.
 	 *
-	 * @param string $redirect_to       Redirect URL after bulk actions.
-	 * @param string $doaction          Action ID.
-	 * @param array  $attachment_ids    Attachment ids to apply bulk actions to.
+	 * @param string       $redirect_to    Redirect URL after bulk actions.
+	 * @param string       $doaction       Action ID.
+	 * @param array<mixed> $attachment_ids Attachment ids to apply bulk actions to.
 	 * @return string
 	 */
 	public function media_processing_bulk_action_handler( string $redirect_to, string $doaction, array $attachment_ids ): string {
@@ -533,9 +545,9 @@ class BulkActions {
 	/**
 	 * Register Image Processing row actions.
 	 *
-	 * @param array    $actions An array of action links for each attachment.
-	 * @param \WP_Post $post WP_Post object for the current attachment.
-	 * @return array
+	 * @param array<mixed> $actions An array of action links for each attachment.
+	 * @param \WP_Post     $post    WP_Post object for the current attachment.
+	 * @return array<mixed>
 	 */
 	public function register_media_processing_row_action( array $actions, \WP_Post $post ): array {
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
@@ -597,6 +609,8 @@ class BulkActions {
 
 	/**
 	 * Display an admin notice after bulk updates.
+	 *
+	 * @return void
 	 */
 	public function bulk_action_admin_notice() {
 		$post_count      = 0;

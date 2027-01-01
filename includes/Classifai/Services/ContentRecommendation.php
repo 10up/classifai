@@ -1,10 +1,15 @@
 <?php
 /**
  * Service definition for Recommended Content
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Services;
 
+/**
+ * Content Recommendation Service.
+ */
 class ContentRecommendation extends Service {
 
 	/**
@@ -21,7 +26,7 @@ class ContentRecommendation extends Service {
 	/**
 	 * Get service providers for Content Recommendation service.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public static function get_service_providers(): array {
 		/**

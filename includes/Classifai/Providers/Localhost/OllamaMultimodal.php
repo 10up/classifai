@@ -1,6 +1,8 @@
 <?php
 /**
  * Ollama Multimodal integration
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Providers\Localhost;
@@ -30,8 +32,8 @@ class OllamaMultimodal extends Ollama {
 	/**
 	 * Connects to Ollama and retrieves supported models.
 	 *
-	 * @param array $args Overridable args.
-	 * @return array
+	 * @param array<mixed> $args Overridable args.
+	 * @return array<mixed>
 	 */
 	public function get_models( array $args = array() ): array {
 		$models = parent::get_models( $args );
@@ -87,7 +89,7 @@ class OllamaMultimodal extends Ollama {
 	/**
 	 * Returns the default settings for this provider.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_default_provider_settings(): array {
 		$common_settings = parent::get_default_provider_settings();
@@ -116,8 +118,8 @@ class OllamaMultimodal extends Ollama {
 	/**
 	 * Generic request handler for multimodal LLMs run by Ollama.
 	 *
-	 * @param string $url Request URL.
-	 * @param array  $body Request body.
+	 * @param string       $url  Request URL.
+	 * @param array<mixed> $body Request body.
 	 * @return string|WP_Error
 	 */
 	public function request( string $url, array $body ) {
@@ -288,9 +290,9 @@ class OllamaMultimodal extends Ollama {
 	/**
 	 * Generate tags for an image.
 	 *
-	 * @param string $image_url URL of image to process.
+	 * @param string $image_url     URL of image to process.
 	 * @param int    $attachment_id Post ID for the attachment.
-	 * @return array|WP_Error
+	 * @return array<mixed>|WP_Error
 	 */
 	public function generate_image_tags( string $image_url, int $attachment_id ) {
 		if ( ! wp_attachment_is_image( $attachment_id ) ) {
@@ -393,10 +395,10 @@ class OllamaMultimodal extends Ollama {
 	/**
 	 * Common entry point for all REST endpoints for this provider.
 	 *
-	 * @param int    $attachment_id The attachment ID we're processing.
-	 * @param string $route_to_call The name of the route we're going to be processing.
-	 * @param array  $args          Optional arguments to pass to the route.
-	 * @return array|string|WP_Error|null
+	 * @param int          $attachment_id The attachment ID we're processing.
+	 * @param string       $route_to_call The name of the route we're going to be processing.
+	 * @param array<mixed> $args          Optional arguments to pass to the route.
+	 * @return array<mixed>|string|WP_Error|null
 	 */
 	public function rest_endpoint_callback( $attachment_id, string $route_to_call = '', array $args = array() ) {
 		// Check to be sure the post both exists and is an attachment.

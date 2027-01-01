@@ -3,6 +3,8 @@
  * Quick Draft Integration Feature.
  *
  * Integrates ClassifAI Content Generation with WordPress Quick Draft widget.
+ *
+ * @package Classifai
  */
 
 namespace Classifai\Features;
@@ -41,6 +43,8 @@ class QuickDraftIntegration {
 
 	/**
 	 * Initialize the Quick Draft integration.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		// Check if Quick Draft integration is enabled.
@@ -64,6 +68,8 @@ class QuickDraftIntegration {
 
 	/**
 	 * Enqueue Quick Draft assets on the dashboard.
+	 *
+	 * @return void
 	 */
 	public function enqueue_assets() {
 		$screen = get_current_screen();
@@ -106,6 +112,8 @@ class QuickDraftIntegration {
 
 	/**
 	 * Register Quick Draft specific endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		register_rest_route(

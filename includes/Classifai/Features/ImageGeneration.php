@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class ImageGeneration.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -51,6 +56,8 @@ class ImageGeneration extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * We utilize this so we can register the REST route.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -59,6 +66,8 @@ class ImageGeneration extends Feature {
 
 	/**
 	 * Set up necessary hooks.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'admin_menu', array( $this, 'register_generate_media_page' ), 0 );
@@ -68,6 +77,8 @@ class ImageGeneration extends Feature {
 
 	/**
 	 * Register any needed endpoints.
+	 *
+	 * @return void
 	 */
 	public function register_endpoints() {
 		$route = 'generate-image';
@@ -153,6 +164,8 @@ class ImageGeneration extends Feature {
 
 	/**
 	 * Registers a Media > Generate Image submenu.
+	 *
+	 * @return void
 	 */
 	public function register_generate_media_page() {
 		if ( ! $this->is_feature_enabled() ) {
@@ -179,6 +192,8 @@ class ImageGeneration extends Feature {
 	 * @since 2.4.0 Use get_asset_info to get the asset version and dependencies.
 	 *
 	 * @param string $hook_suffix The current admin page.
+	 *
+	 * @return void
 	 */
 	public function enqueue_admin_scripts( string $hook_suffix = '' ) {
 		if ( 'post.php' !== $hook_suffix && 'post-new.php' !== $hook_suffix && 'upload.php' !== $hook_suffix ) {
@@ -275,6 +290,8 @@ class ImageGeneration extends Feature {
 
 	/**
 	 * Print the templates we need for our media modal integration.
+	 *
+	 * @return void
 	 */
 	public function print_media_templates() {
 		if ( ! $this->is_feature_enabled() ) {
@@ -436,6 +453,8 @@ class ImageGeneration extends Feature {
 
 	/**
 	 * Assigns user roles to the $roles array.
+	 *
+	 * @return void
 	 */
 	public function setup_roles() {
 		$default_settings = $this->get_default_settings();
@@ -491,7 +510,7 @@ class ImageGeneration extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		return array(
@@ -503,7 +522,7 @@ class ImageGeneration extends Feature {
 	 * Generates feature setting data required for migration from
 	 * ClassifAI < 3.0.0 to 3.0.0
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function migrate_settings() {
 		$old_settings = get_option( 'classifai_openai_dalle', array() );

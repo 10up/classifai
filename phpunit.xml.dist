@@ -11,7 +11,7 @@
 	convertErrorsToExceptions="true"
 	convertNoticesToExceptions="true"
 	convertWarningsToExceptions="true"
-	cacheResultFile="./tests/.phpunit.result.cache"
+	cacheResultFile="tests/_output/.phpunit.result.cache"
 >
 	<php>
 		<!-- Run the tests in their own tables: wp-env's wp-tests-config.php reads

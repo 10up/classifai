@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class TermCleanup.
+ *
+ * @package Classifai
+ */
 
 namespace Classifai\Features;
 
@@ -78,6 +83,8 @@ class TermCleanup extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * This will always fire even if the Feature is not enabled.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		parent::setup();
@@ -100,6 +107,8 @@ class TermCleanup extends Feature {
 	 * Set up necessary hooks.
 	 *
 	 * This will only fire if the Feature is enabled.
+	 *
+	 * @return void
 	 */
 	public function feature_setup() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
@@ -111,10 +120,10 @@ class TermCleanup extends Feature {
 		add_action( 'admin_post_classifai_merge_term', array( $this, 'merge_term' ) );
 		add_action( 'admin_post_classifai_skip_similar_term', array( $this, 'skip_similar_term' ) );
 
-		// Ajax action handler
+		// Ajax action handler.
 		add_action( 'wp_ajax_classifai_get_term_cleanup_status', array( $this, 'get_term_cleanup_status' ) );
 
-		// Admin notices
+		// Admin notices.
 		add_action( 'admin_notices', array( $this, 'render_notices' ) );
 	}
 
@@ -122,6 +131,8 @@ class TermCleanup extends Feature {
 	 * Enqueue the admin scripts.
 	 *
 	 * @param string $hook_suffix The current admin page.
+	 *
+	 * @return void
 	 */
 	public function enqueue_admin_assets( string $hook_suffix ) {
 		if ( 'tools_page_classifai-term-cleanup' !== $hook_suffix ) {
@@ -140,6 +151,8 @@ class TermCleanup extends Feature {
 
 	/**
 	 * Register a sub page under the Tools menu.
+	 *
+	 * @return void
 	 */
 	public function register_admin_menu_item() {
 		// Don't register the menu if no taxonomies are enabled.
@@ -159,6 +172,8 @@ class TermCleanup extends Feature {
 
 	/**
 	 * Render the settings page for the Term Cleanup Feature.
+	 *
+	 * @return void
 	 */
 	public function render_settings_page() {
 		$active_tax     = isset( $_GET['tax'] ) ? sanitize_text_field( wp_unslash( $_GET['tax'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -263,7 +278,7 @@ class TermCleanup extends Feature {
 	/**
 	 * Returns the default settings for the feature.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_feature_default_settings(): array {
 		$tax_settings = array();
@@ -291,8 +306,8 @@ class TermCleanup extends Feature {
 	/**
 	 * Sanitizes the default feature settings.
 	 *
-	 * @param array $new_settings Settings being saved.
-	 * @return array
+	 * @param array<mixed> $new_settings Settings being saved.
+	 * @return array<mixed>
 	 */
 	public function sanitize_default_feature_settings( array $new_settings ): array {
 		if ( empty( $new_settings['use_ep'] ) || 1 !== (int) $new_settings['use_ep'] ) {
@@ -338,7 +353,7 @@ class TermCleanup extends Feature {
 	/**
 	 * Get all feature taxonomies.
 	 *
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_all_feature_taxonomies(): array {
 		$taxonomies = $this->get_taxonomies();
@@ -356,6 +371,8 @@ class TermCleanup extends Feature {
 
 	/**
 	 * Start the term cleanup process.
+	 *
+	 * @return void
 	 */
 	public function start_term_cleanup_process() {
 		if (
@@ -423,9 +440,11 @@ class TermCleanup extends Feature {
 
 	/**
 	 * Cancel the term cleanup process.
+	 *
+	 * @return void
 	 */
 	public function cancel_term_cleanup_process() {
-		// Check the nonce for security
+		// Check the nonce for security.
 		if (
 			empty( $_GET['_wpnonce'] ) ||
 			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_cancel_term_cleanup' ) ||
@@ -534,10 +553,10 @@ class TermCleanup extends Feature {
 	/**
 	 * Get similar terms.
 	 *
-	 * @param string $taxonomy Taxonomy to process.
-	 * @param float  $threshold Threshold to consider terms as duplicates.
-	 * @param array  $args     Additional arguments.
-	 * @return array|bool|WP_Error
+	 * @param string       $taxonomy  Taxonomy to process.
+	 * @param float        $threshold Threshold to consider terms as duplicates.
+	 * @param array<mixed> $args      Additional arguments.
+	 * @return array<mixed>|bool|WP_Error
 	 */
 	public function get_similar_terms( string $taxonomy, float $threshold, array $args = array() ) {
 		if ( class_exists( '\\ElasticPress\\Feature' ) && '1' === $this->get_settings( 'use_ep' ) ) {
@@ -554,10 +573,10 @@ class TermCleanup extends Feature {
 	 * This method is slower than using ElasticPress but can be used
 	 * when ElasticPress is not installed or not in use.
 	 *
-	 * @param string $taxonomy Taxonomy to process.
-	 * @param float  $threshold Threshold to consider terms as duplicates.
-	 * @param array  $args     Additional arguments.
-	 * @return array|bool
+	 * @param string       $taxonomy  Taxonomy to process.
+	 * @param float        $threshold Threshold to consider terms as duplicates.
+	 * @param array<mixed> $args      Additional arguments.
+	 * @return array<mixed>|bool
 	 */
 	public function get_similar_terms_using_wpdb( string $taxonomy, float $threshold, array $args = array() ) {
 		$processed = $args['processed'] ?? 0;
@@ -605,7 +624,7 @@ class TermCleanup extends Feature {
 		$limit    = apply_filters( 'classifai_term_cleanup_compare_limit', 2000, $taxonomy );
 		$meta_key = sanitize_text_field( $this->get_embeddings_meta_key() );
 
-		// SQL query to retrieve term meta using joins
+		// SQL query to retrieve term meta using joins.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Running a custom query to get 1k terms embeddings at a time.
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
@@ -674,10 +693,10 @@ class TermCleanup extends Feature {
 	/**
 	 * Get similar terms using Elasticsearch via ElasticPress.
 	 *
-	 * @param string $taxonomy Taxonomy to process.
-	 * @param float  $threshold Threshold to consider terms as duplicates.
-	 * @param array  $args     Additional arguments.
-	 * @return array|bool|WP_Error
+	 * @param string       $taxonomy  Taxonomy to process.
+	 * @param float        $threshold Threshold to consider terms as duplicates.
+	 * @param array<mixed> $args      Additional arguments.
+	 * @return array<mixed>|bool|WP_Error
 	 */
 	public function get_similar_terms_using_elasticpress( string $taxonomy, float $threshold, array $args = array() ) {
 		$processed = $args['processed'] ?? 0;
@@ -759,7 +778,7 @@ class TermCleanup extends Feature {
 	 * Get the background processing status.
 	 *
 	 * @param string $taxonomy Taxonomy to process.
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public function get_background_processing_status( string $taxonomy ): array {
 		if ( ! $this->background_process ) {
@@ -783,6 +802,8 @@ class TermCleanup extends Feature {
 	 * Render the processing status.
 	 *
 	 * @param string $taxonomy Taxonomy to process.
+	 *
+	 * @return void
 	 */
 	public function render_background_processing_status( $taxonomy ) {
 		$status = $this->get_background_processing_status( $taxonomy );
@@ -884,6 +905,8 @@ class TermCleanup extends Feature {
 	 * Render similar terms for the given taxonomy.
 	 *
 	 * @param string $taxonomy Taxonomy to display similar terms for.
+	 *
+	 * @return void
 	 */
 	public function render_similar_terms( $taxonomy ) {
 		$label = $this->get_taxonomy_label( $taxonomy, true );
@@ -940,9 +963,11 @@ class TermCleanup extends Feature {
 
 	/**
 	 * Ajax handler for refresh compare status.
+	 *
+	 * @return void
 	 */
 	public function get_term_cleanup_status() {
-		// Check the nonce for security
+		// Check the nonce for security.
 		check_ajax_referer( 'classifai-term-cleanup-status', 'nonce' );
 
 		// The status is only shown on the Term Cleanup screen, which requires manage_options.
@@ -973,9 +998,11 @@ class TermCleanup extends Feature {
 
 	/**
 	 * Merge term.
+	 *
+	 * @return void
 	 */
 	public function merge_term() {
-		// Check the nonce for security
+		// Check the nonce for security.
 		if (
 			empty( $_GET['_wpnonce'] ) ||
 			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_merge_term' ) ||
@@ -1073,9 +1100,11 @@ class TermCleanup extends Feature {
 
 	/**
 	 * Skip similar term.
+	 *
+	 * @return void
 	 */
 	public function skip_similar_term() {
-		// Check the nonce for security
+		// Check the nonce for security.
 		if (
 			empty( $_GET['_wpnonce'] ) ||
 			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'classifai_skip_similar_term' ) ||
@@ -1144,6 +1173,8 @@ class TermCleanup extends Feature {
 	 *
 	 * @param string $message Message to display.
 	 * @param string $type    Type of notice.
+	 *
+	 * @return void
 	 */
 	public function add_notice( $message, $type = 'success' ) {
 		$notices = get_transient( $this->notices_transient_key );
@@ -1162,6 +1193,8 @@ class TermCleanup extends Feature {
 
 	/**
 	 * Render notices.
+	 *
+	 * @return void
 	 */
 	public function render_notices() {
 		$notices = get_transient( $this->notices_transient_key );

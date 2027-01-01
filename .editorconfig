@@ -2,7 +2,7 @@
 # editorconfig.org
 
 # WordPress Coding Standards
-# https://make.wordpress.org/core/handbook/coding-standards/
+# https://developer.wordpress.org/coding-standards/wordpress-coding-standards/
 
 root = true
 
@@ -12,11 +12,20 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 indent_style = tab
-indent_size = 4
 
-[{.jshintrc,*.json,*.yml}]
+[*.json]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
 indent_style = space
 indent_size = 2
 
-[{*.txt,wp-config-sample.php}]
-end_of_line = crlf
+[*.txt]
+trim_trailing_whitespace = false
+
+[*.{yml,yaml}]
+insert_final_newline = false
+quote_type = single
+indent_style = space
+indent_size = 2
