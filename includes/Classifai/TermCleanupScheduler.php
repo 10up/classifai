@@ -124,6 +124,9 @@ class TermCleanupScheduler {
 				}
 
 				if ( false === $res ) {
+					// Lets the page show a message when nothing similar was found.
+					update_option( TermCleanup::COMPLETED_OPTION_PREFIX . $taxonomy, 1, false );
+
 					$label = strtolower( $term_cleanup->get_taxonomy_label( $taxonomy, true ) );
 
 					// Show notice to user.
