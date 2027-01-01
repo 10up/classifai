@@ -30,7 +30,7 @@ jobs:
       pull-requests: write
 
     steps:
-      - uses: 10up/action-repo-automator@ffe5293adff3ebf042156b2290d63f22bef5d7d4 # v2.2.0
+      - uses: 10up/action-repo-automator@f0ff58439399d51249154b351f411d77966dcdc8 # v2.3.0
         with:
           fail-label: needs:feedback
           pass-label: needs:code-review
