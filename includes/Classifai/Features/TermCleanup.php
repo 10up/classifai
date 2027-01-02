@@ -996,7 +996,12 @@ class TermCleanup extends Feature {
 		);
 		$redirect  = add_query_arg( $args, $this->setting_page_url );
 
-		if ( empty( $taxonomy ) || empty( $to ) || empty( $from ) ) {
+		// A term can be deleted between the page rendering and this request, in which case
+		// get_term() no longer returns a term for it.
+		if (
+			empty( $taxonomy ) || empty( $to ) || empty( $from )
+			|| ! $from_term instanceof \WP_Term || ! $to_term instanceof \WP_Term
+		) {
 			$this->add_notice(
 				__( 'Invalid request.', 'classifai' ),
 				'error'
@@ -1058,13 +1063,18 @@ class TermCleanup extends Feature {
 				sprintf( __( 'Error merging terms: %s.', 'classifai' ), $ret->get_error_message() ),
 				'error'
 			);
+		} elseif ( ! $ret ) {
+			$this->add_notice(
+				__( 'The term could not be merged.', 'classifai' ),
+				'error'
+			);
+		} else {
+			$this->add_notice(
+				// translators: %1$s: From term name, %2$s: To term name.
+				sprintf( __( 'Merged term "%1$s" into "%2$s".', 'classifai' ), $from_term->name, $to_term->name ),
+				'success'
+			);
 		}
-
-		$this->add_notice(
-			// translators: %1$s: From term name, %2$s: To term name.
-			sprintf( __( 'Merged term "%1$s" into "%2$s".', 'classifai' ), $from_term->name, $to_term->name ),
-			'success'
-		);
 
 		// Redirect back to the settings page.
 		wp_safe_redirect( $redirect );

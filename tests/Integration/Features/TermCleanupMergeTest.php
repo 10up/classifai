@@ -128,4 +128,33 @@ class TermCleanupMergeTest extends TestCase {
 		$this->assertNull( get_term( $this->from, 'category' ) );
 		$this->assertInstanceOf( \WP_Term::class, get_term( $this->to, 'category' ) );
 	}
+
+	/**
+	 * A merge request for a source term that no longer exists is reported as an
+	 * error, not as a successful merge.
+	 *
+	 * @covers ::merge_term
+	 */
+	public function test_merge_reports_an_error_when_the_source_term_is_gone() {
+		$this->as_user_with_role( 'administrator' );
+		$feature = $this->set_merge_request();
+
+		// The source term was deleted in another tab after the page was rendered.
+		$_GET['from'] = 999999;
+
+		try {
+			$feature->merge_term();
+			$this->fail( 'merge_term() should redirect.' );
+		} catch ( Exception $e ) {
+			$this->assertSame( 'redirected', $e->getMessage() );
+		}
+
+		ob_start();
+		$feature->render_notices();
+		$notices = ob_get_clean();
+
+		$this->assertStringContainsString( 'notice-error', $notices );
+		$this->assertStringNotContainsString( 'Merged term', $notices );
+		$this->assertInstanceOf( \WP_Term::class, get_term( $this->to, 'category' ) );
+	}
 }
