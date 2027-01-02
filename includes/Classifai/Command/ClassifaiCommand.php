@@ -113,7 +113,7 @@ class ClassifaiCommand extends \WP_CLI_Command {
 			$progress_bar->finish();
 
 			$total_errors  = count( $errors );
-			$total_success = $total - $total_errors;
+			$total_success = $limit_total - $total_errors;
 
 			\WP_CLI::success( "Classified $total_success posts, $total_errors errors." );
 
