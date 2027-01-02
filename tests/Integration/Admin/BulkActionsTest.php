@@ -10,6 +10,7 @@ use Classifai\Admin\BulkActions;
 use Classifai\Features\Classification;
 use Classifai\Features\DescriptiveTextGenerator;
 use Classifai\Features\ExcerptGeneration;
+use Classifai\Features\Moderation;
 
 /**
  * @group admin
@@ -19,6 +20,7 @@ class BulkActionsTest extends TestCase {
 
 	public function tear_down() {
 		delete_option( 'classifai_feature_excerpt_generation' );
+		delete_option( 'classifai_feature_moderation' );
 		delete_option( 'classifai_feature_descriptive_text_generator' );
 		remove_all_filters( 'classifai_pre_fetch_feature_response' );
 		unset( $GLOBALS['post'], $_GET['post_id'], $_GET['classifai_classify_post_nonce'] );
@@ -205,5 +207,44 @@ class BulkActionsTest extends TestCase {
 		} finally {
 			$this->assertFalse( $ran );
 		}
+	}
+
+	/**
+	 * @covers ::bulk_action_handler_comments
+	 */
+	public function test_comment_bulk_handler_skips_comments_user_cannot_edit() {
+		$editor_id      = self::factory()->user->create( [ 'role' => 'editor' ] );
+		$others_post    = self::factory()->post->create( [ 'post_author' => $editor_id ] );
+		$others_comment = self::factory()->comment->create(
+			[
+				'comment_post_ID'  => $others_post,
+				'comment_approved' => '1',
+			]
+		);
+
+		$author_id   = $this->as_user_with_role( 'author' );
+		$own_post    = self::factory()->post->create( [ 'post_author' => $author_id ] );
+		$own_comment = self::factory()->comment->create(
+			[
+				'comment_post_ID'  => $own_post,
+				'comment_approved' => '1',
+			]
+		);
+
+		$this->set_feature_settings( Moderation::class, [ 'status' => '1' ] );
+		$this->mock_run(
+			[
+				'flagged'    => true,
+				'categories' => [ 'harassment' => true ],
+			]
+		);
+
+		$bulk = new BulkActions();
+		$bulk->register_language_processing_hooks();
+		$bulk->bulk_action_handler_comments( 'edit-comments.php', Moderation::ID, [ $others_comment, $own_comment ] );
+
+		// The author can moderate a comment on their own post, but not on someone else's.
+		$this->assertSame( '1', get_comment( $others_comment )->comment_approved );
+		$this->assertSame( '0', get_comment( $own_comment )->comment_approved );
 	}
 }

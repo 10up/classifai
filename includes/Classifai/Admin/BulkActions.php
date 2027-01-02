@@ -277,9 +277,16 @@ class BulkActions {
 			return $redirect_to;
 		}
 
-		$action = '';
+		$action    = '';
+		$processed = 0;
 
 		foreach ( $comment_ids as $comment_id ) {
+			// Skip comments the user is not allowed to edit, the same as WordPress does
+			// for its own comment bulk actions.
+			if ( ! current_user_can( 'edit_comment', $comment_id ) ) {
+				continue;
+			}
+
 			switch ( $doaction ) {
 				case Moderation::ID:
 					$moderation_feature = new Moderation();
@@ -290,6 +297,7 @@ class BulkActions {
 					}
 
 					$action = $doaction;
+					++$processed;
 
 					break;
 			}
@@ -303,7 +311,7 @@ class BulkActions {
 		);
 
 		$redirect_to = remove_query_arg( $args_to_remove, $redirect_to );
-		$redirect_to = add_query_arg( rawurlencode( "bulk_{$action}" ), count( $comment_ids ), $redirect_to );
+		$redirect_to = add_query_arg( rawurlencode( "bulk_{$action}" ), $processed, $redirect_to );
 
 		return esc_url_raw( $redirect_to );
 	}
